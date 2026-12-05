@@ -13,3 +13,4 @@ drawago.key
 .config/
 !.env.example
 .env.local
+tools/*/node_modules/

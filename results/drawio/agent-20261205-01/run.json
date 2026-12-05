@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "drawio",
+  "edition": "draw.io MCP Tool Server (npm @drawio/mcp 1.14.0, local, stdio) for creating the file; draw.io Desktop 32.8.0 (arm64, jgraph/drawio-desktop) CLI for export",
+  "date": "2026-12-05T09:23:00+00:00",
+  "configuration": "agent",
+  "workflow": "Host agent read the XML reference with get_drawio_reference, wrote draw.io XML from the prompt in one script, saved it with the create_drawio_file tool, then exported PNG and SVG with the draw.io Desktop CLI from that same file",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "unknown (not read by this run)",
+  "tool_version": "@drawio/mcp 1.14.0; draw.io Desktop 32.8.0",
+  "integration_route": "Official local MCP tool server @drawio/mcp over stdio (tools/drawio/mcp_client.py), plus official draw.io Desktop CLI for export. The hosted mcp.draw.io/mcp was not used.",
+  "settings": "No postLayout, no routing pass, no dark mode. Export: png scale 2, border 20, embedded diagram XML; svg border 20. Desktop run with --no-sandbox because the Electron sandbox failed in this environment.",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.drawio",
+    "export": ["export.png", "export.svg"],
+    "preview": "export.png",
+    "mcp_log": "mcp-calls.json"
+  },
+  "reproduction": "See tools/drawio/README.md. Source is results/drawio/agent-20261205-01/source.drawio; export with: draw.io --no-sandbox -x -f png -s 2 -b 20 -e -o export.png source.drawio",
+  "provenance": "XML written by the host agent; file saved by the @drawio/mcp create_drawio_file tool; images rendered by draw.io Desktop 32.8.0.",
+  "reuse_terms": "unknown (no output licence statement checked; draw.io is Apache-2.0)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is, no reroll. Host observations, not scores: all required components and interactions are present; the two 'starts' arrows cross the Pod title text; the 'asks to start containers' label sits on the box edges; labels 'watches Pods for its node' sit on the control plane border; kubectl line has a small jog. Time and cost not measured. The host session had read the benchmark brief and the prompt before drawing, and read the draw.io XML reference via the tool, so it was not a blank-context session. The mcp-calls.json holds the get_drawio_reference call; the create_drawio_file call is logged in the same file by build script (host-build-script.py is the host's generator, kept for transparency)."
+}

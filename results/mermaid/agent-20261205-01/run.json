@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "mermaid",
+  "edition": "Mermaid open source (mermaid 12.4.1 bundled) with @mermaid-js/mermaid-cli 12.2.0. Not Mermaid AI / Mermaid Chart.",
+  "date": "2026-12-05T09:23:00+00:00",
+  "configuration": "agent",
+  "workflow": "agent via CLI: host agent wrote Mermaid flowchart text from the prompt, then mmdc rendered SVG and PNG",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (copied from the earlier D2 run record, not re-read in this session)",
+  "tool_version": "mmdc 12.2.0 (mermaid-cli, npm) with mermaid 12.4.1; Node v26.12.0; puppeteer-managed headless Chrome",
+  "integration_route": "Local CLI: npm install @mermaid-js/mermaid-cli (npx/mmdc). No MCP used. No official MCP for open-source Mermaid was found in mermaid.js.org docs.",
+  "settings": "puppeteer config tools/mermaid/puppeteer-config.json ({\"args\":[\"--no-sandbox\"]}); PNG scale 2 (-s 2), background white; SVG default; default theme; no skill",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": "First export attempts (SVG and PNG) without the puppeteer config failed with ConnectionClosedError (headless Chrome closed). Export was retried from the same source.mmd with --no-sandbox and succeeded. Cause of the first failure not confirmed; likely the sandbox of the host shell."
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.mmd",
+    "export": [
+      "export.svg",
+      "export.png"
+    ],
+    "preview": "export.png"
+  },
+  "reproduction": "See tools/mermaid/README.md. Render: tools/mermaid/node_modules/.bin/mmdc -p tools/mermaid/puppeteer-config.json -i source.mmd -o export.svg",
+  "provenance": "Rendered by mermaid-cli (mmdc) from source.mmd written by the host agent.",
+  "reuse_terms": "unknown (no output licence statement checked; Mermaid and mermaid-cli are MIT)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is, one source, no edits. Host observations, not scores: all required components and the interactions are present with numbered labels; the layout is very wide (PNG 1568x388) so text is small at README width; edges from controllers, scheduler and kubelets converge into one thick bundle at the API server; the kubectl line enters the cluster box and runs across the top; label boxes render with grey backgrounds. Time and cost not measured (unknown). The host session had read the benchmark files (PROMPT.md, README, d2 example) before drawing, so it was not a blank-context session. Prompt text came via the file, not re-pasted."
+}

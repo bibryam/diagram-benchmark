@@ -349,6 +349,9 @@ def gallery_md():
     if not good:
         return "No real diagram has been exported yet. Nothing is shown here until a tool produces one.\n"
     out = []
+    for r in runs:  # runs without an export are listed in text only; their previews are not tool output
+        if not ok(r) and r["status"]["generation"] == "success":
+            out.append("Not shown (no export from the tool): [%s %s](%s). %s\n" % (r["tool"], r["run_id"], rel(r["_dir"]) + "/", r["status"].get("detail", "")))
     for t in tools():
         mine = [r for r in good if r["tool"] == t["slug"]]
         if not mine:
@@ -371,6 +374,8 @@ def gallery_md():
                 r["run_id"], folder, r["workflow"])
             for k in META_FIELDS:
                 cap += "<br>%s: %s" % (META_LABELS[k], r.get(k, "MISSING"))
+            if r["status"].get("detail"):
+                cap += "<br>Note: " + r["status"]["detail"]
             cap = cap.replace("|", "/")
             sc = score_text(r)
             if sc:

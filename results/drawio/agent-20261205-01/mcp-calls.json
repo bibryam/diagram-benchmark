@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "get_drawio_reference",
+  "arguments": {
+   "format": "xml"
+  },
+  "result": "{\"result\": {\"content\": [{\"type\": \"text\", \"text\": \"# draw.io XML Reference\\n\\nDetailed reference for styles, edge routing, containers, layers, tags, metadata, and dark mode. Consult this when generating draw.io XML diagrams.\\n\\n## Reasoning budget (read this first)\\n\\nYour job is to declare the **logical structure** of the diagram \\u2014 what nodes exist, what edges connect them, what labels they carry, what lane/container groups them \\u2014 and to put each node on a cell of the rigid grid below. The edge router and the optional layout pass (`routing: \\\"libavoid\\\"`, `postLayout: \\\"elk\\\"`, see *"
+ },
+ {
+  "tool": "create_drawio_file",
+  "arguments": {
+   "path": "/tmp/drawio-work/source.drawio",
+   "content": "<8407 chars>"
+  },
+  "result": "{\"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Created /tmp/drawio-work/source.drawio (1 page).\\n\\nGive the user the path: they open the file in draw.io. Don't describe or list what the diagram shows; reply in at most two sentences besides the path unless the user asked for an explanation.\"}]}, \"jsonrpc\": \"2.0\", \"id\": 10}"
+ }
+]

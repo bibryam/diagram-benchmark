@@ -1,0 +1,50 @@
+flowchart LR
+  kubectl["kubectl<br/>(developer's machine)"]
+
+  subgraph cluster["Kubernetes cluster"]
+    direction LR
+    subgraph cp["Control plane"]
+      direction TB
+      api["API server"]
+      etcd[("etcd")]
+      subgraph cm["Controller manager"]
+        direction TB
+        dc["Deployment controller"]
+        rc["ReplicaSet controller"]
+      end
+      sched["Scheduler"]
+    end
+
+    subgraph w1["Worker node 1"]
+      direction TB
+      kl1["kubelet"]
+      cr1["Container runtime"]
+      subgraph pod1["Pod 1"]
+        app1["app container"]
+      end
+    end
+
+    subgraph w2["Worker node 2"]
+      direction TB
+      kl2["kubelet"]
+      cr2["Container runtime"]
+      subgraph pod2["Pod 2"]
+        app2["app container"]
+      end
+    end
+  end
+
+  kubectl -->|"1 submits Deployment"| api
+  api <-->|"2 reads and writes state"| etcd
+  dc -->|"3 watches Deployments"| api
+  dc -->|"4 creates ReplicaSet"| api
+  rc -->|"5 watches ReplicaSets"| api
+  rc -->|"6 creates 2 Pod objects"| api
+  sched -->|"7 watches unassigned Pods"| api
+  sched -->|"8 records node assignment"| api
+  kl1 -->|"9 watches Pods for node 1"| api
+  kl2 -->|"9 watches Pods for node 2"| api
+  kl1 -->|"10 starts containers"| cr1
+  kl2 -->|"10 starts containers"| cr2
+  cr1 -.->|"runs"| app1
+  cr2 -.->|"runs"| app2

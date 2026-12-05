@@ -1,0 +1,29 @@
+{
+  "server": {
+    "name": "plantuml-mcp-js",
+    "version": "0.2.0"
+  },
+  "tools": [
+    "plantuml_version",
+    "check_syntax",
+    "render_diagram",
+    "explain_diagram"
+  ],
+  "calls": [
+    {
+      "tool": "plantuml_version",
+      "arguments": {},
+      "isError": false
+    },
+    {
+      "tool": "check_syntax",
+      "arguments": {},
+      "isError": false
+    },
+    {
+      "tool": "render_diagram",
+      "arguments": {},
+      "isError": false
+    }
+  ]
+}

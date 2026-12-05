@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "excalidraw",
+  "edition": "Excalidraw open source MCP App (excalidraw/excalidraw-mcp v0.3.2, commit 157aa23), hosted at https://mcp.excalidraw.com. Plus not used.",
+  "date": "2026-12-05T09:23:00+00:00",
+  "configuration": "agent",
+  "workflow": "Host agent called read_me, then wrote Excalidraw element JSON (via a small Python script, make_elements.py) and called create_view once over HTTP JSON-RPC. No host UI rendered the widget.",
+  "model": "unknown (Kiro Auto picks the model; exact id not shown)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "unknown (not read in this run)",
+  "tool_version": "MCP server name Excalidraw 1.0.0 (protocol 2025-06-18); package @mcp-demos/excalidraw-server 0.3.2",
+  "integration_route": "Remote MCP https://mcp.excalidraw.com/mcp, Streamable HTTP, no auth, called directly with tools/call (Kiro cannot host MCP Apps widgets)",
+  "settings": "camera 1600x1200 (XXL) set inside the elements; no skill; defaults",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "failed",
+    "detail": "The MCP has no tool that returns a PNG, SVG or .excalidraw file. create_view only stores a checkpoint and the picture is drawn by a widget inside an MCP Apps host. export_to_excalidraw is widget-only and uploads to excalidraw.com for a share link (not used: public upload). The preview was produced outside the MCP by running the server repo's own widget code (src/mcp-app.tsx) in a mock host in headless Chrome."
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.elements.json",
+    "export": [],
+    "preview": "preview.png",
+    "checkpoint": "checkpoint.json",
+    "mcp_log": "mcp-create_view-response.json",
+    "supplementary": [
+      "widget-render.svg"
+    ]
+  },
+  "reproduction": "See tools/excalidraw/README.md and NOTES.md",
+  "provenance": "Diagram elements written by the host agent and accepted by the official create_view tool (checkpoint 2b7b4ac0c5bf459ca5, read back). preview.png is the official widget code run in a self-built mock host, NOT a real MCP Apps host and NOT an MCP export. It includes the mock host's three dev buttons at bottom right.",
+  "reuse_terms": "unknown (Excalidraw and excalidraw-mcp are MIT; no output licence statement)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is. The elements were stored before the preview was ever viewed. Host observations, not scores: all required parts and eight interactions are present; the Worker node 2 title is crossed by the kubelet arrow; the etcd label touches the etcd box edge; arrow labels sit on their lines; arrows are not bound to shapes. The host session had read the benchmark brief before drawing, so context was not blank."
+}

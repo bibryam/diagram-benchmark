@@ -1,0 +1,57 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #326CE5
+}
+left to right direction
+
+rectangle "Developer machine" as dev #E8F0FE {
+  rectangle "kubectl\n(kubectl apply -f deployment.yaml)" as kubectl #FFFFFF
+}
+
+rectangle "Kubernetes cluster" as cluster #F5F8FF {
+
+  rectangle "Control plane" as cp #DCE8FF {
+    rectangle "API server" as api #FFFFFF
+    database "etcd\n(cluster state)" as etcd #FFFFFF
+    rectangle "Controller manager" as cm #FFF4D6 {
+      rectangle "Deployment controller" as dc #FFFFFF
+      rectangle "ReplicaSet controller" as rc #FFFFFF
+    }
+    rectangle "Scheduler" as sched #FFFFFF
+  }
+
+  rectangle "Worker node 1" as w1 #E3F6E8 {
+    rectangle "kubelet" as k1 #FFFFFF
+    rectangle "Container runtime" as r1 #FFFFFF
+    rectangle "Pod 1" as p1 #FFFFFF {
+      rectangle "app container" as c1 #D8F0FF
+    }
+  }
+
+  rectangle "Worker node 2" as w2 #E3F6E8 {
+    rectangle "kubelet" as k2 #FFFFFF
+    rectangle "Container runtime" as r2 #FFFFFF
+    rectangle "Pod 2" as p2 #FFFFFF {
+      rectangle "app container" as c2 #D8F0FF
+    }
+  }
+}
+
+kubectl --> api : submits Deployment
+api <--> etcd : reads/writes state
+
+dc --> api : watches Deployments,\ncreates ReplicaSet
+rc --> api : watches ReplicaSets,\ncreates 2 Pod objects
+sched --> api : watches unassigned Pods,\nrecords node assignment
+
+k1 --> api : watches Pods for node 1
+k2 --> api : watches Pods for node 2
+k1 --> r1 : asks to start containers
+k2 --> r2 : asks to start containers
+r1 --> c1 : starts
+r2 --> c2 : starts
+@enduml

@@ -1,0 +1,15 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "Diagram displayed! Checkpoint id: \"2b7b4ac0c5bf459ca5\".\nIf user asks to create a new diagram - simply create a new one from scratch.\nHowever, if the user wants to edit something on this diagram \"2b7b4ac0c5bf459ca5\", take these steps:\n1) read widget context (using read_widget_context tool) to check if user made any manual edits first\n2) decide whether you want to make new diagram from scratch OR - use this one as starting checkpoint:\n  simply start from the first element [{\"type\":\"restoreCheckpoint\",\"id\":\"2b7b4ac0c5bf459ca5\"}, ...your new elements...]\n  this will use same diagram state as the user currently sees, including any manual edits they made in fullscreen, allowing you to add elements on top.\n  To remove elements, use: {\"type\":\"delete\",\"ids\":\"<id1>,<id2>\"}"
+   }
+  ],
+  "structuredContent": {
+   "checkpointId": "2b7b4ac0c5bf459ca5"
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 3
+}

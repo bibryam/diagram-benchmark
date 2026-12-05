@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "plantuml",
+  "edition": "@plantuml/mcp-js 0.2.4 (npm, MIT), local stdio MCP server, PlantUML engine 1.2026.10 compiled to JavaScript, no Java",
+  "date": "2026-12-05T09:21:22+00:00",
+  "configuration": "agent",
+  "workflow": "Host agent wrote PlantUML source from the prompt (primitives/document operated by the host). tools/plantuml/adapter.py then called the MCP tools plantuml_version, check_syntax and render_diagram once each.",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "unknown (not read)",
+  "tool_version": "@plantuml/mcp-js 0.2.4 (server reports 0.2.0); PlantUML version 1.2026.10 / a00edda [2026-11-11]; Node v26.12.0",
+  "integration_route": "Official local MCP server @plantuml/mcp-js over stdio (node server.js), called by tools/plantuml/adapter.py",
+  "settings": "defaults; no theme or include; SVG only (the server has no PNG export); no skill",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": "Export is SVG only, by design of this server. preview.png was rasterized from the tool's export.svg with headless Chrome; it is not a PlantUML output."
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.puml",
+    "export": [
+      "export.svg"
+    ],
+    "preview": "preview.png",
+    "mcp_log": "mcp-calls.json"
+  },
+  "reproduction": "cd tools/plantuml && npm ci; python3 tools/plantuml/adapter.py <source.puml> results/plantuml/<run-id>",
+  "provenance": "export.svg returned by render_diagram of @plantuml/mcp-js; source written by the host agent; preview.png is a Chrome screenshot of that SVG.",
+  "reuse_terms": "unknown (no output licence statement read; package is MIT)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is, one render call. Host observations, not scores: all required components and interactions are present. Worker 2 is drawn above Worker 1. The two 'watches Pods for node N' arrows are long curves from the kubelets and cross the cluster; their labels sit far from the kubelets. Containers are drawn inside Pod boxes. Labels are readable at full size. The host session had read the benchmark brief before drawing, so it was not a blank-context session. Elapsed time and cost not measured."
+}

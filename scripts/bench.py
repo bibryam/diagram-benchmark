@@ -343,58 +343,197 @@ def score_text(r):
     return lines
 
 
-def gallery_md():
-    runs = all_runs()
-    good = [r for r in runs if ok(r) and r["artifacts"].get("preview")]
-    if not good:
-        return "No real diagram has been exported yet. Nothing is shown here until a tool produces one.\n"
-    out = []
-    for r in runs:  # runs without an export are listed in text only; their previews are not tool output
-        if not ok(r) and r["status"]["generation"] == "success":
-            sk = r.get("skill")
-            skt = " (%s, skill: %s %s from %s)" % (r["configuration"], sk["name"], sk.get("revision"), sk.get("source")) if isinstance(sk, dict) else ""
-            out.append("Not shown (no export from the tool): [%s %s](%s)%s. %s\n" % (r["tool"], r["run_id"], rel(r["_dir"]) + "/", skt, r["status"].get("detail", "")))
+ARTICLE = "https://generativeprogrammer.com/p/architecture-diagramming-tools-and"
+GRID_COLS, GRID_WIDTH, PAGE_WIDTH = 3, 280, 900
+CONFIG_TEXT = {"native": "native", "agent": "agent", "agent+skill": "agent + skill"}
+MIN_SIDE = 64  # a gallery image smaller than this on either side is treated as a test fixture
+
+
+def by_date(rs):
+    return sorted(rs, key=lambda r: (r["date"], r["run_id"]))
+
+
+def featured(runs, slug):
+    """First completed run with a picture, per configuration (and per skill for agent+skill)."""
+    mine = by_date([r for r in runs if r["tool"] == slug and ok(r) and r["artifacts"].get("preview")])
+    feats = []
+    for cfg in CONFIGS:
+        seen = set()
+        for r in mine:
+            if r["configuration"] == cfg and skill_key(r.get("skill")) not in seen:
+                seen.add(skill_key(r.get("skill")))
+                feats.append(r)
+    return feats
+
+
+def harness_short(h):
+    h = re.split(r"[,(]", h or "")[0].strip()
+    return "" if not h or h.lower().startswith("kiro") or h.lower() == "unknown" else h
+
+
+def config_label(r):
+    h = harness_short(r.get("harness"))
+    return CONFIG_TEXT[r["configuration"]] + (", " + h if h else "")
+
+
+def cell(v):  # one markdown table cell
+    return str(v).replace("|", "/").replace("<", "&lt;").replace("\r", "").replace("\n", "<br>")
+
+
+def png_size(p):
+    b = Path(p).read_bytes()[:24]
+    if b[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+
+
+def is_fixture(r):
+    if any("fixture" in str(r.get(k, "")).lower() for k in ("edition", "workflow", "provenance")):
+        return True
+    sz = png_size(r["_dir"] / r["artifacts"]["preview"]) if r["artifacts"].get("preview") else None
+    return bool(sz) and min(sz) < MIN_SIDE
+
+
+def tool_page(slug):
+    return ROOT / "results" / slug / "README.md"
+
+
+def notes_link(t):
+    """Where the top README sends a reader for a tool without a picture."""
+    if (ROOT / "results" / t["slug"]).is_dir() and any((ROOT / "results" / t["slug"]).glob("*/run.json")):
+        return "results/%s/README.md" % t["slug"]
+    for f in ("NOTES.md", "README.md"):
+        if (ROOT / "tools" / t["slug"] / f).is_file():
+            return "tools/%s/%s" % (t["slug"], f)
+    return t["official_url"] if t["official_url"].startswith("http") else None
+
+
+def grid_html(runs):
+    cells = []
     for t in tools():
-        mine = [r for r in good if r["tool"] == t["slug"]]
-        if not mine:
+        for r in featured(runs, t["slug"]):
+            page = "results/%s/README.md" % t["slug"]
+            img = rel(r["_dir"] / r["artifacts"]["preview"])
+            cells.append('<td align="center" valign="top"><a href="%s"><img src="%s" width="%d" alt="%s, %s"></a>'
+                         '<br><a href="%s"><b>%s</b></a><br>%s</td>' % (
+                             page, img, GRID_WIDTH, t["name"], config_label(r), page, t["name"], config_label(r)))
+    if not cells:
+        return "No real diagram has been exported yet. Nothing is shown here until a tool produces one.\n"
+    rows = ["<tr>" + "".join(cells[i:i + GRID_COLS]) + "</tr>" for i in range(0, len(cells), GRID_COLS)]
+    return "<table>\n" + "\n".join(rows) + "\n</table>\n"
+
+
+def no_picture_md(runs):
+    order = ("needs a sign-in or key", "drawn, not exported", "blocked", "cannot draw from a prompt", "not run yet")
+    groups = {}
+    for t in tools():
+        if featured(runs, t["slug"]):
             continue
-        out.append("### %s\n" % t["name"])
-        feats = []
-        for cfg in CONFIGS:
-            c = sorted([r for r in mine if r["configuration"] == cfg], key=lambda r: (r["date"], r["run_id"]))
-            by_skill = {}
-            for r in c:
-                by_skill.setdefault(skill_key(r.get("skill")), r)  # first completed run per configuration
-            feats += list(by_skill.values())
-        cells, caps = [], []
-        for r in feats:
-            prev = rel(r["_dir"] / r["artifacts"]["preview"])
-            folder = rel(r["_dir"]) + "/"
-            cells.append('<a href="%s"><img src="%s" width="700" alt="%s, %s run"></a>' % (folder, prev, t["name"], r["configuration"]))
-            cap = "**%s**%s<br>Run: [%s](%s) (details, source, logs)<br>Workflow: %s" % (
-                r["configuration"], " (skill: %s %s)" % (r["skill"]["name"], r["skill"]["revision"]) if r.get("skill") else "",
-                r["run_id"], folder, r["workflow"])
-            for k in META_FIELDS:
-                cap += "<br>%s: %s" % (META_LABELS[k], r.get(k, "MISSING"))
-            if r["status"].get("detail"):
-                cap += "<br>Note: " + r["status"]["detail"]
-            cap = cap.replace("|", "/")
-            sc = score_text(r)
-            if sc:
-                cap += "<br>Human scores: " + "; ".join(sc)
-            caps.append(cap)
-        out.append("| " + " | ".join(["&nbsp;"] * len(cells)) + " |")
-        out.append("|" + "---|" * len(cells))
-        out.append("| " + " | ".join(cells) + " |")
-        out.append("| " + " | ".join(caps) + " |")
+        mine = [r for r in runs if r["tool"] == t["slug"]]
+        st = tool_status(t, runs)
+        if st == "blocked":
+            key = "blocked"
+        elif t.get("reason_not_runnable"):
+            key = "cannot draw from a prompt"
+        elif any(r["status"]["generation"] == "success" for r in mine):
+            key = "drawn, not exported"
+        elif t.get("owner_action"):
+            key = "needs a sign-in or key"
+        else:
+            key = "not run yet"
+        link = notes_link(t)
+        groups.setdefault(key, []).append("[%s](%s)" % (t["name"], link) if link else t["name"])
+    if not groups:
+        return ""
+    parts = ["%s: %s." % (k[0].upper() + k[1:], ", ".join(groups[k])) for k in order if k in groups]
+    return "**No picture yet.** " + " ".join(parts) + "\n"
+
+
+def readme_md(runs):
+    pi = prompt_info()
+    return "\n".join([
+        "# Diagram Benchmark", "",
+        "One Kubernetes prompt, drawn by different AI diagramming tools and skills.", "",
+        "<details>",
+        "<summary><b>The prompt</b> (<code>%s</code>, same text for every tool)</summary>" % pi["version"], "",
+        "Paste it into a fresh session, once, with no follow-ups. The copy below is generated from [PROMPT.md](PROMPT.md); "
+        "`python3 scripts/bench.py check` fails if the two differ.", "",
+        prompt_md(),
+        "</details>", "",
+        grid_html(runs),
+        "First completed drawing per configuration, mistakes included. Click a picture for the run facts.", "",
+        no_picture_md(runs),
+        "- Article: [Architecture Diagramming Tools and AI Generators](%s)" % ARTICLE,
+        "- How results are scored: [RUBRIC.md](RUBRIC.md)",
+        "- Every run and tool status: [results/README.md](results/README.md), catalog [tools.json](tools.json)",
+        "- Run or contribute: [CONTRIBUTING.md](CONTRIBUTING.md)",
+        "- Credit and license: by Bilgin Ibryam, tool list from [the article](%s), idea from Simon Willison's "
+        "[pelican-bicycle](https://github.com/simonw/pelican-bicycle). Text CC BY 4.0, code MIT, see [LICENSE.md](LICENSE.md). "
+        "Credit line: \"Tested with Diagram Benchmark by Bilgin Ibryam.\"" % ARTICLE, ""])
+
+
+def cost_text(c):
+    if c is None:
+        return "unknown"
+    if isinstance(c, dict) and isinstance(c.get("usd"), (int, float)):
+        return "$%.2f" % c["usd"] + (" (%s)" % c["basis"] if c.get("basis") else "")
+    return json.dumps(c, ensure_ascii=False) if not isinstance(c, str) else c
+
+
+def files_md(r, base):
+    files = []
+    for v in r["artifacts"].values():
+        for x in (v if isinstance(v, list) else [v]):
+            link = "[%s](%s)" % (x, rel(r["_dir"] / x, base))
+            if link not in files:
+                files.append(link)
+    return ", ".join(files)
+
+
+def tool_page_md(t, runs):
+    base = ROOT / "results" / t["slug"]
+    mine = by_date([r for r in runs if r["tool"] == t["slug"]])
+    links = ["[All tools](../../README.md)"]
+    if t["official_url"].startswith("http"):
+        links.append("[Tool site](%s)" % t["official_url"])
+    if (ROOT / "tools" / t["slug"]).is_dir():
+        links.append("Setup notes: [tools/%s/](../../tools/%s/)" % (t["slug"], t["slug"]))
+    links.append("[Rubric](../../RUBRIC.md)")
+    out = ["# %s" % t["name"], "", "Generated by `python3 scripts/bench.py build`. Do not edit by hand.", "",
+           " · ".join(links), ""]
+    feats = featured(runs, t["slug"])
+    if not feats:
+        out += ["No exported picture yet. The attempts are listed below.", ""]
+    for r in feats:
+        folder = rel(r["_dir"], base) + "/"
+        img = rel(r["_dir"] / r["artifacts"]["preview"], base)
+        out += ["## %s" % config_label(r), "",
+                '<a href="%s"><img src="%s" width="%d" alt="%s, %s"></a>' % (folder, img, PAGE_WIDTH, t["name"], config_label(r)), ""]
+        facts = [("Run", "[%s](%s) ([run.json](%s))" % (r["run_id"], folder, rel(r["_dir"] / "run.json", base))),
+                 ("Configuration", r["configuration"]), ("Date", r["date"]), ("Edition", r["edition"]),
+                 ("Workflow", r["workflow"])]
+        facts += [(META_LABELS[k], r.get(k, "MISSING")) for k in META_FIELDS]
+        if r.get("skill"):
+            sk = r["skill"]
+            facts.append(("Skill", "%s %s from %s" % (sk["name"], sk.get("revision"), sk.get("source"))))
+        facts += [("Export", r["status"].get("detail") or "unknown"), ("Provenance", r.get("provenance") or "unknown"),
+                  ("Time", "%s s" % r["elapsed_seconds"] if r.get("elapsed_seconds") is not None else "unknown"),
+                  ("Cost", cost_text(r.get("cost"))), ("Reuse terms", r.get("reuse_terms") or "unknown")]
+        if r.get("notes"):
+            facts.append(("Notes", r["notes"]))
+        facts.append(("Human scores", "; ".join(score_text(r)) or "none yet"))
+        facts.append(("Files", files_md(r, base)))
+        out += ["| Fact | Value |", "|---|---|"] + ["| %s | %s |" % (k, v if k in ("Run", "Files") else cell(v)) for k, v in facts]
         out.append("")
-        allr = sorted([r for r in runs if r["tool"] == t["slug"]], key=lambda r: (r["date"], r["run_id"]))
-        out.append("All attempts: " + ", ".join("[%s](%s) (%s)" % (r["run_id"], rel(r["_dir"] / "run.json"),
-                   "ok" if ok(r) else "generation " + r["status"]["generation"] + ", export " + r["status"]["export"]) for r in allr) + "\n")
-    return "\n".join(out)
+    out += ["## All attempts", "", "| Run | Configuration | Generation | Export | Detail |", "|---|---|---|---|---|"]
+    for r in mine:
+        out.append("| [%s](%s) ([run.json](%s)) | %s | %s | %s | %s |" % (
+            r["run_id"], rel(r["_dir"], base) + "/", rel(r["_dir"] / "run.json", base), config_label(r),
+            r["status"]["generation"], r["status"]["export"], cell(r["status"].get("detail") or "")))
+    return "\n".join(out) + "\n"
 
 
-def tools_md():
+def tools_md(prefix=""):
     runs = all_runs()
     out = ["| Tool | Status | Edition and route |", "|---|---|---|"]
     for t in tools():
@@ -406,8 +545,10 @@ def tools_md():
         else:
             note = GROUP_TEXT[t["group"]] + ("; hosted account needed" if t["prerequisites"].startswith("hosted account") else "")
             if t.get("owner_action"):
-                note += "; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md)"
+                note += "; needs a sign-in or key, see [owner steps](%stools/OWNER-KEYS.md)" % prefix
         link = "[%s](%s)" % (t["name"], t["official_url"]) if t["official_url"].startswith("http") else t["name"]
+        if any(r["tool"] == t["slug"] for r in runs):
+            link += " ([results](%s/README.md))" % t["slug"]
         out.append("| %s | %s | %s |" % (link, st, note.replace("|", "/")))
     return "\n".join(out) + "\n"
 
@@ -420,7 +561,14 @@ def prompt_md():
 
 def index_md():
     runs = all_runs()
-    out = ["# Results index", "", "Generated by `python3 scripts/bench.py build`. Do not edit by hand.", ""]
+    out = ["# Results index", "", "Generated by `python3 scripts/bench.py build`. Do not edit by hand. "
+           "Pictures are in the [gallery](../README.md); each tool with a run has its own page, linked below.", "",
+           "## Tools", "",
+           "The catalog has %d tools, matching the [source article](%s). Status: *listed* (in the catalog only), "
+           "*verified* (integration checked against official docs and run), *tested* (a real result exists), "
+           "*blocked* (a run was blocked, reason in the run record). Integration details for tools that are not "
+           "verified come from research and have not been re-checked." % (len(tools()), ARTICLE), "",
+           tools_md("../"), "## Runs", ""]
     if not runs:
         return "\n".join(out + ["No runs recorded yet.", ""])
     out += ["| Tool | Run | Configuration | Tool version | Harness | Harness version | Model | Route | Settings | Generation | Export | Prompt | Reviews | Files |",
@@ -433,34 +581,38 @@ def index_md():
                 if link not in files:
                     files.append(link)
         meta = [r.get(k, "MISSING").replace("|", "/") for k in META_FIELDS]
-        out.append(("| %s | [%s](%s)" + " | %s" * 9 + " | %s %s | %d | %s |") % (
-            r["tool"], r["run_id"], rel(r["_dir"] / "run.json", ROOT / "results"), r["configuration"],
+        out.append(("| [%s](%s/README.md) | [%s](%s)" + " | %s" * 9 + " | %s %s | %d | %s |") % (
+            r["tool"], r["tool"], r["run_id"], rel(r["_dir"] / "run.json", ROOT / "results"), r["configuration"],
             meta[0], meta[1], meta[2], meta[3], meta[4], meta[5],
             r["status"]["generation"], r["status"]["export"], r["prompt"]["version"], r["prompt"]["sha256"][:8],
             len(r["_reviews"]), ", ".join(files)))
     return "\n".join(out) + "\n"
 
 
-def replace_block(text, name, body):
-    pat = re.compile(r"(<!-- %s:start -->\n).*?(<!-- %s:end -->)" % (name, name), re.S)
-    if not pat.search(text):
-        die("README.md is missing markers <!-- %s:start --> / <!-- %s:end -->" % (name, name))
-    return pat.sub(lambda m: m.group(1) + body + m.group(2), text)
-
-
 def rendered():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    for n, f in (("prompt", prompt_md), ("gallery", gallery_md), ("tools", tools_md)):
-        text = replace_block(text, n, f())
-    return text, index_md()
+    """Every generated page: {path: text}. README.md is fully generated; there are no hand-edited parts."""
+    runs = all_runs()
+    pages = {ROOT / "README.md": readme_md(runs), ROOT / "results" / "README.md": index_md()}
+    for t in tools():
+        if any(r["tool"] == t["slug"] for r in runs):
+            pages[tool_page(t["slug"])] = tool_page_md(t, runs)
+    return pages
 
 
 def cmd_build(a):
-    text, idx = rendered()  # offline; never runs a tool
-    (ROOT / "README.md").write_text(text, encoding="utf-8")
-    (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "README.md").write_text(idx, encoding="utf-8")
-    print("built README.md and results/README.md")
+    pages = rendered()  # offline; never runs a tool
+    for p, text in pages.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    print("built README.md, results/README.md and %d tool page(s)" % (len(pages) - 2))
+
+
+def link_errors(path, text):
+    errs = []
+    for m in re.finditer(r'(?:\]\(|src="|href=")((?!https?:|mailto:|#)[^)"#]+)', text):
+        if not (path.parent / urllib.parse.unquote(m.group(1))).exists():
+            errs.append("%s links to missing file %s" % (rel(path), m.group(1)))
+    return errs
 
 
 # ---------- check ----------
@@ -515,15 +667,31 @@ def cmd_check(a):
     git = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", ".env.local", ".env"], capture_output=True, text=True)
     for tracked in git.stdout.split():
         errs.append("%s is tracked by git. It holds secrets: run `git rm --cached %s` and rotate the key" % (tracked, tracked))
-    text, idx = rendered()
-    if (ROOT / "README.md").read_text(encoding="utf-8") != text:
-        errs.append("README.md is out of date (prompt copy, gallery or tools table). Run: python3 scripts/bench.py build")
-    p = ROOT / "results" / "README.md"
-    if not p.exists() or p.read_text(encoding="utf-8") != idx:
-        errs.append("results/README.md is out of date. Run: python3 scripts/bench.py build")
-    for m in re.finditer(r'(?:\]\(|src=")((?!https?:)[^)"#]+)', text):
-        if not (ROOT / m.group(1)).exists():
-            errs.append("README.md links to missing file " + m.group(1))
+    pages = rendered()
+    readme = ROOT / "README.md"
+    have = readme.read_text(encoding="utf-8") if readme.exists() else ""
+    if prompt_md() not in have:
+        errs.append("README.md prompt copy does not match PROMPT.md. Run: python3 scripts/bench.py build")
+    for p, text in pages.items():
+        if not p.exists() or p.read_text(encoding="utf-8") != text:
+            errs.append("%s is out of date or missing. Run: python3 scripts/bench.py build" % rel(p))
+    for p in [readme] + sorted((ROOT / "results").glob("*/README.md")):
+        if p.exists():
+            errs += link_errors(p, p.read_text(encoding="utf-8"))
+    for t in ts:
+        page = tool_page(t["slug"])
+        text = page.read_text(encoding="utf-8") if page.exists() else ""
+        for r in [r for r in runs if r["tool"] == t["slug"]]:
+            if ok(r) and "(%s/run.json)" % r["run_id"] not in text:
+                errs.append("%s does not list run %s" % (rel(page), r["run_id"]))
+        for r in featured(runs, t["slug"]):
+            img = rel(r["_dir"] / r["artifacts"]["preview"])
+            if 'src="%s"' % rel(r["_dir"] / r["artifacts"]["preview"], page.parent) not in text:
+                errs.append("%s does not show %s" % (rel(page), img))
+            if 'src="%s"' % img not in have:
+                errs.append("README.md gallery does not show %s" % img)
+            if is_fixture(r):
+                errs.append("README.md gallery shows a test fixture: %s (tiny image or 'fixture' in edition, workflow or provenance)" % img)
     for e in errs:
         print("FAIL: " + e)
     print("check: %d problem(s); prompt %s %s; %d run(s)" % (len(errs), pi["version"], pi["sha256"][:12], len(runs)))
@@ -574,7 +742,7 @@ def main():
     for c in CRITERIA:
         p.add_argument("--" + c, type=int), p.add_argument("--%s-why" % c)
     p.set_defaults(f=cmd_review)
-    sub.add_parser("build", help="rebuild README blocks and results/README.md (offline)").set_defaults(f=cmd_build)
+    sub.add_parser("build", help="rebuild README.md, results/README.md and tool pages (offline)").set_defaults(f=cmd_build)
     sub.add_parser("check", help="check prompt sync, metadata, paths, reviews, links").set_defaults(f=cmd_check)
     a = ap.parse_args()
     if a.root:

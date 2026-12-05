@@ -1,6 +1,6 @@
 # Prompt versions
 
-`PROMPT.md` in the repo root is the canonical prompt. The only copy you edit by hand is that file. The prompt block in `README.md` is generated.
+`PROMPT.md` in the repo root is the canonical prompt. The only copy you edit by hand is that file. The prompt copy in `README.md` is generated.
 
 Versioning rule:
 

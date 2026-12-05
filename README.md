@@ -33,7 +33,7 @@ Each picture links to the full-size export. The first completed drawing per conf
 
 | &nbsp; |
 |---|
-| <a href="results/d2/agent-20261205-01/export.svg"><img src="results/d2/agent-20261205-01/export.png" width="420" alt="D2, agent run"></a> |
+| <a href="results/d2/agent-20261205-01/export.svg"><img src="results/d2/agent-20261205-01/export.png" width="700" alt="D2, agent run"></a> |
 | **agent**<br>Workflow: Host agent wrote D2 source from the prompt, then the d2 MCP tools check and render produced the files<br>Model: Auto (model chosen dynamically by Kiro; exact model unknown); harness: Kiro Crew worker session (Kiro IDE); D2 MCP called over stdio by tools/d2/adapter.py<br>[Run record](results/d2/agent-20261205-01/run.json) |
 
 All attempts: [agent-20261205-01](results/d2/agent-20261205-01/run.json) (ok)

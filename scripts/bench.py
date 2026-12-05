@@ -352,7 +352,7 @@ def gallery_md():
         for r in feats:
             prev = rel(r["_dir"] / r["artifacts"]["preview"])
             full = rel(r["_dir"] / (r["artifacts"]["export"][0] if r["artifacts"].get("export") else r["artifacts"]["preview"]))
-            cells.append('<a href="%s"><img src="%s" width="420" alt="%s, %s run"></a>' % (full, prev, t["name"], r["configuration"]))
+            cells.append('<a href="%s"><img src="%s" width="700" alt="%s, %s run"></a>' % (full, prev, t["name"], r["configuration"]))
             cap = "**%s**%s<br>Workflow: %s<br>Model: %s; harness: %s<br>[Run record](%s)" % (
                 r["configuration"], " (skill: %s %s)" % (r["skill"]["name"], r["skill"]["revision"]) if r.get("skill") else "",
                 r["workflow"], r["model"], r["harness"], rel(r["_dir"] / "run.json"))

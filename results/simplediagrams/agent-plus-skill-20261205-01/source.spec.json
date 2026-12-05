@@ -1,0 +1,59 @@
+{
+ "spec_version": 1,
+ "name": "kubectl apply - Deployment with two replicas",
+ "pages": [
+  {
+   "name": "kubectl apply",
+   "grid": {"column_pitch": 260, "row_pitch": 150},
+   "nodes": [
+    {"key": "kubectl", "shape": "rectangle", "label": "kubectl\n(developer, outside the cluster)", "col": 0, "row": 0, "width": 170, "height": 80},
+
+    {"key": "api", "shape": "rectangle", "label": "API server", "col": 1, "row": 0, "width": 160, "height": 80, "fill": "#D0EBFF", "bold": true},
+    {"key": "etcd", "shape": "basic/Cylinder", "label": "etcd", "col": 1, "row": 1.3, "scale": 1.4, "label_position": "below"},
+    {"key": "dc", "shape": "rectangle", "label": "Deployment controller", "col": 2, "row": 0, "width": 170, "height": 70, "fill": "#E5DBFF"},
+    {"key": "rsc", "shape": "rectangle", "label": "ReplicaSet controller", "col": 2, "row": 1, "width": 170, "height": 70, "fill": "#E5DBFF"},
+    {"key": "sched", "shape": "rectangle", "label": "Scheduler", "col": 2, "row": 2.3, "width": 170, "height": 70, "fill": "#FFE8CC"},
+
+    {"key": "oDep", "shape": "rectangle", "label": "Deployment\n(replicas: 2)", "col": 3, "row": 0, "width": 160, "height": 70},
+    {"key": "oRs", "shape": "rectangle", "label": "ReplicaSet\n(replicas: 2)", "col": 3, "row": 1, "width": 160, "height": 70},
+    {"key": "oPod1", "shape": "rectangle", "label": "Pod object 1\n(node: worker 1)", "col": 3, "row": 2, "width": 160, "height": 70},
+    {"key": "oPod2", "shape": "rectangle", "label": "Pod object 2\n(node: worker 2)", "col": 3, "row": 3, "width": 160, "height": 70},
+
+    {"key": "kubelet1", "shape": "rectangle", "label": "kubelet", "col": 1, "row": 5, "width": 150, "height": 70, "fill": "#D3F9D8"},
+    {"key": "cr1", "shape": "rectangle", "label": "Container runtime", "col": 1, "row": 6, "width": 150, "height": 70, "fill": "#D3F9D8"},
+    {"key": "app1", "shape": "rectangle", "label": "app container", "col": 2, "row": 6, "width": 150, "height": 70, "fill": "#FFFFFF"},
+
+    {"key": "kubelet2", "shape": "rectangle", "label": "kubelet", "col": 3, "row": 5, "width": 150, "height": 70, "fill": "#D3F9D8"},
+    {"key": "cr2", "shape": "rectangle", "label": "Container runtime", "col": 3, "row": 6, "width": 150, "height": 70, "fill": "#D3F9D8"},
+    {"key": "app2", "shape": "rectangle", "label": "app container", "col": 4, "row": 6, "width": 150, "height": 70, "fill": "#FFFFFF"},
+
+    {"key": "cm", "shape": "container", "label": "Controller manager", "members": ["dc", "rsc"]},
+    {"key": "cp", "shape": "container", "label": "Control plane", "members": ["api", "etcd", "cm", "sched"]},
+    {"key": "objs", "shape": "container", "label": "API objects (stored in etcd)", "members": ["oDep", "oRs", "oPod1", "oPod2"]},
+    {"key": "pod1", "shape": "container", "label": "Pod 1", "members": ["app1"]},
+    {"key": "pod2", "shape": "container", "label": "Pod 2", "members": ["app2"]},
+    {"key": "w1", "shape": "container", "label": "Worker node 1", "members": ["kubelet1", "cr1", "pod1"]},
+    {"key": "w2", "shape": "container", "label": "Worker node 2", "members": ["kubelet2", "cr2", "pod2"]},
+    {"key": "cluster", "shape": "container", "label": "Kubernetes cluster", "members": ["cp", "objs", "w1", "w2"]}
+   ],
+   "edges": [
+    {"source": "kubectl", "target": "api", "label": "submit Deployment"},
+    {"source": "api", "target": "etcd", "label": "read / write state", "start_ending": "filledArrow"},
+    {"source": "dc", "target": "api", "label": "watch & write", "start_ending": "filledArrow"},
+    {"source": "rsc", "target": "api", "label": "watch & write", "start_ending": "filledArrow"},
+    {"source": "dc", "target": "oDep", "label": "watches", "pattern": "dashed"},
+    {"source": "dc", "target": "oRs", "label": "creates"},
+    {"source": "rsc", "target": "oRs", "label": "watches", "pattern": "dashed"},
+    {"source": "rsc", "target": "oPod1", "label": "creates"},
+    {"source": "rsc", "target": "oPod2", "label": "creates"},
+    {"source": "sched", "target": "api", "label": "watch unassigned Pods, record node", "start_ending": "filledArrow"},
+    {"source": "kubelet1", "target": "api", "label": "watch Pods for node 1"},
+    {"source": "kubelet2", "target": "api", "label": "watch Pods for node 2"},
+    {"source": "kubelet1", "target": "cr1", "label": "start containers"},
+    {"source": "kubelet2", "target": "cr2", "label": "start containers"},
+    {"source": "cr1", "target": "app1", "label": "runs"},
+    {"source": "cr2", "target": "app2", "label": "runs"}
+   ]
+  }
+ ]
+}

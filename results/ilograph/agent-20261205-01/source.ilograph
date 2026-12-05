@@ -1,0 +1,150 @@
+description: What happens when a developer runs `kubectl apply -f deployment.yaml` for a Deployment with two replicas.
+
+resources:
+- name: Developer
+  subtitle: Outside the cluster
+  color: Gray
+  children:
+  - name: kubectl
+    id: kubectl
+    subtitle: CLI
+    icon: Networking/user.svg
+
+- name: Kubernetes cluster
+  id: cluster
+  color: navy
+  children:
+  - name: Control plane
+    id: cp
+    color: DarkBlue
+    children:
+    - name: API server
+      id: api
+      subtitle: kube-apiserver
+      color: Firebrick
+    - name: etcd
+      id: etcd
+      subtitle: Cluster state store
+      color: Purple
+      icon: Networking/database.svg
+    - name: Controller manager
+      id: cm
+      subtitle: kube-controller-manager
+      color: DarkGreen
+      children:
+      - name: Deployment controller
+        id: depctrl
+        color: DarkGreen
+      - name: ReplicaSet controller
+        id: rsctrl
+        color: DarkGreen
+    - name: Scheduler
+      id: sched
+      subtitle: kube-scheduler
+      color: DarkOrange
+
+  - name: API objects
+    id: objects
+    subtitle: Stored via the API server in etcd
+    style: dashed
+    color: DimGray
+    children:
+    - name: Deployment
+      id: objdep
+      subtitle: replicas 2
+    - name: ReplicaSet
+      id: objrs
+      subtitle: replicas 2
+    - name: Pod object 1
+      id: objpod1
+      subtitle: assigned to Worker 1
+    - name: Pod object 2
+      id: objpod2
+      subtitle: assigned to Worker 2
+
+  - name: Worker 1
+    id: w1
+    subtitle: Worker node
+    color: Teal
+    children:
+    - name: kubelet
+      id: kubelet1
+      subtitle: Node agent
+    - name: Container runtime
+      id: cr1
+      subtitle: e.g. containerd
+    - name: Pod 1
+      id: pod1
+      color: Teal
+      children:
+      - name: app container
+        id: c1
+        subtitle: Application container
+
+  - name: Worker 2
+    id: w2
+    subtitle: Worker node
+    color: Teal
+    children:
+    - name: kubelet
+      id: kubelet2
+      subtitle: Node agent
+    - name: Container runtime
+      id: cr2
+      subtitle: e.g. containerd
+    - name: Pod 2
+      id: pod2
+      color: Teal
+      children:
+      - name: app container
+        id: c2
+        subtitle: Application container
+
+perspectives:
+- name: kubectl apply
+  relations:
+  - from: kubectl
+    to: api
+    label: submit Deployment
+  - from: api
+    to: etcd
+    label: read/write state
+  - from: depctrl
+    to: api
+    label: watch Deployments
+  - from: depctrl
+    to: objdep
+    label: watches
+  - from: depctrl
+    to: objrs
+    label: creates
+  - from: rsctrl
+    to: api
+    label: watch ReplicaSets
+  - from: rsctrl
+    to: objrs
+    label: watches
+  - from: rsctrl
+    to: objpod1, objpod2
+    label: creates
+  - from: sched
+    to: api
+    label: watch unassigned Pods, record node
+  - from: kubelet1
+    to: api
+    label: watch Pods on Worker 1
+  - from: kubelet2
+    to: api
+    label: watch Pods on Worker 2
+  - from: kubelet1
+    to: cr1
+    label: start containers
+  - from: kubelet2
+    to: cr2
+    label: start containers
+  - from: cr1
+    to: c1
+    label: runs
+  - from: cr2
+    to: c2
+    label: runs

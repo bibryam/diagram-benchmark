@@ -1,0 +1,348 @@
+{
+ "server": "EventCatalog MCP Server 1.3.0 (serverInfo), http://localhost:3001/docs/mcp, Streamable HTTP, stateless, no auth",
+ "protocolVersion": "2025-06-18",
+ "calls": [
+  {
+   "tool": "createCanvas",
+   "arguments": {
+    "title": "Kubernetes: kubectl apply a 2-replica Deployment",
+    "agentName": "Kiro"
+   },
+   "response": {
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"canvasId\":\"4ab00390-1b04-4f51-bbc0-8de11dcf9e09\",\"url\":\"http://localhost:3001/studio/4ab00390-1b04-4f51-bbc0-8de11dcf9e09\",\"title\":\"Kubernetes: kubectl apply a 2-replica Deployment\"}"
+      }
+     ]
+    },
+    "jsonrpc": "2.0",
+    "id": 1
+   }
+  },
+  {
+   "tool": "addToCanvas",
+   "arguments": {
+    "canvasId": "4ab00390-1b04-4f51-bbc0-8de11dcf9e09",
+    "agentName": "Kiro",
+    "nodes": [
+     {
+      "ref": "kubectl",
+      "type": "actor",
+      "name": "kubectl",
+      "summary": "Developer runs kubectl apply -f deployment.yaml (outside the cluster)"
+     },
+     {
+      "ref": "cluster",
+      "type": "domain-group",
+      "name": "Kubernetes cluster",
+      "summary": "Control plane and two worker nodes"
+     },
+     {
+      "ref": "cp",
+      "type": "system-group",
+      "name": "Control plane",
+      "summary": "Decides what should run and where",
+      "inside": "cluster"
+     },
+     {
+      "ref": "api",
+      "type": "service",
+      "name": "API server",
+      "summary": "Front door to cluster state; everyone watches and writes through it",
+      "inside": "cp"
+     },
+     {
+      "ref": "etcd",
+      "type": "data",
+      "name": "etcd",
+      "summary": "Key-value store for cluster state",
+      "inside": "cp"
+     },
+     {
+      "ref": "sched",
+      "type": "service",
+      "name": "Scheduler",
+      "summary": "Picks a node for each unassigned Pod",
+      "inside": "cp"
+     },
+     {
+      "ref": "cm",
+      "type": "system-group",
+      "name": "Controller manager",
+      "summary": "Runs the controllers",
+      "inside": "cp"
+     },
+     {
+      "ref": "dc",
+      "type": "service",
+      "name": "Deployment controller",
+      "summary": "Watches Deployments, creates a ReplicaSet",
+      "inside": "cm"
+     },
+     {
+      "ref": "rsc",
+      "type": "service",
+      "name": "ReplicaSet controller",
+      "summary": "Watches ReplicaSets, creates Pod objects",
+      "inside": "cm"
+     },
+     {
+      "ref": "objs",
+      "type": "system-group",
+      "name": "API objects (stored in etcd)",
+      "summary": "Created through the API server",
+      "inside": "cp"
+     },
+     {
+      "ref": "deploy",
+      "type": "entity",
+      "name": "Deployment (replicas: 2)",
+      "summary": "Submitted by kubectl",
+      "inside": "objs"
+     },
+     {
+      "ref": "rs",
+      "type": "entity",
+      "name": "ReplicaSet",
+      "summary": "Created by the Deployment controller",
+      "inside": "objs"
+     },
+     {
+      "ref": "pobj1",
+      "type": "entity",
+      "name": "Pod object 1",
+      "summary": "Created by the ReplicaSet controller; assigned to Worker node 1",
+      "inside": "objs"
+     },
+     {
+      "ref": "pobj2",
+      "type": "entity",
+      "name": "Pod object 2",
+      "summary": "Created by the ReplicaSet controller; assigned to Worker node 2",
+      "inside": "objs"
+     },
+     {
+      "ref": "w1",
+      "type": "system-group",
+      "name": "Worker node 1",
+      "summary": "Runs Pod 1",
+      "inside": "cluster"
+     },
+     {
+      "ref": "kl1",
+      "type": "service",
+      "name": "kubelet (node 1)",
+      "summary": "Node agent: runs the Pods assigned to node 1",
+      "inside": "w1"
+     },
+     {
+      "ref": "rt1",
+      "type": "service",
+      "name": "Container runtime (node 1)",
+      "summary": "Starts containers, e.g. containerd",
+      "inside": "w1"
+     },
+     {
+      "ref": "pod1",
+      "type": "system-group",
+      "name": "Pod 1",
+      "summary": "One replica",
+      "inside": "w1"
+     },
+     {
+      "ref": "app1",
+      "type": "service",
+      "name": "app container (Pod 1)",
+      "summary": "The application container",
+      "inside": "pod1"
+     },
+     {
+      "ref": "w2",
+      "type": "system-group",
+      "name": "Worker node 2",
+      "summary": "Runs Pod 2",
+      "inside": "cluster"
+     },
+     {
+      "ref": "kl2",
+      "type": "service",
+      "name": "kubelet (node 2)",
+      "summary": "Node agent: runs the Pods assigned to node 2",
+      "inside": "w2"
+     },
+     {
+      "ref": "rt2",
+      "type": "service",
+      "name": "Container runtime (node 2)",
+      "summary": "Starts containers, e.g. containerd",
+      "inside": "w2"
+     },
+     {
+      "ref": "pod2",
+      "type": "system-group",
+      "name": "Pod 2",
+      "summary": "One replica",
+      "inside": "w2"
+     },
+     {
+      "ref": "app2",
+      "type": "service",
+      "name": "app container (Pod 2)",
+      "summary": "The application container",
+      "inside": "pod2"
+     }
+    ],
+    "edges": [
+     {
+      "from": "kubectl",
+      "to": "api",
+      "label": "submits Deployment"
+     },
+     {
+      "from": "api",
+      "to": "etcd",
+      "label": "reads/writes state"
+     },
+     {
+      "from": "api",
+      "to": "deploy",
+      "label": "stores"
+     },
+     {
+      "from": "dc",
+      "to": "api",
+      "label": "watches & writes via"
+     },
+     {
+      "from": "dc",
+      "to": "deploy",
+      "label": "watches"
+     },
+     {
+      "from": "dc",
+      "to": "rs",
+      "label": "creates"
+     },
+     {
+      "from": "rsc",
+      "to": "api",
+      "label": "watches & writes via"
+     },
+     {
+      "from": "rsc",
+      "to": "rs",
+      "label": "watches"
+     },
+     {
+      "from": "rsc",
+      "to": "pobj1",
+      "label": "creates"
+     },
+     {
+      "from": "rsc",
+      "to": "pobj2",
+      "label": "creates"
+     },
+     {
+      "from": "sched",
+      "to": "api",
+      "label": "watches unassigned Pods"
+     },
+     {
+      "from": "sched",
+      "to": "pobj1",
+      "label": "assigns node 1"
+     },
+     {
+      "from": "sched",
+      "to": "pobj2",
+      "label": "assigns node 2"
+     },
+     {
+      "from": "kl1",
+      "to": "api",
+      "label": "watches Pods for node 1"
+     },
+     {
+      "from": "kl1",
+      "to": "rt1",
+      "label": "asks to start container"
+     },
+     {
+      "from": "rt1",
+      "to": "app1",
+      "label": "starts"
+     },
+     {
+      "from": "kl2",
+      "to": "api",
+      "label": "watches Pods for node 2"
+     },
+     {
+      "from": "kl2",
+      "to": "rt2",
+      "label": "asks to start container"
+     },
+     {
+      "from": "rt2",
+      "to": "app2",
+      "label": "starts"
+     }
+    ]
+   },
+   "response": {
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"created\":[{\"ref\":\"kubectl\",\"nodeId\":\"actor-08eea811\",\"name\":\"kubectl\"},{\"ref\":\"cluster\",\"nodeId\":\"domain-group-dfecd6c7\",\"name\":\"Kubernetes cluster\"},{\"ref\":\"cp\",\"nodeId\":\"system-group-d353c83d\",\"name\":\"Control plane\"},{\"ref\":\"api\",\"nodeId\":\"service-11f0950e\",\"name\":\"API server\"},{\"ref\":\"etcd\",\"nodeId\":\"data-ebe427d7\",\"name\":\"etcd\"},{\"ref\":\"sched\",\"nodeId\":\"service-cd46b7c6\",\"name\":\"Scheduler\"},{\"ref\":\"cm\",\"nodeId\":\"system-group-aec11b78\",\"name\":\"Controller manager\"},{\"ref\":\"dc\",\"nodeId\":\"service-72943759\",\"name\":\"Deployment controller\"},{\"ref\":\"rsc\",\"nodeId\":\"service-ba64e104\",\"name\":\"ReplicaSet controller\"},{\"ref\":\"objs\",\"nodeId\":\"system-group-d0f2db7b\",\"name\":\"API objects (stored in etcd)\"},{\"ref\":\"deploy\",\"nodeId\":\"entity-c6b41900\",\"name\":\"Deployment (replicas: 2)\"},{\"ref\":\"rs\",\"nodeId\":\"entity-b1ffbad0\",\"name\":\"ReplicaSet\"},{\"ref\":\"pobj1\",\"nodeId\":\"entity-762fed19\",\"name\":\"Pod object 1\"},{\"ref\":\"pobj2\",\"nodeId\":\"entity-92916d65\",\"name\":\"Pod object 2\"},{\"ref\":\"w1\",\"nodeId\":\"system-group-259eed78\",\"name\":\"Worker node 1\"},{\"ref\":\"kl1\",\"nodeId\":\"service-1cd6d51b\",\"name\":\"kubelet (node 1)\"},{\"ref\":\"rt1\",\"nodeId\":\"service-693152d7\",\"name\":\"Container runtime (node 1)\"},{\"ref\":\"pod1\",\"nodeId\":\"system-group-b56f395d\",\"name\":\"Pod 1\"},{\"ref\":\"app1\",\"nodeId\":\"service-d7c7d679\",\"name\":\"app container (Pod 1)\"},{\"ref\":\"w2\",\"nodeId\":\"system-group-9516a494\",\"name\":\"Worker node 2\"},{\"ref\":\"kl2\",\"nodeId\":\"service-e813b55e\",\"name\":\"kubelet (node 2)\"},{\"ref\":\"rt2\",\"nodeId\":\"service-9cb7915b\",\"name\":\"Container runtime (node 2)\"},{\"ref\":\"pod2\",\"nodeId\":\"system-group-573fbde3\",\"name\":\"Pod 2\"},{\"ref\":\"app2\",\"nodeId\":\"service-13e6c733\",\"name\":\"app container (Pod 2)\"}],\"connections\":[\"edge-7218825b\",\"edge-16e592f8\",\"edge-891b83d0\",\"edge-0e0c74f4\",\"edge-f1257b32\",\"edge-7e81d581\",\"edge-2b0b031a\",\"edge-03efe130\",\"edge-79de4678\",\"edge-ae879645\",\"edge-21fbbb5f\",\"edge-277e56b3\",\"edge-32bb3f6d\",\"edge-6301e860\",\"edge-37535a23\",\"edge-8c92dcd8\",\"edge-299d95fb\",\"edge-ce8d4292\",\"edge-43c5fc80\"],\"errors\":[]}"
+      }
+     ]
+    },
+    "jsonrpc": "2.0",
+    "id": 1
+   }
+  },
+  {
+   "tool": "layoutCanvas",
+   "arguments": {
+    "canvasId": "4ab00390-1b04-4f51-bbc0-8de11dcf9e09",
+    "agentName": "Kiro"
+   },
+   "response": {
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"laidOut\":24}"
+      }
+     ]
+    },
+    "jsonrpc": "2.0",
+    "id": 1
+   }
+  },
+  {
+   "tool": "getCanvas",
+   "arguments": {
+    "canvasId": "4ab00390-1b04-4f51-bbc0-8de11dcf9e09",
+    "agentName": "Kiro"
+   },
+   "response": {
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"canvasId\":\"4ab00390-1b04-4f51-bbc0-8de11dcf9e09\",\"url\":\"http://localhost:3001/studio/4ab00390-1b04-4f51-bbc0-8de11dcf9e09\",\"people\":[\"Kiro\"],\"title\":\"Kubernetes: kubectl apply a 2-replica Deployment\",\"status\":\"draft\",\"nodes\":[{\"id\":\"actor-08eea811\",\"type\":\"Actor\",\"name\":\"kubectl\",\"summary\":\"Developer runs kubectl apply -f deployment.yaml (outside the cluster)\",\"position\":{\"x\":132,\"y\":571},\"size\":{\"width\":240,\"height\":112}},{\"id\":\"domain-group-dfecd6c7\",\"type\":\"Domain\",\"name\":\"Kubernetes cluster\",\"summary\":\"Control plane and two worker nodes\",\"version\":\"0.0.1\",\"position\":{\"x\":2065,\"y\":702},\"size\":{\"width\":3235.5,\"height\":1380.3333333333333},\"container\":true},{\"id\":\"system-group-d353c83d\",\"type\":\"System\",\"name\":\"Control plane\",\"summary\":\"Decides what should run and where\",\"version\":\"0.0.1\",\"position\":{\"x\":2883,\"y\":854},\"size\":{\"width\":1521,\"height\":996},\"container\":true,\"inside\":\"domain-group-dfecd6c7\"},{\"id\":\"service-11f0950e\",\"type\":\"Service\",\"name\":\"API server\",\"summary\":\"Front door to cluster state; everyone watches and writes through it\",\"version\":\"0.0.1\",\"position\":{\"x\":2888,\"y\":529},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-d353c83d\"},{\"id\":\"data-ebe427d7\",\"type\":\"Database\",\"name\":\"etcd\",\"summary\":\"Key-value store for cluster state\",\"version\":\"0.0.1\",\"position\":{\"x\":3383,\"y\":512},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-d353c83d\"},{\"id\":\"service-cd46b7c6\",\"type\":\"Service\",\"name\":\"Scheduler\",\"summary\":\"Picks a node for each unassigned Pod\",\"version\":\"0.0.1\",\"position\":{\"x\":2362,\"y\":1197},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-d353c83d\"},{\"id\":\"system-group-aec11b78\",\"type\":\"System\",\"name\":\"Controller manager\",\"summary\":\"Runs the controllers\",\"version\":\"0.0.1\",\"position\":{\"x\":2322,\"y\":749},\"size\":{\"width\":320,\"height\":404},\"container\":true,\"inside\":\"system-group-d353c83d\"},{\"id\":\"service-72943759\",\"type\":\"Service\",\"name\":\"Deployment controller\",\"summary\":\"Watches Deployments, creates a ReplicaSet\",\"version\":\"0.0.1\",\"position\":{\"x\":2322,\"y\":703},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-aec11b78\"},{\"id\":\"service-ba64e104\",\"type\":\"Service\",\"name\":\"ReplicaSet controller\",\"summary\":\"Watches ReplicaSets, creates Pod objects\",\"version\":\"0.0.1\",\"position\":{\"x\":2322,\"y\":855},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-aec11b78\"},{\"id\":\"system-group-d0f2db7b\",\"type\":\"System\",\"name\":\"API objects (stored in etcd)\",\"summary\":\"Created through the API server\",\"version\":\"0.0.1\",\"position\":{\"x\":3433,\"y\":958},\"size\":{\"width\":340,\"height\":708},\"container\":true,\"inside\":\"system-group-d353c83d\"},{\"id\":\"entity-c6b41900\",\"type\":\"Entity\",\"name\":\"Deployment (replicas: 2)\",\"summary\":\"Submitted by kubectl\",\"version\":\"0.0.1\",\"position\":{\"x\":3443,\"y\":760},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-d0f2db7b\"},{\"id\":\"entity-b1ffbad0\",\"type\":\"Entity\",\"name\":\"ReplicaSet\",\"summary\":\"Created by the Deployment controller\",\"version\":\"0.0.1\",\"position\":{\"x\":3443,\"y\":912},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-d0f2db7b\"},{\"id\":\"entity-762fed19\",\"type\":\"Entity\",\"name\":\"Pod object 1\",\"summary\":\"Created by the ReplicaSet controller; assigned to Worker node 1\",\"version\":\"0.0.1\",\"position\":{\"x\":3443,\"y\":1216},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-d0f2db7b\"},{\"id\":\"entity-92916d65\",\"type\":\"Entity\",\"name\":\"Pod object 2\",\"summary\":\"Created by the ReplicaSet controller; assigned to Worker node 2\",\"version\":\"0.0.1\",\"position\":{\"x\":3443,\"y\":1064},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-d0f2db7b\"},{\"id\":\"system-group-259eed78\",\"type\":\"System\",\"name\":\"Worker node 1\",\"summary\":\"Runs Pod 1\",\"version\":\"0.0.1\",\"position\":{\"x\":1158,\"y\":321},\"size\":{\"width\":1341.5,\"height\":418},\"container\":true,\"inside\":\"domain-group-dfecd6c7\"},{\"id\":\"service-1cd6d51b\",\"type\":\"Service\",\"name\":\"kubelet (node 1)\",\"summary\":\"Node agent: runs the Pods assigned to node 1\",\"version\":\"0.0.1\",\"position\":{\"x\":648,\"y\":387},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-259eed78\"},{\"id\":\"service-693152d7\",\"type\":\"Service\",\"name\":\"Container runtime (node 1)\",\"summary\":\"Starts containers, e.g. containerd\",\"version\":\"0.0.1\",\"position\":{\"x\":1166,\"y\":368},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-259eed78\"},{\"id\":\"system-group-b56f395d\",\"type\":\"System\",\"name\":\"Pod 1\",\"summary\":\"One replica\",\"version\":\"0.0.1\",\"position\":{\"x\":1629,\"y\":338},\"size\":{\"width\":320,\"height\":252},\"container\":true,\"inside\":\"system-group-259eed78\"},{\"id\":\"service-d7c7d679\",\"type\":\"Service\",\"name\":\"app container (Pod 1)\",\"summary\":\"The application container\",\"version\":\"0.0.1\",\"position\":{\"x\":1629,\"y\":368},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-b56f395d\"},{\"id\":\"system-group-9516a494\",\"type\":\"System\",\"name\":\"Worker node 2\",\"summary\":\"Runs Pod 2\",\"version\":\"0.0.1\",\"position\":{\"x\":1158,\"y\":790},\"size\":{\"width\":1341.5,\"height\":418},\"container\":true,\"inside\":\"domain-group-dfecd6c7\"},{\"id\":\"service-e813b55e\",\"type\":\"Service\",\"name\":\"kubelet (node 2)\",\"summary\":\"Node agent: runs the Pods assigned to node 2\",\"version\":\"0.0.1\",\"position\":{\"x\":648,\"y\":856},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-9516a494\"},{\"id\":\"service-9cb7915b\",\"type\":\"Service\",\"name\":\"Container runtime (node 2)\",\"summary\":\"Starts containers, e.g. containerd\",\"version\":\"0.0.1\",\"position\":{\"x\":1166,\"y\":837},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-9516a494\"},{\"id\":\"system-group-573fbde3\",\"type\":\"System\",\"name\":\"Pod 2\",\"summary\":\"One replica\",\"version\":\"0.0.1\",\"position\":{\"x\":1629,\"y\":807},\"size\":{\"width\":320,\"height\":252},\"container\":true,\"inside\":\"system-group-9516a494\"},{\"id\":\"service-13e6c733\",\"type\":\"Service\",\"name\":\"app container (Pod 2)\",\"summary\":\"The application container\",\"version\":\"0.0.1\",\"position\":{\"x\":1629,\"y\":837},\"size\":{\"width\":240,\"height\":112},\"inside\":\"system-group-573fbde3\"}],\"connections\":[{\"id\":\"edge-7218825b\",\"from\":\"actor-08eea811\",\"to\":\"service-11f0950e\",\"description\":\"kubectl submits Deployment API server\"},{\"id\":\"edge-16e592f8\",\"from\":\"service-11f0950e\",\"to\":\"data-ebe427d7\",\"description\":\"API server reads/writes state etcd\"},{\"id\":\"edge-891b83d0\",\"from\":\"service-cd46b7c6\",\"to\":\"service-11f0950e\",\"description\":\"Scheduler watches unassigned Pods API server\"},{\"id\":\"edge-0e0c74f4\",\"from\":\"service-72943759\",\"to\":\"service-11f0950e\",\"description\":\"Deployment controller watches & writes via API server\"},{\"id\":\"edge-f1257b32\",\"from\":\"service-ba64e104\",\"to\":\"service-11f0950e\",\"description\":\"ReplicaSet controller watches & writes via API server\"},{\"id\":\"edge-7e81d581\",\"from\":\"service-11f0950e\",\"to\":\"entity-c6b41900\",\"description\":\"API server stores Deployment (replicas: 2)\"},{\"id\":\"edge-2b0b031a\",\"from\":\"service-72943759\",\"to\":\"entity-c6b41900\",\"description\":\"Deployment controller watches Deployment (replicas: 2)\"},{\"id\":\"edge-03efe130\",\"from\":\"service-72943759\",\"to\":\"entity-b1ffbad0\",\"description\":\"Deployment controller creates ReplicaSet\"},{\"id\":\"edge-79de4678\",\"from\":\"service-ba64e104\",\"to\":\"entity-b1ffbad0\",\"description\":\"ReplicaSet controller watches ReplicaSet\"},{\"id\":\"edge-ae879645\",\"from\":\"service-ba64e104\",\"to\":\"entity-762fed19\",\"description\":\"ReplicaSet controller creates Pod object 1\"},{\"id\":\"edge-21fbbb5f\",\"from\":\"service-cd46b7c6\",\"to\":\"entity-762fed19\",\"description\":\"Scheduler assigns node 1 Pod object 1\"},{\"id\":\"edge-277e56b3\",\"from\":\"service-ba64e104\",\"to\":\"entity-92916d65\",\"description\":\"ReplicaSet controller creates Pod object 2\"},{\"id\":\"edge-32bb3f6d\",\"from\":\"service-cd46b7c6\",\"to\":\"entity-92916d65\",\"description\":\"Scheduler assigns node 2 Pod object 2\"},{\"id\":\"edge-6301e860\",\"from\":\"service-1cd6d51b\",\"to\":\"service-11f0950e\",\"description\":\"kubelet (node 1) watches Pods for node 1 API server\"},{\"id\":\"edge-37535a23\",\"from\":\"service-1cd6d51b\",\"to\":\"service-693152d7\",\"description\":\"kubelet (node 1) asks to start container Container runtime (node 1)\"},{\"id\":\"edge-8c92dcd8\",\"from\":\"service-693152d7\",\"to\":\"service-d7c7d679\",\"description\":\"Container runtime (node 1) starts app container (Pod 1)\"},{\"id\":\"edge-299d95fb\",\"from\":\"service-e813b55e\",\"to\":\"service-11f0950e\",\"description\":\"kubelet (node 2) watches Pods for node 2 API server\"},{\"id\":\"edge-ce8d4292\",\"from\":\"service-e813b55e\",\"to\":\"service-9cb7915b\",\"description\":\"kubelet (node 2) asks to start container Container runtime (node 2)\"},{\"id\":\"edge-43c5fc80\",\"from\":\"service-9cb7915b\",\"to\":\"service-13e6c733\",\"description\":\"Container runtime (node 2) starts app container (Pod 2)\"}],\"hotspots\":[],\"comments\":[]}"
+      }
+     ]
+    },
+    "jsonrpc": "2.0",
+    "id": 1
+   },
+   "note": "read-only, after drawing, to record the canvas"
+  }
+ ]
+}

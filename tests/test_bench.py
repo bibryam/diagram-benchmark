@@ -105,6 +105,20 @@ class Bench(unittest.TestCase):
             self.assertIn(v, readme)
         self.assertIn("| d2 v9 | H | 2.0 | m-1 | R | S |", (self.tmp / "results/README.md").read_text())
 
+    def test_skill_needs_name_source_revision(self):
+        self.run_cli("import", "d2", "--config", "agent+skill", "--skill", "s", "--skill-source", "https://x",
+                     "--skill-revision", "abc", "--edition", "e", "--workflow", "w", "--provenance", "p",
+                     "--export", str(self.tmp / "fixture.png"))
+        self.run_cli("build")
+        self.assertEqual(self.run_cli("check").returncode, 0)
+        f = next((self.tmp / "results/d2").iterdir()) / "run.json"
+        d = json.loads(f.read_text())
+        del d["skill"]["source"]
+        f.write_text(json.dumps(d))
+        r = self.run_cli("check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("skill needs name, source and revision", r.stdout)
+
     def test_tracked_env_local_fails_check(self):
         self.run_cli("build")
         git = lambda *a: subprocess.run(["git", "-C", str(self.tmp), *a], capture_output=True, text=True)

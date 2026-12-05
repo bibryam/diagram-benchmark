@@ -24,3 +24,8 @@ tools/drawio/work/
 *.jar
 *.jre
 jdk-*/
+
+# tool scaffolds and app downloads
+tools/*/work/
+*.dmg
+*.app/

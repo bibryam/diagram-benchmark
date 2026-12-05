@@ -351,7 +351,9 @@ def gallery_md():
     out = []
     for r in runs:  # runs without an export are listed in text only; their previews are not tool output
         if not ok(r) and r["status"]["generation"] == "success":
-            out.append("Not shown (no export from the tool): [%s %s](%s). %s\n" % (r["tool"], r["run_id"], rel(r["_dir"]) + "/", r["status"].get("detail", "")))
+            sk = r.get("skill")
+            skt = " (%s, skill: %s %s from %s)" % (r["configuration"], sk["name"], sk.get("revision"), sk.get("source")) if isinstance(sk, dict) else ""
+            out.append("Not shown (no export from the tool): [%s %s](%s)%s. %s\n" % (r["tool"], r["run_id"], rel(r["_dir"]) + "/", skt, r["status"].get("detail", "")))
     for t in tools():
         mine = [r for r in good if r["tool"] == t["slug"]]
         if not mine:
@@ -496,6 +498,9 @@ def cmd_check(a):
             errs.append("%s has bad configuration" % where)
         if (r["configuration"] == "agent+skill") != bool(r.get("skill")):
             errs.append("%s: skill must be set exactly for agent+skill" % where)
+        elif r.get("skill") and not (isinstance(r["skill"], dict) and all(
+                str(r["skill"].get(k, "")).strip() for k in ("name", "source", "revision"))):
+            errs.append("%s: skill needs name, source and revision" % where)
         if r["prompt"]["sha256"] not in hashes:
             errs.append("%s: prompt hash matches no snapshot in prompts/" % where)
         for v in r["artifacts"].values():

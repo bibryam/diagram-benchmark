@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "tldraw",
+  "edition": "tldraw SDK 5.7.0 (open-source npm package, development mode, no license key), local",
+  "date": "2026-12-05T10:20:20+00:00",
+  "configuration": "agent",
+  "workflow": "agent via SDK",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (kirocrew --version)",
+  "tool_version": "tldraw 5.7.0 (npm; node_modules/tldraw/package.json), react 19.3.1, Playwright Chromium 1255 headless",
+  "integration_route": "Not the tldraw MCP App (it shows its canvas inside a host chat UI such as Cursor; Kiro has no such view). Host agent writes JavaScript that calls the tldraw editor API (createShape, createBinding); the stock <Tldraw /> component renders it in headless Chromium on 127.0.0.1; tldraw's own editor.getSvgString() and editor.toImage() write SVG and PNG. This is tldraw's own renderer and export code, not another renderer.",
+  "settings": "Default light theme; sans font; shape size s (m for node and plane boxes); arrows bound to shape centres; export background on, padding 32, PNG pixelRatio 2; Chromium started with --no-sandbox because its own sandbox cannot start inside the agent's macOS sandbox",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "export": [
+      "export.svg",
+      "export.png"
+    ],
+    "preview": "export.png",
+    "source": "source.js",
+    "snapshot": "snapshot.json"
+  },
+  "reproduction": "See tools/tldraw/NOTES.md. python3 scripts/bench.py run tldraw --source <your source.js>",
+  "provenance": "Rendered and exported by the tldraw SDK 5.7.0 export pipeline (getSvgString, toImage); drawing code written by the host agent. snapshot.json is editor.getSnapshot() of the same canvas.",
+  "reuse_terms": "unknown (tldraw license; no output licence statement found)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is: one source.js, one render, not edited after viewing. Host observations, not scores: kubectl sits outside the dashed cluster box; control plane has API server, etcd, controller manager (with Deployment and ReplicaSet controllers) and scheduler; an API objects box shows Deployment, ReplicaSet and two Pod objects with watches/creates arrows; both workers show kubelet, container runtime and a Pod with one app container. Mistakes kept: the 'Kubernetes cluster' title sits on the control plane border; the worker-1 kubelet arrow runs through etcd and over its read/write arrow; the worker-2 kubelet arrow crosses the scheduler box; the scheduler label wraps into a narrow column ('unassig ned') and overlaps the controller-manager border; the two 'watch & write' labels crowd each other. No 'made with tldraw' watermark appeared (development mode). Time and cost not measured. The host session had read the benchmark brief before drawing, so it was not a blank-context session."
+}

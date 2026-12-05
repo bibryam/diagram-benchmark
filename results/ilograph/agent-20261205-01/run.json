@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "ilograph",
+  "edition": "Ilograph Desktop 2.4.8 (macOS arm64), 14-day free trial, local",
+  "date": "2026-12-05T10:16:30+00:00",
+  "configuration": "agent",
+  "workflow": "agent via desktop app automation",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (kirocrew --version)",
+  "tool_version": "Ilograph Desktop 2.4.8 (package.json in app.asar; DMG from ilograph.com/desktop)",
+  "integration_route": "No MCP or CLI. Host agent writes Ilograph YAML (spec at ilograph.com/docs/spec); Ilograph Desktop opens it (File > Open) and its own File > Export to Image... writes the PNG. Playwright Electron clicks the menu items and answers the open/save dialogs with file paths.",
+  "settings": "Default app window (1600x1000 logical, Retina 2x); first perspective 'kubectl apply'; default theme; Electron started with --no-sandbox because Chromium's own sandbox cannot start inside the agent's macOS sandbox",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "export": [
+      "export.png"
+    ],
+    "preview": "export.png",
+    "source": "source.ilograph"
+  },
+  "reproduction": "See tools/ilograph/NOTES.md. python3 scripts/bench.py run ilograph --source <your .ilograph file>",
+  "provenance": "Rendered and exported by Ilograph Desktop 2.4.8 (Export to Image = the app's own capture of its window); YAML written by the host agent.",
+  "reuse_terms": "unknown (Ilograph Desktop EULA; no output licence statement found)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is: one YAML source, not edited after viewing. Export attempt 1 opened the app's built-in demo diagram instead of the file (file passed on argv was ignored), so that PNG was discarded; attempt 2 opened the same unchanged source.ilograph via File > Open and exported it. The app's PNG export includes its YAML editor pane on the left and the empty notes pane on the right; this is how Ilograph exports, not a crop. Host observations, not scores: all control-plane parts, both workers with kubelet, runtime and Pod with app container, and an API objects box are present; boxes are tall and narrow and node labels are rotated; many long arrows cross between workers, the API server and the API objects box; the scheduler label is cut to 'watch un...'; 'Kubernetes cluster' and 'Controller manager' titles are tiny; kubectl sits outside the cluster box. Ilograph's own HTML export (File > Export...) was not tried. Time and cost not measured. The host session had read the benchmark brief before drawing, so it was not a blank-context session. The Ilograph agent skill (github.com/ilograph/skills) was not used: it generates sequence diagrams from a codebase, not this task."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "run_id": "agent-plus-skill-20261205-01",
+  "tool": "simplediagrams",
+  "edition": "SimpleDiagrams 5.4.2 (macOS, website download with 7-day free trial) + simplediagrams-diagram-skill 0.7.0, local",
+  "date": "2026-12-05T10:25:00+00:00",
+  "configuration": "agent+skill",
+  "workflow": "agent with skill (document only; export not run)",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (kirocrew --version)",
+  "tool_version": "SimpleDiagrams 5.4.2 (CFBundleShortVersionString of the downloaded app); skill 0.7.0 (VERSIONS.md, git 8a191fd 2026-11-19)",
+  "integration_route": "Official agent skill github.com/mcquilleninteractive/simplediagrams-diagram-skill: host agent writes the JSON spec, the skill's build_diagram.py writes the .simplediagram package. Export to an image happens only inside the SimpleDiagrams Mac app (no CLI, no AppleScript dictionary), so it was not run.",
+  "settings": "Skill defaults; one page 'kubectl apply'; builder run with local Python 3 and Pydantic 2.14.1 (no uv)",
+  "skill": {
+    "name": "simplediagrams-diagram-skill",
+    "source": "https://github.com/mcquilleninteractive/simplediagrams-diagram-skill",
+    "revision": "8a191fd",
+    "version": "0.7.0"
+  },
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "not-attempted",
+    "detail": "Pending owner manual export. Export is GUI-only in the SimpleDiagrams app; the owner must open source.simplediagram in the app and export a PNG (manual import)."
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.simplediagram/document.json",
+    "spec": "source.spec.json"
+  },
+  "reproduction": "See tools/simplediagrams/NOTES.md. python3 tools/simplediagrams/bin/skill/scripts/build_diagram.py source.spec.json NEW.simplediagram",
+  "provenance": "Document package written by the official SimpleDiagrams skill builder from a spec written by the host agent. No image of it exists yet; the skill's wireframe preview SVG shows frames only, not SimpleDiagrams rendering, and is not included.",
+  "reuse_terms": "unknown (SimpleDiagrams EULA; skill is MIT)",
+  "imported": false,
+  "notes": "First completed spec, kept as is: built once, not edited after any preview. The builder check reports 24 shapes, 16 connectors, 0 errors and 1 layout warning: '5 pair(s) of connectors cross'. The drawing has not been seen as SimpleDiagrams renders it, so no visual observations are recorded. Time and cost not measured. The host session had read the benchmark brief before drawing."
+}

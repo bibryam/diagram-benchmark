@@ -31,6 +31,8 @@ Each picture links to that run's folder (results/<tool>/<run-id>/), where the fu
 <!-- gallery:start -->
 Not shown (no export from the tool): [excalidraw agent-20261205-01](results/excalidraw/agent-20261205-01/). The MCP has no tool that returns a PNG, SVG or .excalidraw file. create_view only stores a checkpoint and the picture is drawn by a widget inside an MCP Apps host. export_to_excalidraw is widget-only and uploads to excalidraw.com for a share link (not used: public upload). The preview was produced outside the MCP by running the server repo's own widget code (src/mcp-app.tsx) in a mock host in headless Chrome.
 
+Not shown (no export from the tool): [simplediagrams agent-plus-skill-20261205-01](results/simplediagrams/agent-plus-skill-20261205-01/) (agent+skill, skill: simplediagrams-diagram-skill 8a191fd from https://github.com/mcquilleninteractive/simplediagrams-diagram-skill). Pending owner manual export. Export is GUI-only in the SimpleDiagrams app; the owner must open source.simplediagram in the app and export a PNG (manual import).
+
 ### Archi
 
 | &nbsp; |
@@ -85,6 +87,15 @@ All attempts: [agent-20261205-01](results/drawio/agent-20261205-01/run.json) (ok
 
 All attempts: [agent-20261205-01](results/drawago/agent-20261205-01/run.json) (ok)
 
+### EventCatalog
+
+| &nbsp; |
+|---|
+| <a href="results/eventcatalog/agent-20261205-01/"><img src="results/eventcatalog/agent-20261205-01/preview.png" width="700" alt="EventCatalog, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/eventcatalog/agent-20261205-01/) (details, source, logs)<br>Workflow: Primitives operated by the host agent: the host agent (Kiro) called the Studio canvas MCP tools over HTTP JSON-RPC: createCanvas (new blank canvas), ONE addToCanvas call with 24 new components (domain-group, system-groups, services, data, entities, actor) and 19 edges with its own labels, then ONE layoutCanvas as the tool description asks. No correction or second draw. Export: EventCatalog's own canvas menu 'Export image…' clicked in headless Chromium (Playwright); native source from the same menu's 'Save to file…'.<br>Tool version: @eventcatalog/core 5.21.1 (node_modules package.json; dev log 'eventcatalog v5.21.1'); MCP serverInfo 'EventCatalog MCP Server' 1.3.0; scaffolded with @eventcatalog/create-eventcatalog 4.6.3; Node v26.12.0; Playwright 1.65.2 Chromium headless<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (read with `kirocrew --version` in this run)<br>Model: claude-opus-5.5 (named in the KiroCrew session context and set as agent.model on 2026-12-05; the exact model id of the request was not shown to the run)<br>Route: Built-in EventCatalog MCP server at http://localhost:3001/docs/mcp (Streamable HTTP, no auth), Studio canvas tools, called by tools/eventcatalog/mcp_call.py. Export through the Studio web UI menu, driven by tools/eventcatalog/export_ui.mjs.<br>Settings: Catalog scaffolded with `npx @eventcatalog/create-eventcatalog@latest catalog --empty --organization-name "Diagram Benchmark" --use-npm --no-github-actions` (skills prompt answered no); only change: output 'static' -> 'server' (needed for MCP). Default dark theme in the UI; level L3 (default); viewport 1600x1000; no skill, no 'Draw with AI', no catalog resources used.<br>Note: Export image… downloads a PNG straight away (no dialog): 7504x3212 RGBA, dark background, 'Made with EventCatalog · eventcatalog.dev' badge bottom right. PNG only; the product offers no SVG export. |
+
+All attempts: [agent-20261205-01](results/eventcatalog/agent-20261205-01/run.json) (ok)
+
 ### Excalidraw
 
 | &nbsp; |
@@ -102,6 +113,15 @@ All attempts: [agent-20261205-01](results/excalidraw/agent-20261205-01/run.json)
 | **agent**<br>Run: [agent-20261205-01](results/graphviz/agent-20261205-01/) (details, source, logs)<br>Workflow: agent via CLI<br>Tool version: dot - graphviz version 16.1.2 (20261121.0218) (Homebrew graphviz 16.1.2, local)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (copied from the d2 run record, not re-read)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: `dot` CLI (no official MCP). Host agent writes DOT; dot renders SVG and PNG.<br>Settings: dot layout engine; default DPI; no plugins |
 
 All attempts: [agent-20261205-01](results/graphviz/agent-20261205-01/run.json) (ok)
+
+### Ilograph
+
+| &nbsp; |
+|---|
+| <a href="results/ilograph/agent-20261205-01/"><img src="results/ilograph/agent-20261205-01/export.png" width="700" alt="Ilograph, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/ilograph/agent-20261205-01/) (details, source, logs)<br>Workflow: agent via desktop app automation<br>Tool version: Ilograph Desktop 2.4.8 (package.json in app.asar; DMG from ilograph.com/desktop)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (kirocrew --version)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: No MCP or CLI. Host agent writes Ilograph YAML (spec at ilograph.com/docs/spec); Ilograph Desktop opens it (File > Open) and its own File > Export to Image... writes the PNG. Playwright Electron clicks the menu items and answers the open/save dialogs with file paths.<br>Settings: Default app window (1600x1000 logical, Retina 2x); first perspective 'kubectl apply'; default theme; Electron started with --no-sandbox because Chromium's own sandbox cannot start inside the agent's macOS sandbox |
+
+All attempts: [agent-20261205-01](results/ilograph/agent-20261205-01/run.json) (ok)
 
 ### LikeC4
 
@@ -138,6 +158,15 @@ All attempts: [agent-20261205-01](results/plantuml/agent-20261205-01/run.json) (
 | **agent**<br>Run: [agent-20261205-01](results/structurizr/agent-20261205-01/) (details, source, logs)<br>Workflow: Host agent wrote Structurizr DSL from the prompt; `export -format png` and `-format svg` of the same DSL produced the images with the tool's own browser-based renderer (Playwright-driven headless browser rendering a static site). No other renderer was used.<br>Tool version: structurizr-2026.09.19-playwright.war; version command prints structurizr-*: 6.2.3<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: unknown (not read in this run)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Local CLI-style command: java -jar structurizr-playwright.war export (Temurin JRE 21.0.13.1 downloaded into tools/structurizr/bin, gitignored). Official MCP (mcp.structurizr.com / structurizr/mcp) NOT used: it only validates DSL and exports PlantUML/Mermaid text, no image.<br>Settings: autoLayout tb; light mode; default animation off; custom styles for fill colour and rounded boxes; no theme; no skill<br>Note: PNG and SVG exported on the first try from the first DSL. Drawing has modelling flaws, see notes. |
 
 All attempts: [agent-20261205-01](results/structurizr/agent-20261205-01/run.json) (ok)
+
+### tldraw
+
+| &nbsp; |
+|---|
+| <a href="results/tldraw/agent-20261205-01/"><img src="results/tldraw/agent-20261205-01/export.png" width="700" alt="tldraw, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/tldraw/agent-20261205-01/) (details, source, logs)<br>Workflow: agent via SDK<br>Tool version: tldraw 5.7.0 (npm; node_modules/tldraw/package.json), react 19.3.1, Playwright Chromium 1255 headless<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (kirocrew --version)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Not the tldraw MCP App (it shows its canvas inside a host chat UI such as Cursor; Kiro has no such view). Host agent writes JavaScript that calls the tldraw editor API (createShape, createBinding); the stock <Tldraw /> component renders it in headless Chromium on 127.0.0.1; tldraw's own editor.getSvgString() and editor.toImage() write SVG and PNG. This is tldraw's own renderer and export code, not another renderer.<br>Settings: Default light theme; sans font; shape size s (m for node and plane boxes); arrows bound to shape centres; export background on, padding 32, PNG pixelRatio 2; Chromium started with --no-sandbox because its own sandbox cannot start inside the agent's macOS sandbox |
+
+All attempts: [agent-20261205-01](results/tldraw/agent-20261205-01/run.json) (ok)
 <!-- gallery:end -->
 
 ## How we compare
@@ -171,13 +200,13 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | [draw.io](https://www.drawio.com) | tested | Official MCP Tool Server @drawio/mcp 1.14.0 (npm, local stdio) plus draw.io Desktop 32.8.0 CLI for export; hosted MCP App Server at https://mcp.draw.io/mcp exists but was not run. Route: Local @drawio/mcp over stdio: create_drawio_file saves a .drawio file (verified by running). The tool server cannot export PNG/SVG; export used the draw.io Desktop CLI (draw.io -x -f png/svg). Hosted mcp.draw.io/mcp renders inline in chat and exports only from the viewer toolbar (README, not run). |
 | [Drawago](https://drawago.com) | tested | Drawago hosted, free plan (docs: free, plans for large teams may appear later); API key route. Route: Official remote MCP at https://mcp.drawago.com/mcp (Streamable HTTP). API key in header X-Api-Key (verified by use). 48 tools; no prompt-to-diagram tool, the host agent draws with draw_skeleton. |
 | [Eraser](https://www.eraser.io) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
-| [EventCatalog](https://www.eventcatalog.dev) | listed | Not runnable for this task: Built for event-driven catalogs: its canvas only offers EventCatalog component types, and image export is UI-only. It could draw a rough version via Studio's MCP canvas tools (no account needed), but not as Kubernetes shapes. |
+| [EventCatalog](https://www.eventcatalog.dev) | tested | EventCatalog 5.21.1 open source (@eventcatalog/core), local `eventcatalog dev` with Studio (experimental), output 'server'. Route: Built-in MCP server at http://localhost:<port>/docs/mcp (Streamable HTTP, no auth; serverInfo 'EventCatalog MCP Server' 1.3.0). With Studio on it adds canvas tools; the host agent drew with createCanvas, addToCanvas (new components, nested groups, own edge labels) and layoutCanvas (verified by running 2026-12-05). No prompt-to-diagram MCP tool; export is the Studio UI menu 'Export image…', driven in headless Chromium. |
 | [Excalidraw](https://excalidraw.com) | tested | Excalidraw open source MCP App (excalidraw/excalidraw-mcp v0.3.2, MIT), remote https://mcp.excalidraw.com. Plus excluded.. Route: Remote MCP (Streamable HTTP, no auth) at https://mcp.excalidraw.com/mcp, or local build (node dist/index.js --stdio). Model tools: read_me, create_view. App-only tools: export_to_excalidraw, save_checkpoint, read_checkpoint. Verified by tools/list on 2026-12-05 and the repo source. |
 | [FigJam](https://www.figma.com/figjam/) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Gliffy](https://www.gliffy.com) | listed | manual import; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Graphviz](https://graphviz.org) | tested | Graphviz 16.1.2 dot CLI (Homebrew bottle), local. Route: `dot` CLI; no official MCP. Host agent writes DOT, `dot` renders SVG and PNG (verified by running, workflow agent via CLI). |
 | [IcePanel](https://icepanel.io) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
-| [Ilograph](https://www.ilograph.com) | listed | CLI, API or skill; hosted account needed |
+| [Ilograph](https://www.ilograph.com) | tested | Ilograph Desktop 2.4.8 (macOS arm64), 14-day free trial with no registration, local. Route: No official MCP; official agent skill (github.com/ilograph/skills) makes sequence diagrams from code, not used. Host agent writes Ilograph YAML; Ilograph Desktop opens it and its File > Export to Image writes the PNG (verified by running, workflow agent via desktop app automation with Playwright Electron). |
 | [InfraMap](https://github.com/cycloidio/inframap) | listed | Not runnable for this task: Draws only Terraform state or HCL; it has no prompt input, so it cannot draw this Kubernetes diagram. |
 | [LikeC4](https://likec4.dev) | tested | LikeC4 CLI 1.61.1 (npm likec4), open source. Route: Local CLI: host agent writes LikeC4 DSL (.c4), `likec4 export png` renders it (headless Chromium via Playwright). Official MCP (`likec4 mcp`, also @likec4/mcp) only queries an existing model; its preview-view tool renders only in an MCP Apps host; not used as drawing route. Agent skill likec4-dsl exists (npx skills add https://likec4.dev/); not used. |
 | [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator) | listed | Not runnable for this task: Enterprise add-on that diagrams imported live AWS/Azure/GCP data; even its Cloud Agent works from live cloud data, not from a free prompt. Use the Lucidchart entry for prompt drawing. |
@@ -185,11 +214,11 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | [Mermaid](https://mermaid.js.org) | tested | Mermaid open source 12.4.1 with @mermaid-js/mermaid-cli 12.2.0 (npm). Not Mermaid AI.. Route: Local CLI `mmdc` (@mermaid-js/mermaid-cli); host agent writes Mermaid text, CLI renders SVG/PNG/PDF. No official MCP for open-source Mermaid found in mermaid.js.org docs (the commercial Mermaid Chart/Mermaid AI product has its own MCP, not tested, account needed). |
 | [Mermaid AI](https://mermaid.ai) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Miro](https://miro.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
-| [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | listed | manual import |
+| [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | blocked | Not runnable for this task: Not installed, and the trial needs an Omni Account sign-in. The brief forbids sign-up or a trial that needs an account. |
 | [PlantUML](https://plantuml.com) | tested | @plantuml/mcp-js 0.2.4 (npm, MIT), local stdio MCP server; PlantUML engine 1.2026.10 compiled to JavaScript. Route: Official local MCP server `@plantuml/mcp-js` over stdio (`npx -y @plantuml/mcp-js`). Tools: plantuml_version, check_syntax, render_diagram, explain_diagram. Verified by running 0.2.4. |
-| [SimpleDiagrams](https://simplediagrams.com) | listed | manual import |
+| [SimpleDiagrams](https://simplediagrams.com) | blocked | manual import; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Structurizr](https://structurizr.com) | tested | Structurizr 2026.09.19 (single program; .war with Playwright). Old CLI/Lite/on-premises/cloud are end of life.. Route: Local `export` command (java -jar structurizr-playwright.war export -format png/svg) from DSL written by the agent. Official MCP only validates DSL and exports PlantUML/Mermaid text, not images; not run. |
-| [tldraw](https://tldraw.com) | listed | drawing MCP (as researched); hosted account needed |
+| [tldraw](https://tldraw.com) | tested | tldraw SDK 5.7.0 (open-source npm package) in headless Chromium, development mode on 127.0.0.1, local. Route: Official MCP (mcp.tldraw.com) needs tldraw.com OAuth sign-in (401 without), not used. Host agent writes tldraw editor API calls; the SDK's own getSvgString/toImage export writes SVG and PNG (verified by running, workflow agent via SDK). |
 | [ToDiagram](https://todiagram.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Whimsical](https://whimsical.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 <!-- tools:end -->

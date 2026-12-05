@@ -1,0 +1,474 @@
+{
+  "type": "eventcatalog-diagram",
+  "version": 1,
+  "source": "https://www.eventcatalog.dev",
+  "model": {
+    "title": "Kubernetes: kubectl apply a 2-replica Deployment",
+    "resources": [
+      {
+        "id": "actor-08eea811",
+        "type": "actor",
+        "name": "kubectl",
+        "summary": "Developer runs kubectl apply -f deployment.yaml (outside the cluster)"
+      },
+      {
+        "id": "domain-group-dfecd6c7",
+        "type": "domain",
+        "name": "Kubernetes cluster",
+        "summary": "Control plane and two worker nodes",
+        "version": "0.0.1"
+      },
+      {
+        "id": "system-group-d353c83d",
+        "type": "system",
+        "name": "Control plane",
+        "summary": "Decides what should run and where",
+        "version": "0.0.1",
+        "parent": "domain-group-dfecd6c7"
+      },
+      {
+        "id": "service-11f0950e",
+        "type": "service",
+        "name": "API server",
+        "summary": "Front door to cluster state; everyone watches and writes through it",
+        "version": "0.0.1",
+        "parent": "system-group-d353c83d"
+      },
+      {
+        "id": "data-ebe427d7",
+        "type": "container",
+        "name": "etcd",
+        "summary": "Key-value store for cluster state",
+        "version": "0.0.1",
+        "parent": "system-group-d353c83d"
+      },
+      {
+        "id": "service-cd46b7c6",
+        "type": "service",
+        "name": "Scheduler",
+        "summary": "Picks a node for each unassigned Pod",
+        "version": "0.0.1",
+        "parent": "system-group-d353c83d"
+      },
+      {
+        "id": "system-group-aec11b78",
+        "type": "system",
+        "name": "Controller manager",
+        "summary": "Runs the controllers",
+        "version": "0.0.1",
+        "parent": "system-group-d353c83d"
+      },
+      {
+        "id": "service-72943759",
+        "type": "service",
+        "name": "Deployment controller",
+        "summary": "Watches Deployments, creates a ReplicaSet",
+        "version": "0.0.1",
+        "parent": "system-group-aec11b78"
+      },
+      {
+        "id": "service-ba64e104",
+        "type": "service",
+        "name": "ReplicaSet controller",
+        "summary": "Watches ReplicaSets, creates Pod objects",
+        "version": "0.0.1",
+        "parent": "system-group-aec11b78"
+      },
+      {
+        "id": "system-group-d0f2db7b",
+        "type": "system",
+        "name": "API objects (stored in etcd)",
+        "summary": "Created through the API server",
+        "version": "0.0.1",
+        "parent": "system-group-d353c83d"
+      },
+      {
+        "id": "entity-c6b41900",
+        "type": "entity",
+        "name": "Deployment (replicas: 2)",
+        "summary": "Submitted by kubectl",
+        "version": "0.0.1",
+        "properties": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "createdAt",
+            "type": "string"
+          }
+        ],
+        "parent": "system-group-d0f2db7b"
+      },
+      {
+        "id": "entity-b1ffbad0",
+        "type": "entity",
+        "name": "ReplicaSet",
+        "summary": "Created by the Deployment controller",
+        "version": "0.0.1",
+        "properties": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "createdAt",
+            "type": "string"
+          }
+        ],
+        "parent": "system-group-d0f2db7b"
+      },
+      {
+        "id": "entity-762fed19",
+        "type": "entity",
+        "name": "Pod object 1",
+        "summary": "Created by the ReplicaSet controller; assigned to Worker node 1",
+        "version": "0.0.1",
+        "properties": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "createdAt",
+            "type": "string"
+          }
+        ],
+        "parent": "system-group-d0f2db7b"
+      },
+      {
+        "id": "entity-92916d65",
+        "type": "entity",
+        "name": "Pod object 2",
+        "summary": "Created by the ReplicaSet controller; assigned to Worker node 2",
+        "version": "0.0.1",
+        "properties": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "createdAt",
+            "type": "string"
+          }
+        ],
+        "parent": "system-group-d0f2db7b"
+      },
+      {
+        "id": "system-group-259eed78",
+        "type": "system",
+        "name": "Worker node 1",
+        "summary": "Runs Pod 1",
+        "version": "0.0.1",
+        "parent": "domain-group-dfecd6c7"
+      },
+      {
+        "id": "service-1cd6d51b",
+        "type": "service",
+        "name": "kubelet (node 1)",
+        "summary": "Node agent: runs the Pods assigned to node 1",
+        "version": "0.0.1",
+        "parent": "system-group-259eed78"
+      },
+      {
+        "id": "service-693152d7",
+        "type": "service",
+        "name": "Container runtime (node 1)",
+        "summary": "Starts containers, e.g. containerd",
+        "version": "0.0.1",
+        "parent": "system-group-259eed78"
+      },
+      {
+        "id": "system-group-b56f395d",
+        "type": "system",
+        "name": "Pod 1",
+        "summary": "One replica",
+        "version": "0.0.1",
+        "parent": "system-group-259eed78"
+      },
+      {
+        "id": "service-d7c7d679",
+        "type": "service",
+        "name": "app container (Pod 1)",
+        "summary": "The application container",
+        "version": "0.0.1",
+        "parent": "system-group-b56f395d"
+      },
+      {
+        "id": "system-group-9516a494",
+        "type": "system",
+        "name": "Worker node 2",
+        "summary": "Runs Pod 2",
+        "version": "0.0.1",
+        "parent": "domain-group-dfecd6c7"
+      },
+      {
+        "id": "service-e813b55e",
+        "type": "service",
+        "name": "kubelet (node 2)",
+        "summary": "Node agent: runs the Pods assigned to node 2",
+        "version": "0.0.1",
+        "parent": "system-group-9516a494"
+      },
+      {
+        "id": "service-9cb7915b",
+        "type": "service",
+        "name": "Container runtime (node 2)",
+        "summary": "Starts containers, e.g. containerd",
+        "version": "0.0.1",
+        "parent": "system-group-9516a494"
+      },
+      {
+        "id": "system-group-573fbde3",
+        "type": "system",
+        "name": "Pod 2",
+        "summary": "One replica",
+        "version": "0.0.1",
+        "parent": "system-group-9516a494"
+      },
+      {
+        "id": "service-13e6c733",
+        "type": "service",
+        "name": "app container (Pod 2)",
+        "summary": "The application container",
+        "version": "0.0.1",
+        "parent": "system-group-573fbde3"
+      }
+    ],
+    "relations": [
+      {
+        "from": "actor-08eea811",
+        "to": "service-11f0950e",
+        "kind": "connects",
+        "label": "submits Deployment"
+      },
+      {
+        "from": "service-11f0950e",
+        "to": "data-ebe427d7",
+        "kind": "writes"
+      },
+      {
+        "from": "service-cd46b7c6",
+        "to": "service-11f0950e",
+        "kind": "connects",
+        "label": "watches unassigned Pods"
+      },
+      {
+        "from": "service-72943759",
+        "to": "service-11f0950e",
+        "kind": "connects",
+        "label": "watches & writes via"
+      },
+      {
+        "from": "service-ba64e104",
+        "to": "service-11f0950e",
+        "kind": "connects",
+        "label": "watches & writes via"
+      },
+      {
+        "from": "service-11f0950e",
+        "to": "entity-c6b41900",
+        "kind": "connects",
+        "label": "stores"
+      },
+      {
+        "from": "service-72943759",
+        "to": "entity-c6b41900",
+        "kind": "connects",
+        "label": "watches"
+      },
+      {
+        "from": "service-72943759",
+        "to": "entity-b1ffbad0",
+        "kind": "connects",
+        "label": "creates"
+      },
+      {
+        "from": "service-ba64e104",
+        "to": "entity-b1ffbad0",
+        "kind": "connects",
+        "label": "watches"
+      },
+      {
+        "from": "service-ba64e104",
+        "to": "entity-762fed19",
+        "kind": "connects",
+        "label": "creates"
+      },
+      {
+        "from": "service-cd46b7c6",
+        "to": "entity-762fed19",
+        "kind": "connects",
+        "label": "assigns node 1"
+      },
+      {
+        "from": "service-ba64e104",
+        "to": "entity-92916d65",
+        "kind": "connects",
+        "label": "creates"
+      },
+      {
+        "from": "service-cd46b7c6",
+        "to": "entity-92916d65",
+        "kind": "connects",
+        "label": "assigns node 2"
+      },
+      {
+        "from": "service-1cd6d51b",
+        "to": "service-11f0950e",
+        "kind": "connects",
+        "label": "watches Pods for node 1"
+      },
+      {
+        "from": "service-1cd6d51b",
+        "to": "service-693152d7",
+        "kind": "connects",
+        "label": "asks to start container"
+      },
+      {
+        "from": "service-693152d7",
+        "to": "service-d7c7d679",
+        "kind": "connects",
+        "label": "starts"
+      },
+      {
+        "from": "service-e813b55e",
+        "to": "service-11f0950e",
+        "kind": "connects",
+        "label": "watches Pods for node 2"
+      },
+      {
+        "from": "service-e813b55e",
+        "to": "service-9cb7915b",
+        "kind": "connects",
+        "label": "asks to start container"
+      },
+      {
+        "from": "service-9cb7915b",
+        "to": "service-13e6c733",
+        "kind": "connects",
+        "label": "starts"
+      }
+    ],
+    "layout": {
+      "messages": {
+        "actor-08eea811": {
+          "x": 12,
+          "y": 515
+        },
+        "domain-group-dfecd6c7": {
+          "x": 448,
+          "y": 12,
+          "width": 3236,
+          "height": 1380
+        },
+        "system-group-d353c83d": {
+          "x": 1675,
+          "y": 344,
+          "width": 1521,
+          "height": 996
+        },
+        "service-11f0950e": {
+          "x": 646,
+          "y": 117
+        },
+        "data-ebe427d7": {
+          "x": 1141,
+          "y": 100
+        },
+        "service-cd46b7c6": {
+          "x": 120,
+          "y": 785
+        },
+        "system-group-aec11b78": {
+          "x": 40,
+          "y": 191,
+          "width": 320,
+          "height": 404
+        },
+        "service-72943759": {
+          "x": 40,
+          "y": 100
+        },
+        "service-ba64e104": {
+          "x": 40,
+          "y": 252
+        },
+        "system-group-d0f2db7b": {
+          "x": 1141,
+          "y": 248,
+          "width": 340,
+          "height": 708
+        },
+        "entity-c6b41900": {
+          "x": 60,
+          "y": 100
+        },
+        "entity-b1ffbad0": {
+          "x": 60,
+          "y": 252
+        },
+        "entity-762fed19": {
+          "x": 60,
+          "y": 556
+        },
+        "entity-92916d65": {
+          "x": 60,
+          "y": 404
+        },
+        "system-group-259eed78": {
+          "x": 40,
+          "y": 100,
+          "width": 1342,
+          "height": 418
+        },
+        "service-1cd6d51b": {
+          "x": 40,
+          "y": 219
+        },
+        "service-693152d7": {
+          "x": 558,
+          "y": 200
+        },
+        "system-group-b56f395d": {
+          "x": 982,
+          "y": 100,
+          "width": 320,
+          "height": 252
+        },
+        "service-d7c7d679": {
+          "x": 40,
+          "y": 100
+        },
+        "system-group-9516a494": {
+          "x": 40,
+          "y": 569,
+          "width": 1342,
+          "height": 418
+        },
+        "service-e813b55e": {
+          "x": 40,
+          "y": 219
+        },
+        "service-9cb7915b": {
+          "x": 558,
+          "y": 200
+        },
+        "system-group-573fbde3": {
+          "x": 982,
+          "y": 100,
+          "width": 320,
+          "height": 252
+        },
+        "service-13e6c733": {
+          "x": 40,
+          "y": 100
+        }
+      }
+    }
+  }
+}

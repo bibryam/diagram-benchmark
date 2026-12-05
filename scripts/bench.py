@@ -370,7 +370,7 @@ def score_text(r):
 
 
 ARTICLE = "https://generativeprogrammer.com/p/architecture-diagramming-tools-and"
-GRID_COLS, GRID_WIDTH, PAGE_WIDTH = 3, 280, 900
+GALLERY_WIDTH, PAGE_WIDTH = 720, 900
 CONFIG_TEXT = {"native": "native", "agent": "agent", "agent+skill": "agent + skill"}
 MIN_SIDE = 64  # a gallery image smaller than this on either side is treated as a test fixture
 
@@ -434,19 +434,23 @@ def notes_link(t):
     return t["official_url"] if t["official_url"].startswith("http") else None
 
 
-def grid_html(runs):
-    cells = []
+def gallery_md(runs):
+    """One entry per featured run, stacked vertically: tool name, configuration, links, picture."""
+    out = []
     for t in tools():
         for r in featured(runs, t["slug"]):
             page = "results/%s/README.md" % t["slug"]
             img = rel(r["_dir"] / r["artifacts"]["preview"])
-            cells.append('<td align="center" valign="top"><a href="%s"><img src="%s" width="%d" alt="%s, %s"></a>'
-                         '<br><a href="%s"><b>%s</b></a><br>%s</td>' % (
-                             page, img, GRID_WIDTH, t["name"], config_label(r), page, t["name"], config_label(r)))
-    if not cells:
+            links = ["[run details](%s)" % page]
+            if (ROOT / "tools" / t["slug"] / "SETUP.md").is_file():
+                links.append("[setup](tools/%s/SETUP.md)" % t["slug"])
+            out += ["### %s" % t["name"], "",
+                    "%s · %s" % (config_label(r), " · ".join(links)), "",
+                    '<a href="%s"><img src="%s" width="%d" alt="%s, %s"></a>' % (
+                        page, img, GALLERY_WIDTH, t["name"], config_label(r)), ""]
+    if not out:
         return "No real diagram has been exported yet. Nothing is shown here until a tool produces one.\n"
-    rows = ["<tr>" + "".join(cells[i:i + GRID_COLS]) + "</tr>" for i in range(0, len(cells), GRID_COLS)]
-    return "<table>\n" + "\n".join(rows) + "\n</table>\n"
+    return "\n".join(out)
 
 
 def no_picture_md(runs):
@@ -470,32 +474,40 @@ def no_picture_md(runs):
         link = notes_link(t)
         groups.setdefault(key, []).append("[%s](%s)" % (t["name"], link) if link else t["name"])
     if not groups:
-        return ""
-    parts = ["%s: %s." % (k[0].upper() + k[1:], ", ".join(groups[k])) for k in order if k in groups]
-    return "**No picture yet.** " + " ".join(parts) + "\n"
+        return "Every tool in the catalog has a picture.\n"
+    parts = ["- %s: %s" % (k[0].upper() + k[1:], ", ".join(groups[k])) for k in order if k in groups]
+    return "\n".join(parts) + "\n"
 
 
 def readme_md(runs):
     pi = prompt_info()
     return "\n".join([
         "# Diagram Benchmark", "",
-        "One Kubernetes prompt, drawn by different AI diagramming tools and skills.", "",
+        "One Kubernetes prompt, drawn by different AI diagramming tools. Inspired by Simon Willison's "
+        "[pelican-bicycle](https://github.com/simonw/pelican-bicycle).", "",
+        "## Want your tool tested?", "",
+        "1. **Try the prompt.** Paste it into a fresh session, once, with no follow-ups.",
+        "2. **Check the setup.** Each tested tool has a `SETUP.md` (linked below) with the exact versions, harness and "
+        "commands. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and the runner.",
+        "3. **Open an issue** to ask for a tool, a newer version, or another model: "
+        "[request a tool](../../issues/new?template=tool-request.md).",
+        "4. **I run every tool myself**, the same way, and add the first completed drawing here, mistakes included.", "",
         "<details>",
         "<summary><b>The prompt</b> (<code>%s</code>, same text for every tool)</summary>" % pi["version"], "",
-        "Paste it into a fresh session, once, with no follow-ups. The copy below is generated from [PROMPT.md](PROMPT.md); "
-        "`python3 scripts/bench.py check` fails if the two differ.", "",
+        "The copy below is generated from [PROMPT.md](PROMPT.md); `python3 scripts/bench.py check` fails if the two differ.", "",
         prompt_md(),
         "</details>", "",
-        grid_html(runs),
-        "First completed drawing per configuration, mistakes included. Click a picture for the run facts.", "",
+        "## Results", "",
+        "First completed drawing per configuration. Click a picture for the run facts.", "",
+        gallery_md(runs),
+        "## Not tested yet", "",
         no_picture_md(runs),
-        "- Article: [Architecture Diagramming Tools and AI Generators](%s)" % ARTICLE,
+        "## More", "",
         "- How results are scored: [RUBRIC.md](RUBRIC.md)",
         "- Every run and tool status: [results/README.md](results/README.md), catalog [tools.json](tools.json)",
-        "- Run or contribute: [CONTRIBUTING.md](CONTRIBUTING.md)",
-        "- Credit and license: by Bilgin Ibryam, tool list from [the article](%s), idea from Simon Willison's "
-        "[pelican-bicycle](https://github.com/simonw/pelican-bicycle). Text CC BY 4.0, code MIT, see [LICENSE.md](LICENSE.md). "
-        "Credit line: \"Tested with Diagram Benchmark by Bilgin Ibryam.\"" % ARTICLE, ""])
+        "- Tool list from the article [Architecture Diagramming Tools and AI Generators](%s)" % ARTICLE,
+        "- By Bilgin Ibryam. Text CC BY 4.0, code MIT, see [LICENSE.md](LICENSE.md). "
+        "Credit line: \"Tested with Diagram Benchmark by Bilgin Ibryam.\"", ""])
 
 
 def cost_text(c):
@@ -638,6 +650,8 @@ def cmd_build(a):
 def link_errors(path, text):
     errs = []
     for m in re.finditer(r'(?:\]\(|src="|href=")((?!https?:|mailto:|#)[^)"#]+)', text):
+        if m.group(1).startswith("../../issues"):  # GitHub-relative link to this repo's issues
+            continue
         if not (path.parent / urllib.parse.unquote(m.group(1))).exists():
             errs.append("%s links to missing file %s" % (rel(path), m.group(1)))
     return errs

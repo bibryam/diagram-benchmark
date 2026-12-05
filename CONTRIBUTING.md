@@ -47,9 +47,11 @@ The same four changes work for every tool:
 
 Copy `.env.example` to `.env.local` (git-ignored, `chmod 600`) and fill in the value, for example `DRAWAGO_API_KEY=`. The runner reads, in order: the environment variable, `.env.local`, then `~/.config/diagram-benchmark/drawago.key`. It never prints or saves a key. `check` fails if `.env.local` is tracked by git. Details: [tools/drawago/NOTES.md](tools/drawago/NOTES.md). What each hosted tool needs (sign-in, key or paid plan), with doc links: [tools/OWNER-KEYS.md](tools/OWNER-KEYS.md).
 
-## Submit a result or a review
+## Request a tool, submit a review
 
-Open a pull request with the new folder under `results/`, then run `build` and `check`. Reviews are small JSON files under `results/<tool>/<run>/reviews/`; see [RUBRIC.md](RUBRIC.md). The full list of runs and tool statuses is in [results/README.md](results/README.md). Prompt wording rules are in [prompts/README.md](prompts/README.md).
+To get a tool tested (new tool, newer version, another model or skill), [open an issue](../../issues/new?template=tool-request.md). The maintainer runs every tool the same way, so results stay comparable.
+
+Reviews and fixes are welcome as pull requests; run `build` and `check` first. Reviews are small JSON files under `results/<tool>/<run>/reviews/`; see [RUBRIC.md](RUBRIC.md). The full list of runs and tool statuses is in [results/README.md](results/README.md). Prompt wording rules are in [prompts/README.md](prompts/README.md).
 
 ## License
 

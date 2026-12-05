@@ -116,8 +116,8 @@ class Bench(unittest.TestCase):
         self.run_cli("build")
         rid = self.runs()[0].name
         readme = (self.tmp / "README.md").read_text()
-        self.assertIn('<a href="results/d2/README.md"><img src="results/d2/%s/export.png" width="280"' % rid, readme)
-        self.assertIn("<br>native, H</td>", readme)  # config label names a harness that is not Kiro
+        self.assertIn('<a href="results/d2/README.md"><img src="results/d2/%s/export.png" width="720"' % rid, readme)
+        self.assertIn("\nnative, H · [run details](results/d2/README.md)", readme)  # config label names a harness that is not Kiro
         page = (self.tmp / "results/d2/README.md").read_text()
         self.assertIn('<a href="%s/"><img src="%s/export.png"' % (rid, rid), page)
         self.assertIn("[run.json](%s/run.json)" % rid, page)

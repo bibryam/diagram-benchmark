@@ -30,3 +30,6 @@ jdk-*/
 tools/*/work/
 *.dmg
 *.app/
+
+# editor
+.idea/

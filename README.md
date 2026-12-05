@@ -1,8 +1,8 @@
 # Diagram Benchmark
 
-<img src="assets/header.png" alt="Architecture diagramming tools" width="100%">
+<img src="assets/header.png" alt="Diagram AI Benchmark: the same Kubernetes diagram drawn by 16 tools" width="100%">
 
-One Kubernetes [prompt](PROMPT.md), drawn by AI diagramming tools. First attempt kept, mistakes included. Inspired by Simon Willison's [pelican-bicycle](https://github.com/simonw/pelican-bicycle).
+Testing the tools listed in [Architecture Diagramming Tools and AI Generators](https://generativeprogrammer.com/p/architecture-diagramming-tools-and), inspired by Simon Willison's [pelican-bicycle](https://github.com/simonw/pelican-bicycle).
 
 ## Results
 

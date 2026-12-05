@@ -5,12 +5,12 @@
   "edition": "SimpleDiagrams 5.4.2 (macOS, website download with 7-day free trial) + simplediagrams-diagram-skill 0.7.0, local",
   "date": "2026-12-05T10:25:00+00:00",
   "configuration": "agent+skill",
-  "workflow": "agent with skill (document only; export not run)",
+  "workflow": "agent with skill; PNG exported by the owner in the SimpleDiagrams app (manual)",
   "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
   "harness": "Kiro (KiroCrew worker session)",
   "harness_version": "KiroCrew 0.15.0-rc.3 (kirocrew --version)",
   "tool_version": "SimpleDiagrams 5.4.2 (CFBundleShortVersionString of the downloaded app); skill 0.7.0 (VERSIONS.md, git 8a191fd 2026-11-19)",
-  "integration_route": "Official agent skill github.com/mcquilleninteractive/simplediagrams-diagram-skill: host agent writes the JSON spec, the skill's build_diagram.py writes the .simplediagram package. Export to an image happens only inside the SimpleDiagrams Mac app (no CLI, no AppleScript dictionary), so it was not run.",
+  "integration_route": "Official agent skill github.com/mcquilleninteractive/simplediagrams-diagram-skill: host agent writes the JSON spec, the skill's build_diagram.py writes the .simplediagram package. Export to an image happens only inside the SimpleDiagrams Mac app (no CLI, no AppleScript dictionary), so the owner exported the PNG by hand in the app.",
   "settings": "Skill defaults; one page 'kubectl apply'; builder run with local Python 3 and Pydantic 2.14.1 (no uv)",
   "skill": {
     "name": "simplediagrams-diagram-skill",
@@ -24,18 +24,32 @@
   },
   "status": {
     "generation": "success",
-    "export": "not-attempted",
-    "detail": "Pending owner manual export. Export is GUI-only in the SimpleDiagrams app; the owner must open source.simplediagram in the app and export a PNG (manual import)."
+    "export": "success",
+    "detail": "Export by owner in the app (manual): the owner opened the agent's first drawing in SimpleDiagrams and exported export.png by hand on 2026-12-05. No edits reported by the owner."
   },
   "elapsed_seconds": null,
   "cost": null,
   "artifacts": {
     "source": "source.simplediagram/document.json",
-    "spec": "source.spec.json"
+    "spec": "source.spec.json",
+    "export": [
+      "export.png"
+    ],
+    "preview": "export.png"
   },
   "reproduction": "See tools/simplediagrams/NOTES.md. python3 tools/simplediagrams/bin/skill/scripts/build_diagram.py source.spec.json NEW.simplediagram",
-  "provenance": "Document package written by the official SimpleDiagrams skill builder from a spec written by the host agent. No image of it exists yet; the skill's wireframe preview SVG shows frames only, not SimpleDiagrams rendering, and is not included.",
+  "provenance": "Document package written by the official SimpleDiagrams skill builder from a spec written by the host agent. export.png is the owner's manual export of that first drawing in the SimpleDiagrams app, with no edits reported by the owner; it was copied into the run unchanged. The skill's wireframe preview SVG shows frames only and is not included.",
   "reuse_terms": "unknown (SimpleDiagrams EULA; skill is MIT)",
-  "imported": false,
-  "notes": "First completed spec, kept as is: built once, not edited after any preview. The builder check reports 24 shapes, 16 connectors, 0 errors and 1 layout warning: '5 pair(s) of connectors cross'. The drawing has not been seen as SimpleDiagrams renders it, so no visual observations are recorded. Time and cost not measured. The host session had read the benchmark brief before drawing."
+  "imported": true,
+  "notes": "First completed spec, kept as is: built once, not edited after any preview. The builder check reports 24 shapes, 16 connectors, 0 errors and 1 layout warning: '5 pair(s) of connectors cross'. In export.png all 24 shape labels and all 16 connector labels from document.json appear; three connector labels are cut off where they cross shapes ('submit Deployment', 'watch unassigned Pods, record node', 'watch Pods for node 2'). imported is true because the image was brought in by hand; generation is the skill's. Time and cost not measured. The host session had read the benchmark brief before drawing.",
+  "export": {
+    "method": "manual, in the SimpleDiagrams Mac app GUI",
+    "by": "owner (Bilgin Ibryam)",
+    "date": "2026-12-05",
+    "app_version": "unknown (not stored in source.simplediagram; the app bundle the owner used was not readable from this repo)",
+    "provenance": "Manual export of the agent's first drawing (source.simplediagram, unchanged). No edits reported by the owner.",
+    "file": "export.png",
+    "sha256": "f9603175f82b15845e21e2a9765b61a28aa49b9c55282397823bd5dd6bad3ca2",
+    "image": "PNG 1568x1438 RGBA, copied byte for byte from the owner's upload"
+  }
 }

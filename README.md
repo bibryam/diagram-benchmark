@@ -31,8 +31,6 @@ Each picture links to that run's folder (results/<tool>/<run-id>/), where the fu
 <!-- gallery:start -->
 Not shown (no export from the tool): [excalidraw agent-20261205-01](results/excalidraw/agent-20261205-01/). The MCP has no tool that returns a PNG, SVG or .excalidraw file. create_view only stores a checkpoint and the picture is drawn by a widget inside an MCP Apps host. export_to_excalidraw is widget-only and uploads to excalidraw.com for a share link (not used: public upload). The preview was produced outside the MCP by running the server repo's own widget code (src/mcp-app.tsx) in a mock host in headless Chrome.
 
-Not shown (no export from the tool): [simplediagrams agent-plus-skill-20261205-01](results/simplediagrams/agent-plus-skill-20261205-01/) (agent+skill, skill: simplediagrams-diagram-skill 8a191fd from https://github.com/mcquilleninteractive/simplediagrams-diagram-skill). Pending owner manual export. Export is GUI-only in the SimpleDiagrams app; the owner must open source.simplediagram in the app and export a PNG (manual import).
-
 ### Archi
 
 | &nbsp; |
@@ -150,6 +148,15 @@ All attempts: [agent-20261205-01](results/mermaid/agent-20261205-01/run.json) (o
 
 All attempts: [agent-20261205-01](results/plantuml/agent-20261205-01/run.json) (ok)
 
+### SimpleDiagrams
+
+| &nbsp; |
+|---|
+| <a href="results/simplediagrams/agent-plus-skill-20261205-01/"><img src="results/simplediagrams/agent-plus-skill-20261205-01/export.png" width="700" alt="SimpleDiagrams, agent+skill run"></a> |
+| **agent+skill** (skill: simplediagrams-diagram-skill 8a191fd)<br>Run: [agent-plus-skill-20261205-01](results/simplediagrams/agent-plus-skill-20261205-01/) (details, source, logs)<br>Workflow: agent with skill; PNG exported by the owner in the SimpleDiagrams app (manual)<br>Tool version: SimpleDiagrams 5.4.2 (CFBundleShortVersionString of the downloaded app); skill 0.7.0 (VERSIONS.md, git 8a191fd 2026-11-19)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (kirocrew --version)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Official agent skill github.com/mcquilleninteractive/simplediagrams-diagram-skill: host agent writes the JSON spec, the skill's build_diagram.py writes the .simplediagram package. Export to an image happens only inside the SimpleDiagrams Mac app (no CLI, no AppleScript dictionary), so the owner exported the PNG by hand in the app.<br>Settings: Skill defaults; one page 'kubectl apply'; builder run with local Python 3 and Pydantic 2.14.1 (no uv)<br>Note: Export by owner in the app (manual): the owner opened the agent's first drawing in SimpleDiagrams and exported export.png by hand on 2026-12-05. No edits reported by the owner. |
+
+All attempts: [agent-plus-skill-20261205-01](results/simplediagrams/agent-plus-skill-20261205-01/run.json) (ok)
+
 ### Structurizr
 
 | &nbsp; |
@@ -216,7 +223,7 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | [Miro](https://miro.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | blocked | Not runnable for this task: Not installed, and the trial needs an Omni Account sign-in. The brief forbids sign-up or a trial that needs an account. |
 | [PlantUML](https://plantuml.com) | tested | @plantuml/mcp-js 0.2.4 (npm, MIT), local stdio MCP server; PlantUML engine 1.2026.10 compiled to JavaScript. Route: Official local MCP server `@plantuml/mcp-js` over stdio (`npx -y @plantuml/mcp-js`). Tools: plantuml_version, check_syntax, render_diagram, explain_diagram. Verified by running 0.2.4. |
-| [SimpleDiagrams](https://simplediagrams.com) | blocked | manual import; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
+| [SimpleDiagrams](https://simplediagrams.com) | tested | SimpleDiagrams 5.4.2 (macOS 15+, website download, 7-day free trial) + simplediagrams-diagram-skill 0.7.0. Route: Official agent skill (github.com/mcquilleninteractive/simplediagrams-diagram-skill) writes .simplediagram from a JSON spec (verified by running). Image export only inside the Mac app GUI: no CLI, no AppleScript dictionary. |
 | [Structurizr](https://structurizr.com) | tested | Structurizr 2026.09.19 (single program; .war with Playwright). Old CLI/Lite/on-premises/cloud are end of life.. Route: Local `export` command (java -jar structurizr-playwright.war export -format png/svg) from DSL written by the agent. Official MCP only validates DSL and exports PlantUML/Mermaid text, not images; not run. |
 | [tldraw](https://tldraw.com) | tested | tldraw SDK 5.7.0 (open-source npm package) in headless Chromium, development mode on 127.0.0.1, local. Route: Official MCP (mcp.tldraw.com) needs tldraw.com OAuth sign-in (401 without), not used. Host agent writes tldraw editor API calls; the SDK's own getSvgString/toImage export writes SVG and PNG (verified by running, workflow agent via SDK). |
 | [ToDiagram](https://todiagram.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |

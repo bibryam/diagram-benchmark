@@ -520,15 +520,14 @@
     "slug": "simplediagrams",
     "name": "SimpleDiagrams",
     "official_url": "https://simplediagrams.com",
-    "status": "blocked",
+    "status": "tested",
     "edition": "SimpleDiagrams 5.4.2 (macOS 15+, website download, 7-day free trial) + simplediagrams-diagram-skill 0.7.0",
     "integration_route": "Official agent skill (github.com/mcquilleninteractive/simplediagrams-diagram-skill) writes .simplediagram from a JSON spec (verified by running). Image export only inside the Mac app GUI: no CLI, no AppleScript dictionary.",
     "documentation_url": "https://github.com/mcquilleninteractive/simplediagrams-diagram-skill",
-    "can_create_and_export": "Create: yes, document via the skill (verified). Export: GUI only; blocked for agents, manual import needed.",
+    "can_create_and_export": "Create: yes, document via the skill (verified). Export: GUI only in the Mac app; done by hand by the owner for run agent-plus-skill-20261205-01.",
     "prerequisites": "No account for the download. 7-day free trial from simplediagrams.com, or one-time App Store purchase (no trial there). Python 3.10+ with Pydantic 2 for the skill.",
     "group": "manual",
-    "local": true,
-    "owner_action": "Open results/simplediagrams/agent-plus-skill-20261205-01/source.simplediagram in SimpleDiagrams 5.4.2 (7-day trial from simplediagrams.com), export a PNG, then import it. Exact steps in tools/OWNER-KEYS.md."
+    "local": true
   },
   {
     "slug": "structurizr",

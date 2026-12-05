@@ -28,6 +28,21 @@ Limits: each configuration has one observed run so far. One run says little abou
 
 Every run records tool version, harness and version, model, route and settings (`unknown` is allowed, blank is not; `check` flags blanks).
 
+## Repeat or vary a test
+
+Each tested tool has a `SETUP.md`: what to install (pinned versions), keys, the exact commands of the recorded run, the harness used, and how to change it. Steps marked "manual" or "not re-run" say so.
+
+[Archi](tools/archi/SETUP.md) · [Archify](tools/archify/SETUP.md) · [D2](tools/d2/SETUP.md) · [Diagrams](tools/diagrams/SETUP.md) · [Drawago](tools/drawago/SETUP.md) · [draw.io](tools/drawio/SETUP.md) · [EventCatalog](tools/eventcatalog/SETUP.md) · [Excalidraw](tools/excalidraw/SETUP.md) · [Graphviz](tools/graphviz/SETUP.md) · [Ilograph](tools/ilograph/SETUP.md) · [LikeC4](tools/likec4/SETUP.md) · [Mermaid](tools/mermaid/SETUP.md) · [PlantUML](tools/plantuml/SETUP.md) · [SimpleDiagrams](tools/simplediagrams/SETUP.md) · [Structurizr](tools/structurizr/SETUP.md) · [tldraw](tools/tldraw/SETUP.md)
+
+The same four changes work for every tool:
+
+- **Another prompt:** add `prompts/<version>.md` (never edit an old one; rules in [prompts/README.md](prompts/README.md)), give that file to the host, and pass `--prompt <version>` to `run`, `process` or `import`. Without `--prompt`, the version `PROMPT.md` matches is used. Each run records the version name and SHA-256, so old results stay tied to their prompt.
+- **Another model or harness:** do the host step in Claude Code, Codex or Kiro, and pass `--model`, `--harness`, `--harness-version` (and `--settings` for flags or system text). `--host-cmd 'CMD'` runs a non-interactive host: the prompt goes in on stdin, the first code block of its reply becomes the source.
+- **Add or swap a skill:** install the skill in the host and pass `--config agent+skill --skill <name> --skill-source <URL> --skill-revision <commit>`.
+- **Repeat:** `run` and `process` skip a tool when a successful run already has the same prompt, configuration, skill, model and harness (model and harness are compared up to the first bracket or comma, case-insensitive, so `Kiro (KiroCrew worker session)` and `kiro` match). `--repeat` forces a new run. `import` never skips. Every new run gets a new id; old runs are kept.
+
+`check` fails when a tool with a successful run has no `tools/<slug>/SETUP.md`, or when a `SETUP.md` names an absolute local path.
+
 ## Keys for hosted tools
 
 Copy `.env.example` to `.env.local` (git-ignored, `chmod 600`) and fill in the value, for example `DRAWAGO_API_KEY=`. The runner reads, in order: the environment variable, `.env.local`, then `~/.config/diagram-benchmark/drawago.key`. It never prints or saves a key. `check` fails if `.env.local` is tracked by git. Details: [tools/drawago/NOTES.md](tools/drawago/NOTES.md). What each hosted tool needs (sign-in, key or paid plan), with doc links: [tools/OWNER-KEYS.md](tools/OWNER-KEYS.md).

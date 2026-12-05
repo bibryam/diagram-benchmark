@@ -1,5 +1,5 @@
 """Tests use a temporary copy of the repo with fixture results, never the committed gallery."""
-import json, shutil, struct, subprocess, sys, tempfile, unittest, zlib
+import hashlib, json, shutil, struct, subprocess, sys, tempfile, unittest, zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -25,6 +25,7 @@ class Bench(unittest.TestCase):
         shutil.copytree(REPO / "prompts", self.tmp / "prompts")
         (self.tmp / "tools/d2").mkdir(parents=True)
         shutil.copy(REPO / "tools/d2/adapter.py", self.tmp / "tools/d2/adapter.py")
+        (self.tmp / "tools/d2/SETUP.md").write_text("# D2 setup (test fixture)\n")
         (self.tmp / "tools/drawago").mkdir()
         shutil.copy(REPO / "tools/drawago/NOTES.md", self.tmp / "tools/drawago/NOTES.md")
         shutil.copy(REPO / "tools/OWNER-KEYS.md", self.tmp / "tools/OWNER-KEYS.md")
@@ -173,6 +174,90 @@ class Bench(unittest.TestCase):
         self.assertIn("links to missing file gone/run.json", out)
         page.unlink()
         self.assertIn("results/d2/README.md is out of date or missing", self.run_cli("check").stdout)
+
+    def fake_adapter(self):
+        """Replace the d2 adapter in the temp repo with one that copies the source and writes a picture."""
+        (self.tmp / "tools/d2/adapter.py").write_text(
+            "import shutil\nfrom pathlib import Path\n"
+            "PNG = Path(%r).read_bytes()\n"
+            "def export(d):\n    (d / 'export.png').write_bytes(PNG)\n"
+            "    return {'export': 'success', 'detail': '', 'artifacts': {'export': 'export.png', 'preview': 'export.png'}}\n"
+            "def generate(d, src):\n    shutil.copy(src, d / 'source.txt')\n    r = export(d)\n"
+            "    r['generation'] = 'success'\n    r['artifacts']['source'] = 'source.txt'\n    return r\n"
+            % str(self.tmp / "fixture.png"))
+        (self.tmp / "prompts/kubernetes-v2.md").write_text("Draw a Kubernetes diagram, version two.\n")
+        (self.tmp / "src.txt").write_text("drawing\n")
+
+    def prompt_of(self, rid):
+        return json.loads((self.tmp / "results/d2" / rid / "run.json").read_text())["prompt"]
+
+    def test_prompt_flag_records_version_and_hash(self):
+        self.fake_adapter()
+        before = (self.tmp / "PROMPT.md").read_text()
+        r = self.run_cli("run", "d2", "--source", str(self.tmp / "src.txt"), "--prompt", "kubernetes-v2")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        p = self.prompt_of(self.runs()[0].name)
+        self.assertEqual(p["version"], "kubernetes-v2")
+        self.assertEqual(p["sha256"], hashlib.sha256((self.tmp / "prompts/kubernetes-v2.md").read_bytes()).hexdigest())
+        self.assertEqual((self.tmp / "PROMPT.md").read_text(), before)  # current version is unchanged
+        self.run_cli("import", "d2", "--config", "native", "--edition", "e", "--workflow", "w", "--provenance", "p",
+                     "--export", str(self.tmp / "fixture.png"), "--prompt", "kubernetes-v2")
+        self.assertEqual(self.prompt_of(self.runs()[1].name)["version"], "kubernetes-v2")
+        self.run_cli("build")
+        self.assertEqual(self.run_cli("check").returncode, 0, self.run_cli("check").stdout)
+        for bad in ("kubernetes-v9", "README", "../PROMPT"):
+            r = self.run_cli("run", "d2", "--source", str(self.tmp / "src.txt"), "--prompt", bad)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("no prompt version", r.stderr)
+        # a run whose version name does not match its hash fails check
+        f = self.runs()[0] / "run.json"
+        d = json.loads(f.read_text())
+        d["prompt"]["version"] = "kubernetes-v1"
+        f.write_text(json.dumps(d))
+        self.assertIn("does not match its SHA-256", self.run_cli("check").stdout)
+
+    def test_host_cmd_gets_selected_prompt(self):
+        self.fake_adapter()
+        self.run_cli("run", "d2", "--host-cmd", "cat", "--prompt", "kubernetes-v2")
+        self.assertEqual((self.runs()[0] / "source.txt").read_text(), "Draw a Kubernetes diagram, version two.\n")
+
+    def test_skip_keys_on_prompt_config_model_harness(self):
+        self.fake_adapter()
+        src = str(self.tmp / "src.txt")
+        base = ("run", "d2", "--source", src, "--model", "m-1 (from logs)", "--harness", "Kiro (worker)")
+        self.assertEqual(self.run_cli(*base).returncode, 0)
+        self.assertIn("skip d2", self.run_cli(*base).stdout)  # same key
+        self.assertIn("skip d2", self.run_cli("run", "d2", "--source", src, "--model", "M-1", "--harness", "kiro").stdout)
+        self.assertEqual(len(self.runs()), 1)
+        for extra in (("--prompt", "kubernetes-v2"), ("--model", "m-2"), ("--harness", "Claude Code"),
+                      ("--config", "native")):
+            args = dict(zip(base[4::2], base[5::2]))
+            args.update({extra[0]: extra[1]})
+            r = self.run_cli("run", "d2", "--source", src, *[x for kv in args.items() for x in kv])
+            self.assertNotIn("skip", r.stdout, extra)
+        self.assertEqual(len(self.runs()), 5)
+        self.assertNotIn("skip", self.run_cli(*base, "--repeat").stdout)
+        self.assertEqual(len(self.runs()), 6)  # old runs kept, new run id
+        # process: nothing left for prompt v1 with this model and harness, but v2 with a new model is eligible
+        self.assertIn("nothing eligible", self.run_cli("process", "--source", src, "--model", "m-1", "--harness", "kiro").stdout)
+        r = self.run_cli("process", "--source", src, "--model", "m-3", "--harness", "kiro", "--prompt", "kubernetes-v2")
+        self.assertIn("== d2", r.stdout)
+        self.assertEqual(len(self.runs()), 7)
+
+    def test_setup_guide_required_linked_and_path_free(self):
+        self.do_import()
+        self.run_cli("build")
+        self.assertIn("(../../tools/d2/SETUP.md)", (self.tmp / "results/d2/README.md").read_text())
+        self.assertEqual(self.run_cli("check").returncode, 0)
+        setup = self.tmp / "tools/d2/SETUP.md"
+        for bad in ("Run `/tmp/x/d2`", "see /Users/someone/file", "cd /home/me"):
+            setup.write_text(bad + "\n")
+            self.assertIn("names an absolute local path", self.run_cli("check").stdout, bad)
+        setup.write_text("See https://example.com/home/docs and results/.host-output.tmp\n")
+        self.assertEqual(self.run_cli("check").returncode, 0, self.run_cli("check").stdout)
+        setup.unlink()
+        self.run_cli("build")
+        self.assertIn("has a run but no tools/d2/SETUP.md", self.run_cli("check").stdout)
 
     def test_fixture_in_gallery_fails_check(self):
         (self.tmp / "tiny.png").write_bytes(TINY)

@@ -44,12 +44,22 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def prompt_info():
+def prompt_info(version=None):
+    """The prompt a run uses: PROMPT.md (current version) by default, else prompts/<version>.md."""
+    if version:
+        f = ROOT / "prompts" / (version + ".md")
+        if version == "README" or not re.fullmatch(r"[A-Za-z0-9._-]+", version) or not f.is_file():
+            die("no prompt version '%s': expected prompts/%s.md" % (version, version))
+        return {"version": version, "sha256": sha(f)}
     h = sha(ROOT / "PROMPT.md")
     for f in sorted((ROOT / "prompts").glob("*.md")):
         if f.name != "README.md" and sha(f) == h:
             return {"version": f.stem, "sha256": h}
     die("PROMPT.md matches no snapshot in prompts/. Copy it to prompts/<version>.md first.")
+
+
+def prompt_text(pi):
+    return (ROOT / "prompts" / (pi["version"] + ".md")).read_text(encoding="utf-8")
 
 
 def tools():
@@ -141,10 +151,24 @@ def skill_from(a):
     return {"name": a.skill, "source": a.skill_source, "revision": a.skill_revision}
 
 
-def existing_success(slug, config, skill, ph):
+def short_id(v):
+    """'Kiro (KiroCrew worker session)' -> 'kiro'; 'unknown (why)' -> 'unknown'. Used to match model and harness."""
+    return (re.split(r"[(,]", v or "")[0].strip() or "unknown").lower()
+
+
+def run_key(r):
+    """What makes two runs the same test: prompt, configuration, skill, model, harness."""
+    return (r["prompt"]["sha256"], r["configuration"], skill_key(r.get("skill")), short_id(r.get("model")),
+            short_id(r.get("harness")))
+
+
+def wanted_key(a, skill, pi):
+    return (pi["sha256"], a.config, skill_key(skill), short_id(a.model), short_id(a.harness))
+
+
+def existing_success(slug, key):
     for r in all_runs():
-        if (r["tool"] == slug and r["configuration"] == config and r["prompt"]["sha256"] == ph
-                and skill_key(r.get("skill")) == skill_key(skill) and ok(r)):
+        if r["tool"] == slug and run_key(r) == key and ok(r):
             return r
     return None
 
@@ -169,18 +193,19 @@ def do_run(slug, a):
     ad = load_adapter(slug)
     if not ad:
         die("no adapter for %s (tools/%s/adapter.py). Use `import` for a manual result." % (slug, slug))
-    pi = prompt_info()
+    pi = prompt_info(a.prompt)
     skill = skill_from(a)
-    prev = existing_success(slug, a.config, skill, pi["sha256"])
+    key = wanted_key(a, skill, pi)
+    prev = existing_success(slug, key)
     if prev and not a.repeat:
-        print("skip %s: successful %s run %s already exists (use --repeat for a new run)" % (slug, a.config, prev["run_id"]))
+        print("skip %s: successful run %s already exists for prompt %s, %s, model %s, harness %s (use --repeat for a new run)"
+              % (slug, prev["run_id"], pi["version"], a.config, key[3], key[4]))
         return 0
     # retry export from an existing drawing before generating another
     if not a.repeat:
         for r in reversed(all_runs()):
             st = r["status"]
-            if (r["tool"] == slug and r["configuration"] == a.config and skill_key(r.get("skill")) == skill_key(skill)
-                    and r["prompt"]["sha256"] == pi["sha256"] and st["generation"] == "success" and st["export"] == "failed"):
+            if (r["tool"] == slug and run_key(r) == key and st["generation"] == "success" and st["export"] == "failed"):
                 print("retrying export for %s (drawing already exists)" % r["run_id"])
                 res = ad.export(r["_dir"])
                 r["status"]["export"], r["status"]["detail"] = res["export"], res["detail"]
@@ -191,7 +216,7 @@ def do_run(slug, a):
                 return 0 if res["export"] == "success" else 1
     source = a.source
     if not source and a.host_cmd:
-        out = subprocess.run(a.host_cmd, shell=True, input=(ROOT / "PROMPT.md").read_text(), capture_output=True, text=True)
+        out = subprocess.run(a.host_cmd, shell=True, input=prompt_text(pi), capture_output=True, text=True)
         if out.returncode:
             print("host command failed: " + out.stderr[-300:])
             return 1
@@ -235,8 +260,9 @@ def cmd_process(a):
     runs = all_runs()
     ts = [t for t in tools() if (not a.tools or t["slug"] in a.tools)]
     if not a.tools:  # eligible: researched as local, drawing-capable, with an adapter
+        key = wanted_key(a, skill_from(a), prompt_info(a.prompt))  # done = a success with this same key
         ts = [t for t in ts if t["group"] in ("mcp", "cli") and t["local"] is True and load_adapter(t["slug"])
-              and tool_status(t, runs) != "tested"]
+              and not any(r["tool"] == t["slug"] and run_key(r) == key and ok(r) for r in runs)]
     ts.sort(key=lambda t: (GROUP_ORDER[t["group"]], t["name"].lower()))
     if a.limit:
         ts = ts[: a.limit]
@@ -249,7 +275,7 @@ def cmd_process(a):
 
 def cmd_import(a):
     t = find_tool(a.tool)
-    pi = prompt_info()
+    pi = prompt_info(a.prompt)
     skill = skill_from(a)
     rid = new_run_id(a.tool, a.config)
     rd = ROOT / "results" / a.tool / rid
@@ -496,6 +522,8 @@ def tool_page_md(t, runs):
     links = ["[All tools](../../README.md)"]
     if t["official_url"].startswith("http"):
         links.append("[Tool site](%s)" % t["official_url"])
+    if (ROOT / "tools" / t["slug"] / "SETUP.md").is_file():
+        links.append("Repeat or vary this test: [SETUP.md](../../tools/%s/SETUP.md)" % t["slug"])
     if (ROOT / "tools" / t["slug"]).is_dir():
         links.append("Setup notes: [tools/%s/](../../tools/%s/)" % (t["slug"], t["slug"]))
     links.append("[Rubric](../../RUBRIC.md)")
@@ -655,6 +683,10 @@ def cmd_check(a):
             errs.append("%s: skill needs name, source and revision" % where)
         if r["prompt"]["sha256"] not in hashes:
             errs.append("%s: prompt hash matches no snapshot in prompts/" % where)
+        else:
+            pf = ROOT / "prompts" / (str(r["prompt"].get("version")) + ".md")
+            if not pf.is_file() or sha(pf) != r["prompt"]["sha256"]:
+                errs.append("%s: prompt version %s does not match its SHA-256" % (where, r["prompt"].get("version")))
         for v in r["artifacts"].values():
             for x in (v if isinstance(v, list) else [v]):
                 if not (r["_dir"] / x).is_file():
@@ -679,6 +711,11 @@ def cmd_check(a):
         if p.exists():
             errs += link_errors(p, p.read_text(encoding="utf-8"))
     for t in ts:
+        setup = ROOT / "tools" / t["slug"] / "SETUP.md"
+        if any(r["tool"] == t["slug"] and ok(r) for r in runs) and not setup.is_file():
+            errs.append("%s has a run but no %s (how to repeat it)" % (t["slug"], rel(setup)))
+        if setup.is_file() and re.search(r"(?<![\w.])/(Users|home|tmp|private|var/folders)/", setup.read_text(encoding="utf-8")):
+            errs.append("%s names an absolute local path; use a repo-relative path or a placeholder" % rel(setup))
         page = tool_page(t["slug"])
         text = page.read_text(encoding="utf-8") if page.exists() else ""
         for r in [r for r in runs if r["tool"] == t["slug"]]:
@@ -696,6 +733,9 @@ def cmd_check(a):
         print("FAIL: " + e)
     print("check: %d problem(s); prompt %s %s; %d run(s)" % (len(errs), pi["version"], pi["sha256"][:12], len(runs)))
     sys.exit(1 if errs else 0)
+
+
+PROMPT_HELP = "prompt version, read from prompts/VERSION.md (default: the version PROMPT.md matches)"
 
 
 def main():
@@ -716,6 +756,7 @@ def main():
         p.add_argument("--model"), p.add_argument("--harness"), p.add_argument("--workflow"), p.add_argument("--edition")
         p.add_argument("--harness-version"), p.add_argument("--tool-version"), p.add_argument("--route"), p.add_argument("--settings")
         p.add_argument("--notes")
+        p.add_argument("--prompt", metavar="VERSION", help=PROMPT_HELP)
         p.add_argument("--repeat", action="store_true", help="make a new run even if one succeeded")
     p = sub.add_parser("run", help="run one tool")
     p.add_argument("tool")
@@ -736,6 +777,7 @@ def main():
     p.add_argument("--model"), p.add_argument("--harness"), p.add_argument("--date")
     p.add_argument("--harness-version"), p.add_argument("--tool-version"), p.add_argument("--route"), p.add_argument("--settings")
     p.add_argument("--reproduction"), p.add_argument("--reuse-terms"), p.add_argument("--notes")
+    p.add_argument("--prompt", metavar="VERSION", help=PROMPT_HELP)
     p.set_defaults(f=cmd_import)
     p = sub.add_parser("review", help="add a human review to a run")
     p.add_argument("tool"), p.add_argument("run_id"), p.add_argument("--reviewer", required=True)

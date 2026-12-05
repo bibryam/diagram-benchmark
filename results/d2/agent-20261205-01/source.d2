@@ -1,0 +1,55 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+direction: right
+
+title: "What happens on kubectl apply -f deployment.yaml (Deployment, 2 replicas)" {
+  shape: text
+  near: top-center
+  style.font-size: 28
+}
+
+kubectl: "kubectl\n(developer machine)" {shape: person}
+
+cluster: "Kubernetes cluster" {
+  cp: "Control plane" {
+    api: "API server" {style.fill: "#DCEBFF"}
+    etcd: "etcd\n(cluster state)" {shape: cylinder}
+    sched: "Scheduler"
+    cm: "Controller manager" {
+      dc: "Deployment controller"
+      rc: "ReplicaSet controller"
+    }
+  }
+  wa: "Worker node A" {
+    kubelet: "kubelet"
+    rt: "Container runtime"
+    pod: "Pod 1" {
+      app: "App container"
+    }
+  }
+  wb: "Worker node B" {
+    kubelet: "kubelet"
+    rt: "Container runtime"
+    pod: "Pod 2" {
+      app: "App container"
+    }
+  }
+}
+
+kubectl -> cluster.cp.api: "submits Deployment"
+cluster.cp.api -> cluster.cp.etcd: "reads/writes state"
+cluster.cp.cm.dc -> cluster.cp.api: "watches Deployments"
+cluster.cp.cm.dc -> cluster.cp.api: "creates ReplicaSet"
+cluster.cp.cm.rc -> cluster.cp.api: "watches ReplicaSets"
+cluster.cp.cm.rc -> cluster.cp.api: "creates 2 Pod objects"
+cluster.cp.sched -> cluster.cp.api: "watches unassigned Pods"
+cluster.cp.sched -> cluster.cp.api: "records node assignment"
+cluster.wa.kubelet -> cluster.cp.api: "watches assigned Pods"
+cluster.wb.kubelet -> cluster.cp.api: "watches assigned Pods"
+cluster.wa.kubelet -> cluster.wa.rt: "asks to start containers"
+cluster.wb.kubelet -> cluster.wb.rt: "asks to start containers"
+cluster.wa.rt -> cluster.wa.pod.app: "starts"
+cluster.wb.rt -> cluster.wb.pod.app: "starts"

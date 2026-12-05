@@ -1,0 +1,15 @@
+{
+  "server": {
+    "name": "d2",
+    "title": "D2",
+    "version": "v0.10.1",
+    "websiteUrl": "https://d2lang.com"
+  },
+  "calls": [
+    {
+      "tool": "check",
+      "arguments": {},
+      "isError": false
+    }
+  ]
+}

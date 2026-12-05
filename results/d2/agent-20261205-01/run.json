@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "d2",
+  "edition": "D2 CLI v0.10.1 built-in MCP server (d2 mcp), elk layout",
+  "date": "2026-12-05T09:01:56+00:00",
+  "configuration": "agent",
+  "workflow": "Host agent wrote D2 source from the prompt, then the d2 MCP tools check and render produced the files",
+  "model": "Auto (model chosen dynamically by Kiro; exact model unknown)",
+  "harness": "Kiro Crew worker session (Kiro IDE); D2 MCP called over stdio by tools/d2/adapter.py",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.d2",
+    "export": [
+      "export.svg",
+      "export.png"
+    ],
+    "preview": "export.png",
+    "mcp_log": "mcp-calls.json"
+  },
+  "reproduction": "See tools/d2/README.md. python3 scripts/bench.py run d2 --source <your .d2 file>",
+  "provenance": "Rendered by the D2 MCP server (d2 mcp) of the D2 CLI; source written by the host agent.",
+  "reuse_terms": "unknown (no output licence statement found in D2 docs; D2 itself is MPL-2.0)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is. The host agent made one D2 source and one check call; it was not edited after viewing. Host observations, not scores: the kubectl line enters the cluster box from the left and crosses it; label text is small at README width; all required components and the eight interactions are present. Tool-side time and cost were not measured (unknown). The host session had read the benchmark brief before drawing, so it was not a blank-context session."
+}

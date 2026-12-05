@@ -2,3 +2,14 @@ tools/d2/bin/
 __pycache__/
 *.pyc
 results/.host-output.tmp
+
+# secrets: never commit keys
+*.key
+*.pem
+.env
+.env.*
+*.secret
+drawago.key
+.config/
+!.env.example
+.env.local

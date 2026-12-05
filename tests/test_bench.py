@@ -70,6 +70,50 @@ class Bench(unittest.TestCase):
         self.assertIn("skip d2", r.stdout)
         self.assertEqual(len(list((self.tmp / "results/d2").iterdir())), 2)
 
+    def test_missing_run_fields_flagged_unknown_allowed(self):
+        self.do_import()
+        self.run_cli("build")
+        self.assertEqual(self.run_cli("check").returncode, 0)  # imported runs default every field to "unknown"
+        f = next((self.tmp / "results/d2").iterdir()) / "run.json"
+        d = json.loads(f.read_text())
+        self.assertEqual(d["tool_version"], "unknown")
+        for bad in ("", "   "):
+            d["model"] = bad
+            f.write_text(json.dumps(d))
+            r = self.run_cli("check")
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("model is missing or blank", r.stdout)
+        del d["settings"], d["harness_version"]
+        d["model"] = "unknown"
+        f.write_text(json.dumps(d))
+        out = self.run_cli("check").stdout
+        self.assertIn("settings is missing", out)
+        self.assertIn("harness_version is missing", out)
+
+    def test_gallery_shows_fields_and_links_to_run_folder(self):
+        self.run_cli("import", "d2", "--config", "native", "--edition", "e", "--workflow", "w", "--provenance", "p",
+                     "--export", str(self.tmp / "fixture.png"), "--tool-version", "d2 v9", "--model", "m-1",
+                     "--harness", "H", "--harness-version", "2.0", "--route", "R", "--settings", "S")
+        self.run_cli("build")
+        rid = next((self.tmp / "results/d2").iterdir()).name
+        readme = (self.tmp / "README.md").read_text()
+        self.assertIn('<a href="results/d2/%s/"><img src="results/d2/%s/export.png" width="700"' % (rid, rid), readme)
+        for v in ("Tool version: d2 v9", "Harness: H", "Harness version: 2.0", "Model: m-1", "Route: R", "Settings: S"):
+            self.assertIn(v, readme)
+        self.assertIn("| d2 v9 | H | 2.0 | m-1 | R | S |", (self.tmp / "results/README.md").read_text())
+
+    def test_tracked_env_local_fails_check(self):
+        self.run_cli("build")
+        git = lambda *a: subprocess.run(["git", "-C", str(self.tmp), *a], capture_output=True, text=True)
+        git("init", "-q")
+        (self.tmp / ".env.local").write_text("DRAWAGO_API_KEY=\n")
+        self.assertEqual(self.run_cli("check").returncode, 0)  # present but untracked is fine
+        git("add", "-f", ".env.local")
+        r = self.run_cli("check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn(".env.local is tracked by git", r.stdout)
+        self.assertNotIn("DRAWAGO_API_KEY=", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

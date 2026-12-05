@@ -88,6 +88,13 @@ def generate(run_dir, source_file):
             "provenance": "Rendered by the D2 MCP server (d2 mcp) of the D2 CLI; source written by the host agent.",
             "reuse_terms": "unknown (no output licence statement found in D2 docs; D2 itself is MPL-2.0)",
             "artifacts": {"source": "source.d2"}}
+    try:
+        v = subprocess.run([d2_bin(), "--version"], capture_output=True, text=True).stdout.strip()
+        base["tool_version"] = "d2 %s (local)" % (v or "unknown")
+    except Exception:
+        pass
+    base["integration_route"] = "Official MCP server built into the D2 CLI (d2 mcp) over stdio, called by tools/d2/adapter.py"
+    base["settings"] = "elk layout; PNG longest side 2400 px; no skill"
     m = Mcp()
     try:
         chk = m.tool("check", {"source": src})

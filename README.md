@@ -26,15 +26,15 @@ Produce one diagram. Use short verb phrases to label interactions. Make it clear
 
 ## Results
 
-Each picture links to the full-size export. The first completed drawing per configuration is shown, mistakes included. Scores appear only where a human review exists.
+Each picture links to that run's folder (results/<tool>/<run-id>/), where the full-size exports, source and logs are. The first completed drawing per configuration is shown, mistakes included. Scores appear only where a human review exists.
 
 <!-- gallery:start -->
 ### D2
 
 | &nbsp; |
 |---|
-| <a href="results/d2/agent-20261205-01/export.svg"><img src="results/d2/agent-20261205-01/export.png" width="700" alt="D2, agent run"></a> |
-| **agent**<br>Workflow: Host agent wrote D2 source from the prompt, then the d2 MCP tools check and render produced the files<br>Model: Auto (model chosen dynamically by Kiro; exact model unknown); harness: Kiro Crew worker session (Kiro IDE); D2 MCP called over stdio by tools/d2/adapter.py<br>[Run record](results/d2/agent-20261205-01/run.json) |
+| <a href="results/d2/agent-20261205-01/"><img src="results/d2/agent-20261205-01/export.png" width="700" alt="D2, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/d2/agent-20261205-01/) (details, source, logs)<br>Workflow: Host agent wrote D2 source from the prompt, then the d2 MCP tools check and render produced the files<br>Tool version: d2 v0.10.1 (local)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (read from the installed app on 2026-12-05, after the run)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Official MCP server built into the D2 CLI (d2 mcp) over stdio, called by tools/d2/adapter.py<br>Settings: elk layout; PNG longest side 2400 px; no skill; no optional settings changed |
 
 All attempts: [agent-20261205-01](results/d2/agent-20261205-01/run.json) (ok)
 <!-- gallery:end -->
@@ -106,6 +106,10 @@ Needs Python 3.9 or later. No packages to install.
     python3 scripts/bench.py build                    # rebuild this README and results/README.md, offline
     python3 scripts/bench.py check                    # prompt sync, metadata, paths, reviews, links
     python3 -m unittest discover tests                # tests
+
+Keys for hosted tools: copy `.env.example` to `.env.local` (git-ignored, `chmod 600`) and fill in the value, for example `DRAWAGO_API_KEY=`. The runner reads, in order: the environment variable, `.env.local`, then `~/.config/diagram-benchmark/drawago.key`. It never prints or saves a key. `check` fails if `.env.local` is tracked by git. Details: [tools/drawago/NOTES.md](tools/drawago/NOTES.md).
+
+Every run records tool version, harness and version, model, route and settings (`unknown` is allowed, blank is not; `check` flags blanks).
 
 To submit a result or a review, open a pull request with the new folder under `results/`, then run `build` and `check`. Reviews are small JSON files under `results/<tool>/<run>/reviews/`; see [RUBRIC.md](RUBRIC.md). The full list of runs is in [results/README.md](results/README.md). Prompt wording rules are in [prompts/README.md](prompts/README.md).
 

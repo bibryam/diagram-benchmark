@@ -487,7 +487,7 @@ def readme_md(runs):
     pi = prompt_info()
     return "\n".join([
         "# Diagram Benchmark", "",
-        '<img src="assets/header.png" alt="Diagram AI Benchmark: the same Kubernetes diagram drawn by 16 tools" width="100%">', "",
+        '<img src="assets/overview.png" alt="Diagram AI Benchmark: the same Kubernetes diagram drawn by 16 tools" width="100%">', "",
         "Testing the tools listed in [Architecture Diagramming Tools and AI Generators](%s), "
         "inspired by Simon Willison's [pelican-bicycle](https://github.com/simonw/pelican-bicycle)." % ARTICLE, "",
         "## Results", "",

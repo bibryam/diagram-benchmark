@@ -1,6 +1,6 @@
 # Diagram Benchmark
 
-<img src="assets/header.png" alt="Diagram AI Benchmark: the same Kubernetes diagram drawn by 16 tools" width="100%">
+<img src="assets/overview.png" alt="Diagram AI Benchmark: the same Kubernetes diagram drawn by 16 tools" width="100%">
 
 Testing the tools listed in [Architecture Diagramming Tools and AI Generators](https://generativeprogrammer.com/p/architecture-diagramming-tools-and), inspired by Simon Willison's [pelican-bicycle](https://github.com/simonw/pelican-bicycle).
 

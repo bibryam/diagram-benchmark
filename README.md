@@ -1,40 +1,10 @@
 # Diagram Benchmark
 
-One Kubernetes prompt, drawn by different AI diagramming tools. Inspired by Simon Willison's [pelican-bicycle](https://github.com/simonw/pelican-bicycle).
+<img src="assets/header.png" alt="Architecture diagramming tools" width="100%">
 
-## Want your tool tested?
-
-1. **Try the prompt.** Paste it into a fresh session, once, with no follow-ups.
-2. **Check the setup.** Each tested tool has a `SETUP.md` (linked below) with the exact versions, harness and commands. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and the runner.
-3. **Open an issue** to ask for a tool, a newer version, or another model: [request a tool](../../issues/new?template=tool-request.md).
-4. **I run every tool myself**, the same way, and add the first completed drawing here, mistakes included.
-
-<details>
-<summary><b>The prompt</b> (<code>kubernetes-v1</code>, same text for every tool)</summary>
-
-The copy below is generated from [PROMPT.md](PROMPT.md); `python3 scripts/bench.py check` fails if the two differ.
-
-Prompt version `kubernetes-v1`, SHA-256 `729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45`. Canonical file: [PROMPT.md](PROMPT.md).
-
-````text
-Draw a Kubernetes architecture diagram for a software engineer who understands containers and is new to Kubernetes. Show what happens when a developer runs `kubectl apply -f deployment.yaml` for a Deployment with two replicas. Use one Pod on each worker as the example outcome.
-
-Place kubectl outside the cluster. Inside the cluster, show the control plane and two worker nodes. In the control plane, include the API server, etcd, controller manager, and scheduler. On each worker, show a kubelet, a container runtime, and a Pod containing one application container.
-
-Show these interactions:
-- kubectl submits the Deployment to the API server. The API server reads and writes cluster state in etcd.
-- Within the controller manager, the Deployment controller watches Deployments and creates a ReplicaSet. The ReplicaSet controller watches ReplicaSets and creates two Pod objects. Both controllers watch and write through the API server.
-- The scheduler watches the API server for unassigned Pods and records a node assignment for each Pod through the API server.
-- Each kubelet watches the API server for Pods assigned to its node and asks its local container runtime to start their containers.
-
-Produce one diagram. Use short verb phrases to label interactions. Make it clear which components run on each node, which API objects each controller creates, and which container runs inside each Pod. Choose the layout and visual style yourself. Keep the diagram readable at a glance.
-````
-
-</details>
+One Kubernetes [prompt](PROMPT.md), drawn by AI diagramming tools. First attempt kept, mistakes included. Inspired by Simon Willison's [pelican-bicycle](https://github.com/simonw/pelican-bicycle).
 
 ## Results
-
-First completed drawing per configuration. Click a picture for the run facts.
 
 ### Archi
 
@@ -132,15 +102,75 @@ agent · [run details](results/tldraw/README.md) · [setup](tools/tldraw/SETUP.m
 
 <a href="results/tldraw/README.md"><img src="results/tldraw/agent-20261205-01/export.png" width="720" alt="tldraw, agent"></a>
 
-## Not tested yet
+## All tools
 
-- Needs a sign-in or key: [Cacoo](tools/cacoo/NOTES.md), [Creately](tools/creately/NOTES.md), [Eraser](tools/eraser/NOTES.md), [FigJam](tools/figjam/NOTES.md), [Gliffy](tools/gliffy/NOTES.md), [IcePanel](tools/icepanel/NOTES.md), [Lucidchart](tools/lucidchart/NOTES.md), [Mermaid AI](tools/mermaid-ai/NOTES.md), [Miro](tools/miro/NOTES.md), [ToDiagram](tools/todiagram/NOTES.md), [Whimsical](tools/whimsical/NOTES.md)
-- Blocked: [OmniGraffle](tools/omnigraffle/NOTES.md)
-- Cannot draw from a prompt: [cdk-dia](https://github.com/pistazie/cdk-dia), [Cloudcraft](https://www.cloudcraft.co), [Cloudviz](https://cloudviz.io), [InfraMap](https://github.com/cycloidio/inframap), [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator)
+Every tool from the [source article](https://generativeprogrammer.com/p/architecture-diagramming-tools-and), alphabetical. The full run log is in [results/README.md](results/README.md).
 
-## More
+| Tool | Status | Details |
+|---|---|---|
+| [Archi](https://www.archimatetool.com) | Tested: agent | [results](results/archi/README.md) · [setup](tools/archi/SETUP.md) |
+| [Archify](https://archify.si) | Tested: agent + skill | [results](results/archify/README.md) · [setup](tools/archify/SETUP.md) |
+| [Cacoo](https://nulab.com/cacoo/) | Not tested: needs a sign-in or key | [notes](tools/cacoo/NOTES.md) |
+| [cdk-dia](https://github.com/pistazie/cdk-dia) | Not tested: cannot draw from a prompt | - |
+| [Cloudcraft](https://www.cloudcraft.co) | Not tested: cannot draw from a prompt | - |
+| [Cloudviz](https://cloudviz.io) | Not tested: cannot draw from a prompt | - |
+| [Creately](https://creately.com) | Not tested: needs a sign-in or key | [notes](tools/creately/NOTES.md) |
+| [D2](https://d2lang.com) | Tested: agent | [results](results/d2/README.md) · [setup](tools/d2/SETUP.md) |
+| [Diagrams (mingrammer)](https://diagrams.mingrammer.com) | Tested: agent | [results](results/diagrams/README.md) · [setup](tools/diagrams/SETUP.md) |
+| [draw.io](https://www.drawio.com) | Tested: agent | [results](results/drawio/README.md) · [setup](tools/drawio/SETUP.md) |
+| [Drawago](https://drawago.com) | Tested: agent | [results](results/drawago/README.md) · [setup](tools/drawago/SETUP.md) |
+| [Eraser](https://www.eraser.io) | Not tested: needs a sign-in or key | [notes](tools/eraser/NOTES.md) |
+| [EventCatalog](https://www.eventcatalog.dev) | Tested: agent | [results](results/eventcatalog/README.md) · [setup](tools/eventcatalog/SETUP.md) |
+| [Excalidraw](https://excalidraw.com) | Tested: agent, Claude Code | [results](results/excalidraw/README.md) · [setup](tools/excalidraw/SETUP.md) |
+| [FigJam](https://www.figma.com/figjam/) | Not tested: needs a sign-in or key | [notes](tools/figjam/NOTES.md) |
+| [Gliffy](https://www.gliffy.com) | Not tested: needs a sign-in or key | [notes](tools/gliffy/NOTES.md) |
+| [Graphviz](https://graphviz.org) | Tested: agent | [results](results/graphviz/README.md) · [setup](tools/graphviz/SETUP.md) |
+| [IcePanel](https://icepanel.io) | Not tested: needs a sign-in or key | [notes](tools/icepanel/NOTES.md) |
+| [Ilograph](https://www.ilograph.com) | Tested: agent | [results](results/ilograph/README.md) · [setup](tools/ilograph/SETUP.md) |
+| [InfraMap](https://github.com/cycloidio/inframap) | Not tested: cannot draw from a prompt | - |
+| [LikeC4](https://likec4.dev) | Tested: agent | [results](results/likec4/README.md) · [setup](tools/likec4/SETUP.md) |
+| [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator) | Not tested: cannot draw from a prompt | - |
+| [Lucidchart](https://www.lucidchart.com) | Not tested: needs a sign-in or key | [notes](tools/lucidchart/NOTES.md) |
+| [Mermaid](https://mermaid.js.org) | Tested: agent | [results](results/mermaid/README.md) · [setup](tools/mermaid/SETUP.md) |
+| [Mermaid AI](https://mermaid.ai) | Not tested: needs a sign-in or key | [notes](tools/mermaid-ai/NOTES.md) |
+| [Miro](https://miro.com) | Not tested: needs a sign-in or key | [notes](tools/miro/NOTES.md) |
+| [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | Not tested: blocked | [notes](tools/omnigraffle/NOTES.md) |
+| [PlantUML](https://plantuml.com) | Tested: agent | [results](results/plantuml/README.md) · [setup](tools/plantuml/SETUP.md) |
+| [SimpleDiagrams](https://simplediagrams.com) | Tested: agent + skill | [results](results/simplediagrams/README.md) · [setup](tools/simplediagrams/SETUP.md) |
+| [Structurizr](https://structurizr.com) | Tested: agent | [results](results/structurizr/README.md) · [setup](tools/structurizr/SETUP.md) |
+| [tldraw](https://tldraw.com) | Tested: agent | [results](results/tldraw/README.md) · [setup](tools/tldraw/SETUP.md) |
+| [ToDiagram](https://todiagram.com) | Not tested: needs a sign-in or key | [notes](tools/todiagram/NOTES.md) |
+| [Whimsical](https://whimsical.com) | Not tested: needs a sign-in or key | [notes](tools/whimsical/NOTES.md) |
 
-- How results are scored: [RUBRIC.md](RUBRIC.md)
-- Every run and tool status: [results/README.md](results/README.md), catalog [tools.json](tools.json)
-- Tool list from the article [Architecture Diagramming Tools and AI Generators](https://generativeprogrammer.com/p/architecture-diagramming-tools-and)
-- By Bilgin Ibryam. Text CC BY 4.0, code MIT, see [LICENSE.md](LICENSE.md). Credit line: "Tested with Diagram Benchmark by Bilgin Ibryam."
+## The prompt
+
+Paste it into a fresh session, once, with no follow-ups. Generated from [PROMPT.md](PROMPT.md); `python3 scripts/bench.py check` fails if the two differ.
+
+<details>
+<summary><b>Show the prompt</b> (<code>kubernetes-v1</code>)</summary>
+
+Prompt version `kubernetes-v1`, SHA-256 `729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45`. Canonical file: [PROMPT.md](PROMPT.md).
+
+````text
+Draw a Kubernetes architecture diagram for a software engineer who understands containers and is new to Kubernetes. Show what happens when a developer runs `kubectl apply -f deployment.yaml` for a Deployment with two replicas. Use one Pod on each worker as the example outcome.
+
+Place kubectl outside the cluster. Inside the cluster, show the control plane and two worker nodes. In the control plane, include the API server, etcd, controller manager, and scheduler. On each worker, show a kubelet, a container runtime, and a Pod containing one application container.
+
+Show these interactions:
+- kubectl submits the Deployment to the API server. The API server reads and writes cluster state in etcd.
+- Within the controller manager, the Deployment controller watches Deployments and creates a ReplicaSet. The ReplicaSet controller watches ReplicaSets and creates two Pod objects. Both controllers watch and write through the API server.
+- The scheduler watches the API server for unassigned Pods and records a node assignment for each Pod through the API server.
+- Each kubelet watches the API server for Pods assigned to its node and asks its local container runtime to start their containers.
+
+Produce one diagram. Use short verb phrases to label interactions. Make it clear which components run on each node, which API objects each controller creates, and which container runs inside each Pod. Choose the layout and visual style yourself. Keep the diagram readable at a glance.
+````
+
+</details>
+
+## Request a tool
+
+Open a pull request that adds the tool to [tools.json](tools.json) (`python3 scripts/bench.py add-tool "https://tool.example"`), with a link to how an agent can drive it. I run every tool myself, the same way, so results stay comparable. Rules, setup and the runner: [CONTRIBUTING.md](CONTRIBUTING.md). Scoring: [RUBRIC.md](RUBRIC.md).
+
+## License
+
+By Bilgin Ibryam. Text CC BY 4.0, code MIT, see [LICENSE.md](LICENSE.md). Credit line: "Tested with Diagram Benchmark by Bilgin Ibryam."

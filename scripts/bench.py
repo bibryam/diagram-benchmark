@@ -453,60 +453,62 @@ def gallery_md(runs):
     return "\n".join(out)
 
 
-def no_picture_md(runs):
-    order = ("needs a sign-in or key", "drawn, not exported", "blocked", "cannot draw from a prompt", "not run yet")
-    groups = {}
-    for t in tools():
-        if featured(runs, t["slug"]):
-            continue
+def all_tools_md(runs):
+    """Every catalog tool, alphabetical, with what was tested and what was not."""
+    out = ["| Tool | Status | Details |", "|---|---|---|"]
+    for t in sorted(tools(), key=lambda t: t["name"].lower()):
+        feats = featured(runs, t["slug"])
         mine = [r for r in runs if r["tool"] == t["slug"]]
-        st = tool_status(t, runs)
-        if st == "blocked":
-            key = "blocked"
+        if feats:
+            status = "Tested: " + "; ".join(sorted({config_label(r) for r in feats}))
+        elif tool_status(t, runs) == "blocked":
+            status = "Not tested: blocked"
         elif t.get("reason_not_runnable"):
-            key = "cannot draw from a prompt"
+            status = "Not tested: cannot draw from a prompt"
         elif any(r["status"]["generation"] == "success" for r in mine):
-            key = "drawn, not exported"
+            status = "Drawn, not exported"
         elif t.get("owner_action"):
-            key = "needs a sign-in or key"
+            status = "Not tested: needs a sign-in or key"
         else:
-            key = "not run yet"
-        link = notes_link(t)
-        groups.setdefault(key, []).append("[%s](%s)" % (t["name"], link) if link else t["name"])
-    if not groups:
-        return "Every tool in the catalog has a picture.\n"
-    parts = ["- %s: %s" % (k[0].upper() + k[1:], ", ".join(groups[k])) for k in order if k in groups]
-    return "\n".join(parts) + "\n"
+            status = "Not tested yet"
+        details = []
+        if mine:
+            details.append("[results](results/%s/README.md)" % t["slug"])
+        if (ROOT / "tools" / t["slug"] / "SETUP.md").is_file():
+            details.append("[setup](tools/%s/SETUP.md)" % t["slug"])
+        elif notes_link(t) and not notes_link(t).startswith(("http", "results/")):
+            details.append("[notes](%s)" % notes_link(t))
+        name = "[%s](%s)" % (t["name"], t["official_url"]) if t["official_url"].startswith("http") else t["name"]
+        out.append("| %s | %s | %s |" % (name, cell(status), " · ".join(details) or "-"))
+    return "\n".join(out) + "\n"
 
 
 def readme_md(runs):
     pi = prompt_info()
     return "\n".join([
         "# Diagram Benchmark", "",
-        "One Kubernetes prompt, drawn by different AI diagramming tools. Inspired by Simon Willison's "
-        "[pelican-bicycle](https://github.com/simonw/pelican-bicycle).", "",
-        "## Want your tool tested?", "",
-        "1. **Try the prompt.** Paste it into a fresh session, once, with no follow-ups.",
-        "2. **Check the setup.** Each tested tool has a `SETUP.md` (linked below) with the exact versions, harness and "
-        "commands. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and the runner.",
-        "3. **Open an issue** to ask for a tool, a newer version, or another model: "
-        "[request a tool](../../issues/new?template=tool-request.md).",
-        "4. **I run every tool myself**, the same way, and add the first completed drawing here, mistakes included.", "",
+        '<img src="assets/header.png" alt="Architecture diagramming tools" width="100%">', "",
+        "One Kubernetes [prompt](PROMPT.md), drawn by AI diagramming tools. First attempt kept, mistakes included. "
+        "Inspired by Simon Willison's [pelican-bicycle](https://github.com/simonw/pelican-bicycle).", "",
+        "## Results", "",
+        gallery_md(runs),
+        "## All tools", "",
+        "Every tool from the [source article](%s), alphabetical. The full run log is in [results/README.md](results/README.md)." % ARTICLE, "",
+        all_tools_md(runs),
+        "## The prompt", "",
+        "Paste it into a fresh session, once, with no follow-ups. Generated from [PROMPT.md](PROMPT.md); "
+        "`python3 scripts/bench.py check` fails if the two differ.", "",
         "<details>",
-        "<summary><b>The prompt</b> (<code>%s</code>, same text for every tool)</summary>" % pi["version"], "",
-        "The copy below is generated from [PROMPT.md](PROMPT.md); `python3 scripts/bench.py check` fails if the two differ.", "",
+        "<summary><b>Show the prompt</b> (<code>%s</code>)</summary>" % pi["version"], "",
         prompt_md(),
         "</details>", "",
-        "## Results", "",
-        "First completed drawing per configuration. Click a picture for the run facts.", "",
-        gallery_md(runs),
-        "## Not tested yet", "",
-        no_picture_md(runs),
-        "## More", "",
-        "- How results are scored: [RUBRIC.md](RUBRIC.md)",
-        "- Every run and tool status: [results/README.md](results/README.md), catalog [tools.json](tools.json)",
-        "- Tool list from the article [Architecture Diagramming Tools and AI Generators](%s)" % ARTICLE,
-        "- By Bilgin Ibryam. Text CC BY 4.0, code MIT, see [LICENSE.md](LICENSE.md). "
+        "## Request a tool", "",
+        "Open a pull request that adds the tool to [tools.json](tools.json) "
+        "(`python3 scripts/bench.py add-tool \"https://tool.example\"`), with a link to how an agent can drive it. "
+        "I run every tool myself, the same way, so results stay comparable. "
+        "Rules, setup and the runner: [CONTRIBUTING.md](CONTRIBUTING.md). Scoring: [RUBRIC.md](RUBRIC.md).", "",
+        "## License", "",
+        "By Bilgin Ibryam. Text CC BY 4.0, code MIT, see [LICENSE.md](LICENSE.md). "
         "Credit line: \"Tested with Diagram Benchmark by Bilgin Ibryam.\"", ""])
 
 
@@ -650,8 +652,6 @@ def cmd_build(a):
 def link_errors(path, text):
     errs = []
     for m in re.finditer(r'(?:\]\(|src="|href=")((?!https?:|mailto:|#)[^)"#]+)', text):
-        if m.group(1).startswith("../../issues"):  # GitHub-relative link to this repo's issues
-            continue
         if not (path.parent / urllib.parse.unquote(m.group(1))).exists():
             errs.append("%s links to missing file %s" % (rel(path), m.group(1)))
     return errs

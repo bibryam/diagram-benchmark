@@ -23,6 +23,7 @@ class Bench(unittest.TestCase):
         for f in ("PROMPT.md", "README.md", "tools.json", "RUBRIC.md", "LICENSE.md", "CONTRIBUTING.md"):
             shutil.copy(REPO / f, self.tmp / f)
         shutil.copytree(REPO / "prompts", self.tmp / "prompts")
+        shutil.copytree(REPO / "assets", self.tmp / "assets")
         (self.tmp / "tools/d2").mkdir(parents=True)
         shutil.copy(REPO / "tools/d2/adapter.py", self.tmp / "tools/d2/adapter.py")
         (self.tmp / "tools/d2/SETUP.md").write_text("# D2 setup (test fixture)\n")

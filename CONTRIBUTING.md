@@ -49,7 +49,7 @@ Copy `.env.example` to `.env.local` (git-ignored, `chmod 600`) and fill in the v
 
 ## Request a tool, submit a review
 
-To get a tool tested (new tool, newer version, another model or skill), [open an issue](../../issues/new?template=tool-request.md). The maintainer runs every tool the same way, so results stay comparable.
+To get a tool tested, open a pull request that adds it to `tools.json` (`python3 scripts/bench.py add-tool "Tool name or https://official.url"`, then fill in the `unknown` fields you know) and link to how an agent can drive it. For a newer version, another model or a skill, open a pull request that says what to change. The maintainer runs every tool the same way, so results stay comparable.
 
 Reviews and fixes are welcome as pull requests; run `build` and `check` first. Reviews are small JSON files under `results/<tool>/<run>/reviews/`; see [RUBRIC.md](RUBRIC.md). The full list of runs and tool statuses is in [results/README.md](results/README.md). Prompt wording rules are in [prompts/README.md](prompts/README.md).
 

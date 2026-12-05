@@ -273,6 +273,21 @@ class Bench(unittest.TestCase):
         self.run_cli("build")
         self.assertIn("gallery shows a test fixture", self.run_cli("check").stdout)
 
+    def test_unknown_tool_status_and_empty_export_detail(self):
+        self.do_import()
+        f = self.runs()[0] / "run.json"
+        d = json.loads(f.read_text())
+        d["status"]["detail"] = ""
+        f.write_text(json.dumps(d))
+        self.run_cli("build")
+        self.assertIn("| Export | success |", (self.tmp / "results/d2/README.md").read_text())
+        self.assertEqual(self.run_cli("check").returncode, 0)
+        tj = self.tmp / "tools.json"
+        ts = json.loads(tj.read_text())
+        ts[0]["status"] = "done"
+        tj.write_text(json.dumps(ts))
+        self.assertIn("has unknown status 'done'", self.run_cli("check").stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

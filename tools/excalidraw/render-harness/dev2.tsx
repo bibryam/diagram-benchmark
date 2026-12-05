@@ -1,3 +1,11 @@
+/*
+ * Derived from excalidraw/excalidraw-mcp src/dev.tsx
+ * (https://github.com/excalidraw/excalidraw-mcp), MIT licensed.
+ * Copyright (c) the excalidraw-mcp contributors. The upstream repo has no
+ * LICENSE file with a named holder; its package.json declares "license": "MIT".
+ * The MIT permission notice is in LICENSES/MIT.txt and applies to this file and
+ * index-dev2.html under the upstream copyright, not this repo's.
+ */
 /**
  * Dev entry point — renders ExcalidrawAppCore with a mock MCP App.
  *

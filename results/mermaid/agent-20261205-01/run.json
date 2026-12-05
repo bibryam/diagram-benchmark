@@ -34,7 +34,7 @@
   },
   "reproduction": "See tools/mermaid/README.md. Render: tools/mermaid/node_modules/.bin/mmdc -p tools/mermaid/puppeteer-config.json -i source.mmd -o export.svg",
   "provenance": "Rendered by mermaid-cli (mmdc) from source.mmd written by the host agent.",
-  "reuse_terms": "unknown (no output licence statement checked; Mermaid and mermaid-cli are MIT)",
+  "reuse_terms": "unknown (no output licence statement checked; Mermaid and mermaid-cli are MIT). export.svg embeds the Recursive font (SIL OFL-1.1).",
   "imported": false,
   "notes": "First completed drawing, kept as is, one source, no edits. Host observations, not scores: all required components and the interactions are present with numbered labels; the layout is very wide (PNG 1568x388) so text is small at README width; edges from controllers, scheduler and kubelets converge into one thick bundle at the API server; the kubectl line enters the cluster box and runs across the top; label boxes render with grey backgrounds. Time and cost not measured (unknown). The host session had read the benchmark files (PROMPT.md, README, d2 example) before drawing, so it was not a blank-context session. Prompt text came via the file, not re-pasted."
 }

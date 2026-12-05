@@ -35,7 +35,7 @@
   },
   "reproduction": "See tools/d2/README.md. python3 scripts/bench.py run d2 --source <your .d2 file>",
   "provenance": "Rendered by the D2 MCP server (d2 mcp) of the D2 CLI; source written by the host agent.",
-  "reuse_terms": "unknown (no output licence statement found in D2 docs; D2 itself is MPL-2.0)",
+  "reuse_terms": "unknown (no output licence statement found in D2 docs; D2 itself is MPL-2.0). export.svg embeds D2's bundled text font, Source Sans Pro per https://d2lang.com/tour/fonts (Adobe licenses it under SIL OFL-1.1).",
   "imported": false,
   "notes": "First completed drawing, kept as is. The host agent made one D2 source and one check call; it was not edited after viewing. Host observations, not scores: the kubectl line enters the cluster box from the left and crosses it; label text is small at README width; all required components and the eight interactions are present. Tool-side time and cost were not measured (unknown). The host session had read the benchmark brief before drawing, so it was not a blank-context session."
 }

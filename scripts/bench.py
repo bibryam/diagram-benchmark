@@ -544,7 +544,7 @@ def tool_page_md(t, runs):
         if r.get("skill"):
             sk = r["skill"]
             facts.append(("Skill", "%s %s from %s" % (sk["name"], sk.get("revision"), sk.get("source"))))
-        facts += [("Export", r["status"].get("detail") or "unknown"), ("Provenance", r.get("provenance") or "unknown"),
+        facts += [("Export", r["status"].get("detail") or r["status"]["export"]), ("Provenance", r.get("provenance") or "unknown"),
                   ("Time", "%s s" % r["elapsed_seconds"] if r.get("elapsed_seconds") is not None else "unknown"),
                   ("Cost", cost_text(r.get("cost"))), ("Reuse terms", r.get("reuse_terms") or "unknown")]
         if r.get("notes"):
@@ -662,6 +662,8 @@ def cmd_check(a):
                   "can_create_and_export", "prerequisites", "group"):
             if k not in t:
                 errs.append("tool %s lacks %s" % (t.get("slug"), k))
+        if t.get("status") not in ("listed", "verified", "tested", "blocked"):
+            errs.append("tool %s has unknown status %r (use listed, verified, tested or blocked)" % (t.get("slug"), t.get("status")))
     known = {t["slug"] for t in ts}
     hashes = {sha(f) for f in snap}
     runs = all_runs()

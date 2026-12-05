@@ -1,4 +1,5 @@
 tools/d2/bin/
+.DS_Store
 __pycache__/
 *.pyc
 results/.host-output.tmp

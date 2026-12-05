@@ -1,0 +1,6 @@
+{
+  "server": "https://mcp.drawago.com/mcp",
+  "auth": "X-Api-Key header sent, value redacted and never stored",
+  "calls": [],
+  "note": "No per-call log survived. A bug in the run script (dropped the wrong entries) left this list empty. The calls made were: initialize, get_agent_context, canvas_write(create) in an existing project, draw_skeleton (once; exact input in source.json), get_canvas_screenshot (output=url, scale 2), then a plain HTTPS download of the returned link. Tool list: tools-list.json. No call was repeated. Header X-Api-Key was never saved."
+}

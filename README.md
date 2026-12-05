@@ -37,6 +37,15 @@ Each picture links to that run's folder (results/<tool>/<run-id>/), where the fu
 | **agent**<br>Run: [agent-20261205-01](results/d2/agent-20261205-01/) (details, source, logs)<br>Workflow: Host agent wrote D2 source from the prompt, then the d2 MCP tools check and render produced the files<br>Tool version: d2 v0.10.1 (local)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (read from the installed app on 2026-12-05, after the run)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Official MCP server built into the D2 CLI (d2 mcp) over stdio, called by tools/d2/adapter.py<br>Settings: elk layout; PNG longest side 2400 px; no skill; no optional settings changed |
 
 All attempts: [agent-20261205-01](results/d2/agent-20261205-01/run.json) (ok)
+
+### Drawago
+
+| &nbsp; |
+|---|
+| <a href="results/drawago/agent-20261205-01/"><img src="results/drawago/agent-20261205-01/export.png" width="700" alt="Drawago, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/drawago/agent-20261205-01/) (details, source, logs)<br>Workflow: Primitives operated by the host agent: no prompt-to-diagram tool exists. The host agent called get_agent_context, canvas_write(create), then ONE draw_skeleton call with 42 elements, then get_canvas_screenshot for the export. No correction or second draw.<br>Tool version: hosted (no version or build shown by the server)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (read from the installed app on 2026-12-05)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Official remote MCP https://mcp.drawago.com/mcp (Streamable HTTP), API key in header X-Api-Key, called by tools/drawago/mcp_client.py<br>Settings: get_canvas_screenshot output=url, scale 2 (server clamped to 1601x1037); canvas created in an existing project of the owner's personal workspace; library not used; no skill |
+
+All attempts: [agent-20261205-01](results/drawago/agent-20261205-01/run.json) (ok)
 <!-- gallery:end -->
 
 ## How we compare
@@ -68,7 +77,7 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | [D2](https://d2lang.com) | tested | D2 CLI v0.10.1 (open source), built-in MCP server `d2 mcp`. Route: Official MCP server built into the D2 CLI (`d2 mcp`): tools guide, check, render (PNG/SVG/text), storyboard, lint_motion. Verified by running v0.10.1. |
 | [Diagrams (mingrammer)](https://diagrams.mingrammer.com) | listed | CLI, API or skill |
 | [draw.io](https://www.drawio.com) | listed | drawing MCP (as researched) |
-| [Drawago](https://drawago.com) | listed | drawing MCP (as researched); hosted account needed |
+| [Drawago](https://drawago.com) | tested | Drawago hosted, free plan (docs: free, plans for large teams may appear later); API key route. Route: Official remote MCP at https://mcp.drawago.com/mcp (Streamable HTTP). API key in header X-Api-Key (verified by use). 48 tools; no prompt-to-diagram tool, the host agent draws with draw_skeleton. |
 | [Eraser](https://www.eraser.io) | listed | drawing MCP (as researched); hosted account needed |
 | [EventCatalog](https://www.eventcatalog.dev) | listed | Not runnable for this task: Its MCP only reads catalog context. It cannot perform this drawing task. |
 | [Excalidraw](https://excalidraw.com) | listed | drawing MCP (as researched) |

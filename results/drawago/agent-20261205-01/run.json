@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "drawago",
+  "edition": "Drawago hosted, free plan (docs: free; plans for large teams may appear later); API key (X-Api-Key)",
+  "date": "2026-12-05T09:19:59+00:00",
+  "configuration": "agent",
+  "workflow": "Primitives operated by the host agent: no prompt-to-diagram tool exists. The host agent called get_agent_context, canvas_write(create), then ONE draw_skeleton call with 42 elements, then get_canvas_screenshot for the export. No correction or second draw.",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (read from the installed app on 2026-12-05)",
+  "tool_version": "hosted (no version or build shown by the server)",
+  "integration_route": "Official remote MCP https://mcp.drawago.com/mcp (Streamable HTTP), API key in header X-Api-Key, called by tools/drawago/mcp_client.py",
+  "settings": "get_canvas_screenshot output=url, scale 2 (server clamped to 1601x1037); canvas created in an existing project of the owner's personal workspace; library not used; no skill",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.json",
+    "export": [
+      "export.png"
+    ],
+    "preview": "export.png",
+    "mcp_log": "mcp-calls.json"
+  },
+  "reproduction": "See tools/drawago/NOTES.md. Needs a Drawago API key in .env.local. The canvas lives in the owner's Drawago account.",
+  "provenance": "Drawn on a Drawago canvas via its MCP draw_skeleton tool; export.png is the image returned by Drawago's own get_canvas_screenshot tool, unedited.",
+  "reuse_terms": "unknown (no output licence statement checked)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is; the export worked at the first attempt, so no export retry. Host observations, not scores: all required components and the eight interactions are drawn and readable. Faults seen in the image: the 'starts containers' label sits on the line between Kubelet and Container runtime and hides its arrow; the 'watches Pods' arrows cross the Worker node titles; arrow labels are small (about 16 px at 1600 px width); the scheduler arrow shows only 'assigns node', not that it watches unassigned Pods. Cost and time were not measured (free plan per docs). Canvas: (canvas id withheld), project 'My first project'. The per-call log was lost to a script bug (see mcp-calls.json). The host session had read the benchmark brief before drawing, so it was not a blank-context session."
+}

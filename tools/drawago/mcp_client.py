@@ -7,7 +7,7 @@ never saved. Every saved transcript is scrubbed of the key value.
     python3 tools/drawago/mcp_client.py list   [--log DIR]
     python3 tools/drawago/mcp_client.py call NAME '{"arg": 1}' [--log DIR]
 """
-import json, os, sys, urllib.error, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 from pathlib import Path
 
 URL = "https://mcp.drawago.com/mcp"
@@ -39,7 +39,9 @@ def load_key():
 
 def scrub(obj, key):
     """Return obj as JSON-safe data with every occurrence of the key replaced."""
-    return json.loads(json.dumps(obj).replace(key, "[REDACTED]")) if key else obj
+    text = json.dumps(obj)
+    text = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[email-redacted]", text)  # account email
+    return json.loads(text.replace(key, "[REDACTED]") if key else text)
 
 
 class Client:
@@ -57,7 +59,7 @@ class Client:
         if not notify:
             self.n += 1
             msg["id"] = self.n
-        h = {"content-type": "application/json", "accept": "application/json, text/event-stream", HEADER: self.key}
+        h = {"user-agent": "diagram-benchmark/1 (+local MCP client)", "content-type": "application/json", "accept": "application/json, text/event-stream", HEADER: self.key}
         if self.session:
             h["mcp-session-id"] = self.session
         req = urllib.request.Request(URL, json.dumps(msg).encode(), h, method="POST")

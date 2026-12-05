@@ -1,0 +1,743 @@
+{
+ "elements": [
+  {
+   "type": "rectangle",
+   "id": "cluster",
+   "x": 220,
+   "y": 0,
+   "width": 1280,
+   "height": 960,
+   "backgroundColor": "#ffffff",
+   "strokeColor": "#374151",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "x": 240,
+   "y": 8,
+   "text": "Kubernetes cluster",
+   "fontSize": 26,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "cp",
+   "x": 250,
+   "y": 45,
+   "width": 1220,
+   "height": 355,
+   "backgroundColor": "#eff6ff",
+   "strokeColor": "#1d4ed8",
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "x": 265,
+   "y": 52,
+   "text": "Control plane",
+   "fontSize": 22,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "kubectl",
+   "x": 0,
+   "y": 290,
+   "width": 170,
+   "height": 80,
+   "backgroundColor": "#e5e7eb",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "kubectl",
+    "fontSize": 22
+   }
+  },
+  {
+   "type": "text",
+   "x": 0,
+   "y": 380,
+   "text": "kubectl apply -f\ndeployment.yaml",
+   "fontSize": 16,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "etcd",
+   "x": 300,
+   "y": 110,
+   "width": 170,
+   "height": 70,
+   "backgroundColor": "#bfdbfe",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "etcd",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "sched",
+   "x": 520,
+   "y": 110,
+   "width": 170,
+   "height": 70,
+   "backgroundColor": "#bfdbfe",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Scheduler",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "api",
+   "x": 380,
+   "y": 290,
+   "width": 400,
+   "height": 80,
+   "backgroundColor": "#93c5fd",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "API server",
+    "fontSize": 22
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "cm",
+   "x": 880,
+   "y": 60,
+   "width": 570,
+   "height": 300,
+   "backgroundColor": "#dbeafe",
+   "strokeColor": "#1d4ed8",
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "x": 895,
+   "y": 66,
+   "text": "Controller manager",
+   "fontSize": 20,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "dc",
+   "x": 910,
+   "y": 105,
+   "width": 230,
+   "height": 70,
+   "backgroundColor": "#bfdbfe",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Deployment controller",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "rc",
+   "x": 910,
+   "y": 225,
+   "width": 230,
+   "height": 70,
+   "backgroundColor": "#bfdbfe",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "ReplicaSet controller",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "rsobj",
+   "x": 1190,
+   "y": 105,
+   "width": 230,
+   "height": 70,
+   "backgroundColor": "#fce7f3",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "ReplicaSet object",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "podobj",
+   "x": 1190,
+   "y": 225,
+   "width": 230,
+   "height": 70,
+   "backgroundColor": "#fce7f3",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "2 Pod objects",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "w1",
+   "x": 250,
+   "y": 470,
+   "width": 590,
+   "height": 450,
+   "backgroundColor": "#f0fdf4",
+   "strokeColor": "#15803d",
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "x": 265,
+   "y": 478,
+   "text": "Worker node 1",
+   "fontSize": 22,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "kl1",
+   "x": 270,
+   "y": 540,
+   "width": 200,
+   "height": 70,
+   "backgroundColor": "#bbf7d0",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Kubelet",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "cr1",
+   "x": 610,
+   "y": 540,
+   "width": 210,
+   "height": 70,
+   "backgroundColor": "#bbf7d0",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Container runtime",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "pod1",
+   "x": 370,
+   "y": 710,
+   "width": 350,
+   "height": 170,
+   "backgroundColor": "#fef9c3",
+   "strokeColor": "#a16207",
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "x": 385,
+   "y": 718,
+   "text": "Pod 1",
+   "fontSize": 20,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "app1",
+   "x": 420,
+   "y": 780,
+   "width": 250,
+   "height": 80,
+   "backgroundColor": "#fde68a",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Application container",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "w2",
+   "x": 880,
+   "y": 470,
+   "width": 590,
+   "height": 450,
+   "backgroundColor": "#f0fdf4",
+   "strokeColor": "#15803d",
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "x": 895,
+   "y": 478,
+   "text": "Worker node 2",
+   "fontSize": 22,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "kl2",
+   "x": 900,
+   "y": 540,
+   "width": 200,
+   "height": 70,
+   "backgroundColor": "#bbf7d0",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Kubelet",
+    "fontSize": 18
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "cr2",
+   "x": 1240,
+   "y": 540,
+   "width": 210,
+   "height": 70,
+   "backgroundColor": "#bbf7d0",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Container runtime",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "pod2",
+   "x": 1000,
+   "y": 710,
+   "width": 350,
+   "height": 170,
+   "backgroundColor": "#fef9c3",
+   "strokeColor": "#a16207",
+   "fillStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "type": "text",
+   "x": 1015,
+   "y": 718,
+   "text": "Pod 2",
+   "fontSize": 20,
+   "strokeColor": "#111827"
+  },
+  {
+   "type": "rectangle",
+   "id": "app2",
+   "x": 1050,
+   "y": 780,
+   "width": 250,
+   "height": 80,
+   "backgroundColor": "#fde68a",
+   "strokeColor": "#1f2937",
+   "fillStyle": "solid",
+   "roughness": 0,
+   "label": {
+    "text": "Application container",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 170,
+   "y": 330,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     210,
+     0
+    ]
+   ],
+   "start": {
+    "providedId": "kubectl"
+   },
+   "end": {
+    "providedId": "api"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "submits Deployment",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 385,
+   "y": 290,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -110
+    ]
+   ],
+   "start": {
+    "providedId": "api"
+   },
+   "end": {
+    "providedId": "etcd"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "startArrowhead": "arrow",
+   "label": {
+    "text": "reads/writes state",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 605,
+   "y": 180,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     110
+    ]
+   ],
+   "start": {
+    "providedId": "sched"
+   },
+   "end": {
+    "providedId": "api"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "assigns node",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 910,
+   "y": 140,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -130,
+     165
+    ]
+   ],
+   "start": {
+    "providedId": "dc"
+   },
+   "end": {
+    "providedId": "api"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "watch/write",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 910,
+   "y": 260,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -130,
+     80
+    ]
+   ],
+   "start": {
+    "providedId": "rc"
+   },
+   "end": {
+    "providedId": "api"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "watch/write",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 1140,
+   "y": 140,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "start": {
+    "providedId": "dc"
+   },
+   "end": {
+    "providedId": "rsobj"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "creates",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 1140,
+   "y": 260,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "start": {
+    "providedId": "rc"
+   },
+   "end": {
+    "providedId": "podobj"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "creates",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 370,
+   "y": 540,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     130,
+     -170
+    ]
+   ],
+   "start": {
+    "providedId": "kl1"
+   },
+   "end": {
+    "providedId": "api"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "watches Pods",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 470,
+   "y": 575,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     0
+    ]
+   ],
+   "start": {
+    "providedId": "kl1"
+   },
+   "end": {
+    "providedId": "cr1"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "starts containers",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 715,
+   "y": 610,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     100
+    ]
+   ],
+   "start": {
+    "providedId": "cr1"
+   },
+   "end": {
+    "providedId": "pod1"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "runs",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 1000,
+   "y": 540,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -220,
+     -170
+    ]
+   ],
+   "start": {
+    "providedId": "kl2"
+   },
+   "end": {
+    "providedId": "api"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "watches Pods",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 1100,
+   "y": 575,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     0
+    ]
+   ],
+   "start": {
+    "providedId": "kl2"
+   },
+   "end": {
+    "providedId": "cr2"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "starts containers",
+    "fontSize": 16
+   }
+  },
+  {
+   "type": "arrow",
+   "x": 1345,
+   "y": 610,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     100
+    ]
+   ],
+   "start": {
+    "providedId": "cr2"
+   },
+   "end": {
+    "providedId": "pod2"
+   },
+   "strokeColor": "#111827",
+   "roughness": 0,
+   "strokeWidth": 2,
+   "label": {
+    "text": "runs",
+    "fontSize": 16
+   }
+  }
+ ],
+ "response": "summary"
+}

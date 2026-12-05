@@ -1,0 +1,194 @@
+[
+ {
+  "name": "add_image_from_url",
+  "title": "Add image from URL"
+ },
+ {
+  "name": "align_elements",
+  "title": "Align elements"
+ },
+ {
+  "name": "bind_arrow",
+  "title": "Bind arrow"
+ },
+ {
+  "name": "canvas_read",
+  "title": "List canvases"
+ },
+ {
+  "name": "canvas_write",
+  "title": "Manage canvases"
+ },
+ {
+  "name": "check_layout",
+  "title": "Check layout"
+ },
+ {
+  "name": "confirm_image_upload",
+  "title": "Confirm image upload"
+ },
+ {
+  "name": "delete_elements",
+  "title": "Delete elements"
+ },
+ {
+  "name": "describe_scene",
+  "title": "Describe scene"
+ },
+ {
+  "name": "distribute_elements",
+  "title": "Distribute elements"
+ },
+ {
+  "name": "draw_skeleton",
+  "title": "Draw elements"
+ },
+ {
+  "name": "duplicate_elements",
+  "title": "Duplicate elements"
+ },
+ {
+  "name": "find_elements_by_text",
+  "title": "Find elements by text"
+ },
+ {
+  "name": "flip_elements",
+  "title": "Flip elements"
+ },
+ {
+  "name": "folder_write",
+  "title": "Manage folders"
+ },
+ {
+  "name": "frame_elements",
+  "title": "Manage frame membership"
+ },
+ {
+  "name": "get_agent_context",
+  "title": "Get agent context"
+ },
+ {
+  "name": "get_canvas",
+  "title": "Get canvas"
+ },
+ {
+  "name": "get_canvas_screenshot",
+  "title": "Get canvas screenshot"
+ },
+ {
+  "name": "get_canvas_stats",
+  "title": "Get canvas stats"
+ },
+ {
+  "name": "get_element",
+  "title": "Get element"
+ },
+ {
+  "name": "get_manual",
+  "title": "Get manual"
+ },
+ {
+  "name": "group_elements",
+  "title": "Group or ungroup elements"
+ },
+ {
+  "name": "insert_library_element",
+  "title": "Insert library element"
+ },
+ {
+  "name": "invite_write",
+  "title": "Manage invites"
+ },
+ {
+  "name": "library_read",
+  "title": "Search and browse library"
+ },
+ {
+  "name": "list_elements",
+  "title": "List elements"
+ },
+ {
+  "name": "lock_elements",
+  "title": "Lock or unlock elements"
+ },
+ {
+  "name": "member_read",
+  "title": "List members and invites"
+ },
+ {
+  "name": "member_write",
+  "title": "Manage members"
+ },
+ {
+  "name": "move_elements",
+  "title": "Move elements"
+ },
+ {
+  "name": "project_read",
+  "title": "Read projects"
+ },
+ {
+  "name": "project_write",
+  "title": "Manage projects"
+ },
+ {
+  "name": "query_bbox",
+  "title": "Query elements in region"
+ },
+ {
+  "name": "reorder_elements",
+  "title": "Reorder elements"
+ },
+ {
+  "name": "resize_element",
+  "title": "Resize element"
+ },
+ {
+  "name": "rotate_element",
+  "title": "Rotate element"
+ },
+ {
+  "name": "set_label",
+  "title": "Set label"
+ },
+ {
+  "name": "share_read",
+  "title": "Read share links"
+ },
+ {
+  "name": "share_write",
+  "title": "Manage share links"
+ },
+ {
+  "name": "submit_feedback",
+  "title": "Submit feedback"
+ },
+ {
+  "name": "tag_write",
+  "title": "Manage tags"
+ },
+ {
+  "name": "update_elements",
+  "title": "Update elements"
+ },
+ {
+  "name": "upload_image_url",
+  "title": "Get image upload URL"
+ },
+ {
+  "name": "version_read",
+  "title": "Read versions"
+ },
+ {
+  "name": "version_write",
+  "title": "Save or roll back versions"
+ },
+ {
+  "name": "workspace_read",
+  "title": "Read workspaces"
+ },
+ {
+  "name": "workspace_write",
+  "title": "Manage workspaces"
+ }
+]

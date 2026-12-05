@@ -402,7 +402,9 @@ def tools_md():
         elif st in ("verified", "tested"):
             note = "%s. Route: %s" % (t["edition"], t["integration_route"])
         else:
-            note = GROUP_TEXT[t["group"]] + ("; hosted account needed" if t["prerequisites"] == "hosted account" else "")
+            note = GROUP_TEXT[t["group"]] + ("; hosted account needed" if t["prerequisites"].startswith("hosted account") else "")
+            if t.get("owner_action"):
+                note += "; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md)"
         link = "[%s](%s)" % (t["name"], t["official_url"]) if t["official_url"].startswith("http") else t["name"]
         out.append("| %s | %s | %s |" % (link, st, note.replace("|", "/")))
     return "\n".join(out) + "\n"

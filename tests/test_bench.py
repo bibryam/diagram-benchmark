@@ -17,6 +17,7 @@ class Bench(unittest.TestCase):
         shutil.copy(REPO / "tools/d2/adapter.py", self.tmp / "tools/d2/adapter.py")
         (self.tmp / "tools/drawago").mkdir()
         shutil.copy(REPO / "tools/drawago/NOTES.md", self.tmp / "tools/drawago/NOTES.md")
+        shutil.copy(REPO / "tools/OWNER-KEYS.md", self.tmp / "tools/OWNER-KEYS.md")
         (self.tmp / "fixture.png").write_bytes(PNG)
 
     def tearDown(self):

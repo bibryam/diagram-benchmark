@@ -3,14 +3,14 @@
     "slug": "archi",
     "name": "Archi",
     "official_url": "https://www.archimatetool.com",
-    "status": "listed",
-    "edition": "unknown",
-    "integration_route": "No official MCP. Community MCP servers and plugins exist.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
-    "prerequisites": "unknown",
-    "group": "manual",
-    "local": "unknown"
+    "status": "verified",
+    "edition": "Archi 5.12.0 CLI (official macOS Apple Silicon build), local",
+    "integration_route": "Archi Command Line Interface; no official MCP or AI feature (community MCP servers exist, not by archimatetool). Host agent writes Open Exchange XML; Archi imports it, saves .archimate, and renders the view PNG in its HTML report (verified by running, workflow agent via CLI).",
+    "documentation_url": "https://github.com/archimatetool/archi/wiki/Archi-Command-Line-Interface",
+    "can_create_and_export": "Create: yes (host-written Open Exchange XML, --xmlexchange.import, --saveModel). Export: yes, PNG of the view via --html.createReport (verified). The CLI has no direct view-image option; SVG/PDF view export is GUI-only or via the jArchi plugin (not tested).",
+    "prerequisites": "No account, no cost. Archi downloaded from archimatetool.com (bundles its own Java runtime); Archi.app in tools/archi/bin/ or ARCHI_APP set.",
+    "group": "cli",
+    "local": true
   },
   {
     "slug": "archify",
@@ -30,68 +30,109 @@
     "name": "Cacoo",
     "official_url": "https://nulab.com/cacoo/",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "unknown",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
+    "edition": "Cacoo hosted (Nulab), any plan; API v1 and API v2 (beta-style v2 for agents)",
+    "integration_route": "No official MCP and no prompt-to-diagram AI found. Official REST API: v1 can create an EMPTY diagram (POST /api/v1/diagrams/create.json, title/folder only, no shapes); v2 is read-only (structure JSON, export SVG/PDF). In-app Code-to-Graph turns text syntax into graphs and UML, by hand in the editor. So an agent cannot draw the diagram; a person can, in the UI.",
+    "documentation_url": "https://cacoo.com/api/v2/llms.txt",
+    "can_create_and_export": "create: no via API (empty diagram only); export: yes via API v2 SVG/PDF (plan-dependent, 403 plan_upgrade_required otherwise) and v1 PNG image URLs",
     "prerequisites": "hosted account",
     "group": "manual",
-    "local": "unknown"
+    "local": false,
+    "auth": "API key in header X-Api-Key (v2), or OAuth 2.0 Bearer token with scope diagram:read. Key made at https://cacoo.com/app/space/settings/integrations/developer-tools",
+    "cost": "unknown (pricing page returned 404); SVG/PDF export is plan-dependent per API docs",
+    "owner_action": "Manual only: draw it yourself in Cacoo (optionally with Code-to-Graph), then export PNG/SVG and import the file. Optional: add CACOO_API_KEY to .env.local so the export can be fetched by API.",
+    "no_account_route": "none",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://developer.nulab.com/docs/cacoo/",
+      "https://cacoo.com/api/v2/llms.txt",
+      "https://developer.nulab.com/docs/cacoo/api/1/create-diagram/",
+      "https://nulab.com/whats-new/cacoo/code-to-graph/"
+    ]
   },
   {
     "slug": "cdk-dia",
     "name": "cdk-dia",
     "official_url": "https://github.com/pistazie/cdk-dia",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "CLI that reads an AWS CDK app.",
+    "edition": "cdk-dia open-source CLI (npm), version not pinned",
+    "integration_route": "CLI only: reads the output of `cdk synth` for an AWS CDK app and renders it with Graphviz (PNG, or experimental cytoscape HTML). No prompt input, no AI, no MCP.",
     "documentation_url": "https://github.com/pistazie/cdk-dia",
     "can_create_and_export": "no",
-    "prerequisites": "unknown",
+    "prerequisites": "Node.js, Graphviz, an AWS CDK app",
     "group": "cannot",
     "local": true,
-    "reason_not_runnable": "Draws existing AWS CDK applications. It cannot take a Kubernetes prompt."
+    "reason_not_runnable": "Draws only the constructs of an existing AWS CDK app; it has no prompt input, so it cannot draw this Kubernetes diagram.",
+    "can_draw_k8s_from_prompt": "no",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://github.com/pistazie/cdk-dia"
+    ]
   },
   {
     "slug": "cloudcraft",
     "name": "Cloudcraft",
     "official_url": "https://www.cloudcraft.co",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Live infrastructure maps in Datadog; MCP gives agents architecture context.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "no",
+    "edition": "Cloudcraft in Datadog (current offer, $0 with any Datadog subscription); Cloudcraft Standalone (separate docs, API needs Pro)",
+    "integration_route": "Cloudcraft in Datadog is a live, read-only map of deployed AWS/Azure/GCP/OCI/vSphere resources. Standalone Cloudcraft has a REST API (https://api.cloudcraft.co, Bearer key, Pro only) that can create a blueprint from component JSON (POST /blueprint) and export it (GET /blueprint/{id}/{format}, svg/png/pdf/mxGraph). No prompt-to-diagram AI and no Cloudcraft drawing MCP found.",
+    "documentation_url": "https://docs.datadoghq.com/datadog_cloudcraft/",
+    "can_create_and_export": "no from a prompt. Standalone Pro API could take a hand-written blueprint (EKS Pod, Block, Text label components) and export PNG/SVG, but that is paid and not prompt-driven.",
     "prerequisites": "hosted account",
     "group": "cannot",
     "local": false,
-    "reason_not_runnable": "Maps deployed cloud resources. Its MCP gives read access to context, not drawing."
+    "reason_not_runnable": "Maps deployed cloud resources (read-only in Datadog); no prompt-to-diagram. Its only write route is the paid Standalone Pro API with hand-built blueprint JSON.",
+    "can_draw_k8s_from_prompt": "no",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://docs.datadoghq.com/datadog_cloudcraft/",
+      "https://www.cloudcraft.co/pricing",
+      "https://docs.datadoghq.com/cloudcraft/api/",
+      "https://docs.datadoghq.com/cloudcraft/api/blueprints/",
+      "https://docs.datadoghq.com/cloudcraft/advanced/auto-layout-via-api/",
+      "https://docs.datadoghq.com/cloudcraft/components-aws/eks-pod/"
+    ]
   },
   {
     "slug": "cloudviz",
     "name": "Cloudviz",
     "official_url": "https://cloudviz.io",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Generates diagrams from AWS environments.",
-    "documentation_url": "unknown",
+    "edition": "Cloudviz.io hosted",
+    "integration_route": "Connects to an AWS account by cross-account role and generates diagrams by Sync. API returns diagrams of the connected AWS account as SVG, PNG, PDF or draw.io, or a JSON snapshot. No prompt input, no AI, no MCP found.",
+    "documentation_url": "https://docs.cloudviz.io/integrate-with-our-api",
     "can_create_and_export": "no",
-    "prerequisites": "hosted account",
+    "prerequisites": "hosted account and an AWS account",
     "group": "cannot",
     "local": false,
-    "reason_not_runnable": "Draws from existing AWS accounts. It cannot take a Kubernetes prompt."
+    "reason_not_runnable": "Draws only what it scans in a connected AWS account; it has no prompt input, so it cannot draw this Kubernetes diagram.",
+    "can_draw_k8s_from_prompt": "no",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://docs.cloudviz.io/",
+      "https://docs.cloudviz.io/integrate-with-our-api"
+    ]
   },
   {
     "slug": "creately",
     "name": "Creately",
     "official_url": "https://creately.com",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "In-app AI (native); no integration verified.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
+    "edition": "Creately hosted; plans Free, Pro, Business, Enterprise",
+    "integration_route": "In-app Creately AI only: pick an AI-enabled template, describe the diagram in the prompt bar, Creately AI draws it. No official MCP or public drawing API found in docs or search.",
+    "documentation_url": "https://creately.com/help/ai/using-creately-ai/",
+    "can_create_and_export": "create: yes, in the app only (no agent route). Export: PNG/JPEG/SVG/PDF on Pro and up; Free has no export and a 45-shape cap per diagram.",
     "prerequisites": "hosted account",
     "group": "manual",
-    "local": "unknown"
+    "local": false,
+    "auth": "browser sign-in to the app (no agent auth route)",
+    "cost": "Free: AI tools included, 45 shapes per diagram, no PNG/SVG export. Pro: unlimited shapes and export (price not read).",
+    "owner_action": "Manual only: sign in, run Creately AI with the prompt, export (needs Pro for PNG/SVG), import the file.",
+    "no_account_route": "none",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://creately.com/help/ai/using-creately-ai/",
+      "https://creately.com/plans/"
+    ]
   },
   {
     "slug": "d2",
@@ -150,27 +191,46 @@
     "name": "Eraser",
     "official_url": "https://www.eraser.io",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: official MCP (remote with OAuth, or local npx with API key) and an AI diagram API.",
+    "edition": "Eraser hosted; plans Free, Business, Business Plus, Enterprise; remote MCP and local npm MCP (@eraserlabs/eraser-mcp)",
+    "integration_route": "Official remote MCP https://app.eraser.io/api/mcp (HTTP). Tools include create_diagram (AI, from a prompt), manually_create_diagram (own diagram code, no AI) and export_diagram (PNG, JPEG, SVG, PDF, draw.io, Visio, PowerPoint, BPMN). Local server: npx -y @eraserlabs/eraser-mcp with env ERASER_API_KEY. In-app AI diagrams too.",
     "documentation_url": "https://docs.eraser.io/mcp",
-    "can_create_and_export": "unknown",
+    "can_create_and_export": "yes (per docs): create_diagram or manually_create_diagram creates; export_diagram returns PNG/SVG/etc.",
     "prerequisites": "hosted account",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "OAuth browser sign-in (default), or API key as header Authorization: Bearer <key> (remote) / env ERASER_API_KEY (local npm server)",
+    "cost": "MCP free; same limits as in-app. Free plan: 3 files, 3 AI credits. create_diagram uses AI credits; manually_create_diagram does not say it uses AI. Business $45/member/mo annual.",
+    "owner_action": "Either sign in once via OAuth when the MCP connects, or create an API key in Eraser account settings and add ERASER_API_KEY to .env.local.",
+    "no_account_route": "none (unauthenticated initialize returned HTTP 401)",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://docs.eraser.io/mcp",
+      "https://www.eraser.io/pricing"
+    ]
   },
   {
     "slug": "eventcatalog",
     "name": "EventCatalog",
     "official_url": "https://www.eventcatalog.dev",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "MCP connects architecture context (catalog) to agents.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "no",
-    "prerequisites": "unknown",
+    "edition": "EventCatalog open source, run locally with `eventcatalog dev` (Studio is on in dev; Studio is experimental)",
+    "integration_route": "Built-in MCP server at <catalog>/docs/mcp. Catalog tools are read-only, but with Studio on the MCP adds canvas tools: createCanvas, addToCanvas (new components, sticky notes, text), connectCanvasNodes (agents can set their own labels), layoutCanvas, getCanvas. Also in-app 'Draw with AI' with a model you configure. Image export is a UI menu item (Export image), not an MCP tool.",
+    "documentation_url": "https://www.eventcatalog.dev/docs/development/studio/reference",
+    "can_create_and_export": "partly: an agent can create a canvas with new components and labeled connections via MCP; export only via the Studio UI 'Export image'. Component types are EventCatalog ones (Domain, System, Service, Database, Actor, External System...), so Kubernetes parts must be mapped onto them; nesting new components inside a new System is not confirmed in docs.",
+    "prerequisites": "Node.js; a local EventCatalog project with output 'server' for MCP; no account",
     "group": "cannot",
     "local": true,
-    "reason_not_runnable": "Its MCP only reads catalog context. It cannot perform this drawing task."
+    "reason_not_runnable": "Built for event-driven catalogs: its canvas only offers EventCatalog component types, and image export is UI-only. It could draw a rough version via Studio's MCP canvas tools (no account needed), but not as Kubernetes shapes.",
+    "can_draw_k8s_from_prompt": "partly (Studio canvas via local MCP, generic EventCatalog shapes, UI-only export)",
+    "no_account_route": "yes: local `eventcatalog dev` + MCP at http://localhost:<port>/docs/mcp; also a no-sign-up web Studio",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://www.eventcatalog.dev/docs/development/ask-your-architecture/mcp-server/introduction",
+      "https://www.eventcatalog.dev/docs/development/studio/introduction",
+      "https://www.eventcatalog.dev/docs/development/studio/connect-your-agent",
+      "https://www.eventcatalog.dev/docs/development/studio/draw-with-ai",
+      "https://www.eventcatalog.dev/docs/development/studio/reference"
+    ]
   },
   {
     "slug": "excalidraw",
@@ -190,26 +250,46 @@
     "name": "FigJam",
     "official_url": "https://www.figma.com/figjam/",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: Figma agent and Figma MCP.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
+    "edition": "Figma remote MCP server with FigJam files; plans Starter (free), Professional, Organization, Enterprise",
+    "integration_route": "Official remote MCP https://mcp.figma.com/mcp (HTTP). generate_diagram (remote only) makes a FigJam diagram from a description or Mermaid (flowchart, Gantt, state, sequence, architecture, ERD). use_figma and skill figma-use-figjam edit FigJam boards. Export: download_assets (PNG, JPG, SVG, PDF; supports FigJam) or get_screenshot (PNG).",
+    "documentation_url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/",
+    "can_create_and_export": "yes (per docs): generate_diagram creates; download_assets exports PNG/SVG",
     "prerequisites": "hosted account",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "OAuth browser sign-in with a Figma account (Allow access) when the MCP connects; no API key route found for this server",
+    "cost": "Starter (free): 20 MCP tool calls per month; 500 AI credits/mo. Professional: 200 tool calls/day. generate_diagram cost in AI credits: not stated.",
+    "owner_action": "Sign in once via OAuth when the Figma MCP connects (a free Starter account works; 20 tool calls/month).",
+    "no_account_route": "none (unauthenticated initialize returned HTTP 401)",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://help.figma.com/hc/en-us/articles/32132100833559",
+      "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/",
+      "https://www.figma.com/pricing/"
+    ]
   },
   {
     "slug": "gliffy",
     "name": "Gliffy",
     "official_url": "https://www.gliffy.com",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Confluence app with Rovo AI (native).",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
-    "prerequisites": "hosted account",
+    "edition": "Gliffy Diagrams for Confluence Cloud (AI is Confluence Cloud only)",
+    "integration_route": "In-app 'Create with AI' (text prompt, refine as Mermaid) and the Gliffy Diagram agent in Atlassian Rovo chat, both inside Confluence Cloud. No MCP and no public drawing API found.",
+    "documentation_url": "https://help.gliffy.com/confluence/Content/GliffyConfluence/Create-diagram-from-prompt.htm",
+    "can_create_and_export": "create: yes in Confluence (AI or Rovo agent), not reachable by our host agent. Export: JPEG, PNG, SVG from the app.",
+    "prerequisites": "Confluence Cloud site with Gliffy installed (and Rovo for the agent)",
     "group": "manual",
-    "local": "unknown"
+    "local": false,
+    "auth": "Atlassian sign-in in the browser",
+    "cost": "Gliffy free up to 10 users (no time limit); $3.80/user/mo for 11-100. Needs a Confluence Cloud site; Rovo availability on the owner's Confluence plan not checked.",
+    "owner_action": "Manual only: in a Confluence Cloud site with Gliffy, use Create with AI (or Rovo > Gliffy Diagram agent) with the prompt, export PNG/SVG, import the file.",
+    "no_account_route": "none",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://help.gliffy.com/confluence/Content/GliffyConfluence/gliffy-ai-faq.htm",
+      "https://help.gliffy.com/confluence/Content/GliffyConfluence/Create-diagram-from-prompt.htm",
+      "https://www.gliffy.com/pricing"
+    ]
   },
   {
     "slug": "graphviz",
@@ -229,13 +309,23 @@
     "name": "IcePanel",
     "official_url": "https://icepanel.io",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: official MCP; writes need a paid plan and must be enabled.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
-    "prerequisites": "hosted account",
+    "edition": "IcePanel hosted, paid plans only for MCP (Growth $40/editor/mo annual and up)",
+    "integration_route": "Official remote MCP https://mcp.icepanel.io/mcp (streamable HTTP). Read by default; write tools (model objects, connections, diagram contents, ADRs) need 'OAuth write access' turned on in IcePanel AI settings. Drafts, versions, comments not supported. No MCP export tool listed.",
+    "documentation_url": "https://docs.icepanel.io/integrations/mcp-server",
+    "can_create_and_export": "create: yes (model objects, connections, diagram contents). Export via MCP: unknown (not listed); plan table lists an Export API.",
+    "prerequisites": "hosted account (paid plan)",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "OAuth browser sign-in, then pick a landscape and Allow (Bearer token; unauthenticated call returned 401)",
+    "cost": "Paid only: 'MCP server is only available on paid plans'. Growth $40/editor/month billed annually.",
+    "owner_action": "Needs a paid IcePanel plan (spend). Then turn on OAuth write access in AI settings and sign in once via OAuth when the MCP connects.",
+    "no_account_route": "none",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://docs.icepanel.io/experiments/mcp-server-beta",
+      "https://docs.icepanel.io/integrations/mcp-server",
+      "https://icepanel.io/pricing"
+    ]
   },
   {
     "slug": "ilograph",
@@ -255,14 +345,19 @@
     "name": "InfraMap",
     "official_url": "https://github.com/cycloidio/inframap",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "CLI that reads Terraform state or HCL.",
+    "edition": "InfraMap open-source Go CLI (MIT), version not pinned",
+    "integration_route": "CLI: `inframap generate` reads a Terraform state (v3/v4) or HCL and prints a graph for Graphviz `dot` or graph-easy. No prompt input, no AI, no MCP.",
     "documentation_url": "https://github.com/cycloidio/inframap",
     "can_create_and_export": "no",
-    "prerequisites": "unknown",
+    "prerequisites": "Terraform state or HCL; Graphviz",
     "group": "cannot",
     "local": true,
-    "reason_not_runnable": "Draws Terraform. It cannot take a Kubernetes prompt."
+    "reason_not_runnable": "Draws only Terraform state or HCL; it has no prompt input, so it cannot draw this Kubernetes diagram.",
+    "can_draw_k8s_from_prompt": "no",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://github.com/cycloidio/inframap"
+    ]
   },
   {
     "slug": "likec4",
@@ -282,27 +377,41 @@
     "name": "Lucid Cloud Accelerator",
     "official_url": "https://lucid.co/enterprise/cloud-accelerator",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Imports cloud infrastructure; Cloud Agent is a beta.",
-    "documentation_url": "unknown",
+    "edition": "Lucid Cloud Accelerator, paid add-on for Lucid Enterprise accounts (contact sales)",
+    "integration_route": "Imports AWS, Azure and Google Cloud data into cloud frames; Cloud Agent (beta) builds an architecture diagram from live cloud data with a prompt; Cloud Accelerator API works on imported data sources. General prompt drawing is Lucidchart (see the lucidchart entry), not this add-on.",
+    "documentation_url": "https://help.lucid.co/hc/en-us/articles/35599174835476-Cloud-Accelerator-overview",
     "can_create_and_export": "no",
-    "prerequisites": "hosted account",
+    "prerequisites": "Lucid Enterprise account plus the add-on, and cloud credentials",
     "group": "cannot",
     "local": false,
-    "reason_not_runnable": "Imports live AWS, Azure and Google Cloud resources. Not a general prompt-to-diagram tool."
+    "reason_not_runnable": "Enterprise add-on that diagrams imported live AWS/Azure/GCP data; even its Cloud Agent works from live cloud data, not from a free prompt. Use the Lucidchart entry for prompt drawing.",
+    "can_draw_k8s_from_prompt": "no",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://help.lucid.co/hc/en-us/articles/35599174835476-Cloud-Accelerator-overview"
+    ]
   },
   {
     "slug": "lucidchart",
     "name": "Lucidchart",
     "official_url": "https://www.lucidchart.com",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: in-app AI and official MCP.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
+    "edition": "Lucid MCP server for Lucidchart; plans Free, Individual, Team, Enterprise (not FedRAMP)",
+    "integration_route": "Official remote MCP https://mcp.lucid.app/mcp (Streamable HTTP). Can create diagrams from a natural-language prompt, edit shapes, make PlantUML sequence diagrams, and export documents as PNG. Variants: /mcp/readonly and /mcp/repositories. Claude plugin lucid@claude-plugins-official; skills in lucidsoftware/lucid-mcp-server. In-app Lucid AI too.",
+    "documentation_url": "https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server",
+    "can_create_and_export": "yes (per docs): create a diagram from a prompt; export as PNG. SVG via MCP not listed.",
     "prerequisites": "hosted account",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "Interactive OAuth 2.0 (DCR or CIMD) browser sign-in. API key auth exists only for Team and Enterprise (key from Lucid developer portal).",
+    "cost": "MCP available on the Free plan. Free plan document limits not checked.",
+    "owner_action": "Sign in once via OAuth when the Lucid MCP connects (Free account works). On Team/Enterprise an admin must enable MCP access first.",
+    "no_account_route": "none (unauthenticated initialize returned HTTP 401)",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://github.com/lucidsoftware/lucid-mcp-server",
+      "https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server"
+    ]
   },
   {
     "slug": "mermaid",
@@ -322,26 +431,47 @@
     "name": "Mermaid AI",
     "official_url": "https://mermaid.ai",
     "status": "listed",
-    "edition": "Mermaid AI (Mermaid Chart, hosted)",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: hosted editor (Mermaid Chart) with official MCP at https://mcp.mermaid.ai/mcp. Different product from Mermaid.",
+    "edition": "Mermaid AI / Mermaid Chart hosted (commercial). Not the open-source Mermaid library, which is tested separately as 'mermaid'. Plans Basic (free), Plus, Premium, Enterprise.",
+    "integration_route": "Official remote MCP https://mcp.mermaid.ai/mcp (type http) or https://mcp.mermaid.ai/sse. Tools: validate_and_render_mermaid_diagram (returns PNG and SVG plus a playground link), create/get/update_mermaid_chart_diagram, list projects. Also Mermaid API (https://api.mermaid.ai, beta) with skill mermaid-api: /v1/render, /v2/generate (AI), /v1/repair. In-app Mermaid AI chat.",
     "documentation_url": "https://mermaid.ai/docs/ai/mcp-server",
-    "can_create_and_export": "unknown",
+    "can_create_and_export": "yes (per docs): the host agent writes Mermaid; validate_and_render returns PNG and SVG; create_mermaid_chart_diagram stores it. AI generation (/v2/generate) is API-only and costs credits.",
     "prerequisites": "hosted account",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "MCP: OAuth 2.1 with DCR browser login, or a Mermaid token in the Authorization header. Every MCP call needs a login. API: Authorization: Bearer <key> or env MERMAID_API_KEY.",
+    "cost": "MCP login is free (Basic). API credits: render 5, validate 1, generate 25 per diagram. Plus has 300 AI credits, Premium 2,000. Basic credit allowance not stated on the pricing page.",
+    "owner_action": "MCP: sign in once via OAuth when it connects (free Basic account). For the API route: create a key in the Mermaid API console and add MERMAID_API_KEY to .env.local.",
+    "no_account_route": "none (unauthenticated initialize returned HTTP 401 'Authentication required')",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://mermaid.ai/docs/ai/mcp-server",
+      "https://mermaid.ai/docs/guides/mermaid-api-skill",
+      "https://mermaid.ai/pricing"
+    ]
   },
   {
     "slug": "miro",
     "name": "Miro",
     "official_url": "https://miro.com",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: in-app AI and MCP.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
+    "edition": "Miro MCP Server (official, remote); all plans including Free",
+    "integration_route": "Official remote MCP https://mcp.miro.com/ (HTTP). Write tools: board_create, board_create_format (incl. diagram), canvas_create_from_svg (board items from Miro's canvas-composer SVG DSL), canvas_update_from_svg. Read: canvas_read_as_svg, board_show (interactive preview), image_get_url (only for image items). Kiro Power 'miro-codegen' and Claude plugin miro@claude-plugins-official exist. In-app Miro AI too.",
+    "documentation_url": "https://developers.miro.com/docs/miro-mcp-tools",
+    "can_create_and_export": "create: yes. Export of the board as PNG/SVG image via MCP: not listed (canvas_read_as_svg returns Miro's own SVG DSL, not a rendered image). Export would be manual from the Miro UI.",
     "prerequisites": "hosted account",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "OAuth 2.1 with dynamic client registration; browser sign-in and pick a team",
+    "cost": "Free plan: 100 MCP tool calls per day; Starter 500, Business 2,000, Enterprise 10,000.",
+    "owner_action": "Sign in once via OAuth when the Miro MCP connects and pick the team (free plan works). Export the board image by hand in Miro, unless the conductor finds an export route.",
+    "no_account_route": "none (unauthenticated initialize returned HTTP 401)",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://developers.miro.com/docs/miro-mcp",
+      "https://developers.miro.com/docs/miro-mcp-tools",
+      "https://developers.miro.com/docs/mcp-usage-and-daily-limits",
+      "https://developers.miro.com/docs/connecting-miro-mcp-to-ai-coding-tools"
+    ]
   },
   {
     "slug": "omnigraffle",
@@ -413,25 +543,43 @@
     "name": "ToDiagram",
     "official_url": "https://todiagram.com",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: official remote MCP at https://mcp.todiagram.com/mcp (OAuth sign-in).",
+    "edition": "ToDiagram hosted; plans Free and Pro",
+    "integration_route": "Official remote MCP https://mcp.todiagram.com/mcp. Tools: generateSystemDiagram (architecture with service icons), generateCodeDiagram, generateDataDiagram, generateMermaidDiagram, saveDiagram, searchIcons. Diagrams are drawn in the chat; saveDiagram stores a private document. REST API (/api/documents) creates and reads documents with an API key. Editor exports PNG, JPEG, SVG.",
     "documentation_url": "https://todiagram.com/mcp",
-    "can_create_and_export": "unknown",
+    "can_create_and_export": "create: yes. Export: the docs name export only in the editor (PNG/JPEG/SVG) after saveDiagram; no MCP or REST export call documented. Whether the MCP reply carries an image: unknown.",
     "prerequisites": "hosted account",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "MCP: OAuth browser sign-in with a ToDiagram account (client must support CIMD), no API key. REST API: Authorization: Bearer <key> (or bare key).",
+    "cost": "Drawing in chat is free on every plan. Saved documents: Free 3, Pro 200. Rate limit 60 requests/min.",
+    "owner_action": "Sign in once via OAuth when the ToDiagram MCP connects (free account). Optional REST route: create the API key in Account > API Keys and add TODIAGRAM_API_KEY to .env.local.",
+    "no_account_route": "none (unauthenticated initialize returned HTTP 401 'Missing Authorization header')",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://todiagram.com/mcp",
+      "https://todiagram.com/docs/api"
+    ]
   },
   {
     "slug": "whimsical",
     "name": "Whimsical",
     "official_url": "https://whimsical.com",
     "status": "listed",
-    "edition": "unknown",
-    "integration_route": "Researched from vendor pages, not re-verified against the exact edition docs: official MCP for flowcharts, sequence diagrams and more.",
-    "documentation_url": "unknown",
-    "can_create_and_export": "unknown",
+    "edition": "Whimsical remote MCP (official, com.whimsical/mcp); Free plan works",
+    "integration_route": "Official remote MCP https://mcp.whimsical.com/mcp (Streamable HTTP). Tools: create_file, add_board_content (flowchart, mind map, sequence, sticky notes, table, wireframe), edit, auto_layout, how_to, fetch (read a board or get a PNG snapshot). A desktop-app MCP exists via support. No built-in prompt chat found; the host agent drives it.",
+    "documentation_url": "https://github.com/WhimsicalCode/mcp-server-guide",
+    "can_create_and_export": "yes (per docs): create_file + add_board_content creates; fetch returns a PNG snapshot. No SVG export listed.",
     "prerequisites": "hosted account",
     "group": "mcp",
-    "local": false
+    "local": false,
+    "auth": "OAuth 2.1 with PKCE browser sign-in; no API key",
+    "cost": "Free plan: every tool works, up to 50 board objects a month (this diagram is roughly 30-45 objects, so one run may fit). Paid: no object limit. Rate limit 300/min, 3,600/hour.",
+    "owner_action": "Sign in once via OAuth when the Whimsical MCP connects (free account; must be editor or admin in the workspace).",
+    "no_account_route": "none (unauthenticated initialize returned HTTP 401 'Missing Bearer token')",
+    "docs_checked": "2026-12-05",
+    "sources": [
+      "https://github.com/WhimsicalCode/mcp-server-guide",
+      "https://whimsical.com/learn/integrations/mcp"
+    ]
   }
 ]

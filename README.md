@@ -31,6 +31,15 @@ Each picture links to that run's folder (results/<tool>/<run-id>/), where the fu
 <!-- gallery:start -->
 Not shown (no export from the tool): [excalidraw agent-20261205-01](results/excalidraw/agent-20261205-01/). The MCP has no tool that returns a PNG, SVG or .excalidraw file. create_view only stores a checkpoint and the picture is drawn by a widget inside an MCP Apps host. export_to_excalidraw is widget-only and uploads to excalidraw.com for a share link (not used: public upload). The preview was produced outside the MCP by running the server repo's own widget code (src/mcp-app.tsx) in a mock host in headless Chrome.
 
+### Archi
+
+| &nbsp; |
+|---|
+| <a href="results/archi/agent-20261205-01/"><img src="results/archi/agent-20261205-01/export.png" width="700" alt="Archi, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/archi/agent-20261205-01/) (details, source, logs)<br>Workflow: agent via CLI<br>Tool version: Archi 5.12.0 (official macOS Apple Silicon build, local)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (copied from the d2 run record, not re-read)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Archi CLI (no official MCP). Host agent writes Open Exchange XML; --xmlexchange.import, --saveModel, then the view PNG from --html.createReport.<br>Settings: Archi CLI defaults; HTML report view image (PNG); no jArchi or other plugins |
+
+All attempts: [agent-20261205-01](results/archi/agent-20261205-01/run.json) (ok)
+
 ### Archify
 
 | &nbsp; |
@@ -150,39 +159,39 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 <!-- tools:start -->
 | Tool | Status | Edition and route |
 |---|---|---|
-| [Archi](https://www.archimatetool.com) | listed | manual import |
+| [Archi](https://www.archimatetool.com) | tested | Archi 5.12.0 CLI (official macOS Apple Silicon build), local. Route: Archi Command Line Interface; no official MCP or AI feature (community MCP servers exist, not by archimatetool). Host agent writes Open Exchange XML; Archi imports it, saves .archimate, and renders the view PNG in its HTML report (verified by running, workflow agent via CLI). |
 | [Archify](https://archify.si) | tested | Archify skill v3.3.4 (commit a6bc02e150bc12c9394433d16fb063d03a046769), Apache-2.0. Route: Agent skill (archify/SKILL.md) plus local Node CLI (archify/bin/archify.mjs; no npm install needed to render). Agent writes diagram JSON; `finalize` validates and renders one interactive HTML file; `export-svg.mjs` makes a static SVG. No PNG exporter found; no MCP. Verified by running v3.3.4. |
-| [Cacoo](https://nulab.com/cacoo/) | listed | manual import; hosted account needed |
-| [cdk-dia](https://github.com/pistazie/cdk-dia) | listed | Not runnable for this task: Draws existing AWS CDK applications. It cannot take a Kubernetes prompt. |
-| [Cloudcraft](https://www.cloudcraft.co) | listed | Not runnable for this task: Maps deployed cloud resources. Its MCP gives read access to context, not drawing. |
-| [Cloudviz](https://cloudviz.io) | listed | Not runnable for this task: Draws from existing AWS accounts. It cannot take a Kubernetes prompt. |
-| [Creately](https://creately.com) | listed | manual import; hosted account needed |
+| [Cacoo](https://nulab.com/cacoo/) | listed | manual import; hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
+| [cdk-dia](https://github.com/pistazie/cdk-dia) | listed | Not runnable for this task: Draws only the constructs of an existing AWS CDK app; it has no prompt input, so it cannot draw this Kubernetes diagram. |
+| [Cloudcraft](https://www.cloudcraft.co) | listed | Not runnable for this task: Maps deployed cloud resources (read-only in Datadog); no prompt-to-diagram. Its only write route is the paid Standalone Pro API with hand-built blueprint JSON. |
+| [Cloudviz](https://cloudviz.io) | listed | Not runnable for this task: Draws only what it scans in a connected AWS account; it has no prompt input, so it cannot draw this Kubernetes diagram. |
+| [Creately](https://creately.com) | listed | manual import; hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [D2](https://d2lang.com) | tested | D2 CLI v0.10.1 (open source), built-in MCP server `d2 mcp`. Route: Official MCP server built into the D2 CLI (`d2 mcp`): tools guide, check, render (PNG/SVG/text), storyboard, lint_motion. Verified by running v0.10.1. |
 | [Diagrams (mingrammer)](https://diagrams.mingrammer.com) | tested | Diagrams 0.25.1 (PyPI) with Graphviz 16.1.2, local. Route: Python library; no official MCP. Host agent writes Python; the library builds a Graphviz graph and Graphviz dot renders it (verified by running, workflow agent via CLI). |
 | [draw.io](https://www.drawio.com) | tested | Official MCP Tool Server @drawio/mcp 1.14.0 (npm, local stdio) plus draw.io Desktop 32.8.0 CLI for export; hosted MCP App Server at https://mcp.draw.io/mcp exists but was not run. Route: Local @drawio/mcp over stdio: create_drawio_file saves a .drawio file (verified by running). The tool server cannot export PNG/SVG; export used the draw.io Desktop CLI (draw.io -x -f png/svg). Hosted mcp.draw.io/mcp renders inline in chat and exports only from the viewer toolbar (README, not run). |
 | [Drawago](https://drawago.com) | tested | Drawago hosted, free plan (docs: free, plans for large teams may appear later); API key route. Route: Official remote MCP at https://mcp.drawago.com/mcp (Streamable HTTP). API key in header X-Api-Key (verified by use). 48 tools; no prompt-to-diagram tool, the host agent draws with draw_skeleton. |
-| [Eraser](https://www.eraser.io) | listed | drawing MCP (as researched); hosted account needed |
-| [EventCatalog](https://www.eventcatalog.dev) | listed | Not runnable for this task: Its MCP only reads catalog context. It cannot perform this drawing task. |
+| [Eraser](https://www.eraser.io) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
+| [EventCatalog](https://www.eventcatalog.dev) | listed | Not runnable for this task: Built for event-driven catalogs: its canvas only offers EventCatalog component types, and image export is UI-only. It could draw a rough version via Studio's MCP canvas tools (no account needed), but not as Kubernetes shapes. |
 | [Excalidraw](https://excalidraw.com) | tested | Excalidraw open source MCP App (excalidraw/excalidraw-mcp v0.3.2, MIT), remote https://mcp.excalidraw.com. Plus excluded.. Route: Remote MCP (Streamable HTTP, no auth) at https://mcp.excalidraw.com/mcp, or local build (node dist/index.js --stdio). Model tools: read_me, create_view. App-only tools: export_to_excalidraw, save_checkpoint, read_checkpoint. Verified by tools/list on 2026-12-05 and the repo source. |
-| [FigJam](https://www.figma.com/figjam/) | listed | drawing MCP (as researched); hosted account needed |
-| [Gliffy](https://www.gliffy.com) | listed | manual import; hosted account needed |
+| [FigJam](https://www.figma.com/figjam/) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
+| [Gliffy](https://www.gliffy.com) | listed | manual import; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Graphviz](https://graphviz.org) | tested | Graphviz 16.1.2 dot CLI (Homebrew bottle), local. Route: `dot` CLI; no official MCP. Host agent writes DOT, `dot` renders SVG and PNG (verified by running, workflow agent via CLI). |
-| [IcePanel](https://icepanel.io) | listed | drawing MCP (as researched); hosted account needed |
+| [IcePanel](https://icepanel.io) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Ilograph](https://www.ilograph.com) | listed | CLI, API or skill; hosted account needed |
-| [InfraMap](https://github.com/cycloidio/inframap) | listed | Not runnable for this task: Draws Terraform. It cannot take a Kubernetes prompt. |
+| [InfraMap](https://github.com/cycloidio/inframap) | listed | Not runnable for this task: Draws only Terraform state or HCL; it has no prompt input, so it cannot draw this Kubernetes diagram. |
 | [LikeC4](https://likec4.dev) | tested | LikeC4 CLI 1.61.1 (npm likec4), open source. Route: Local CLI: host agent writes LikeC4 DSL (.c4), `likec4 export png` renders it (headless Chromium via Playwright). Official MCP (`likec4 mcp`, also @likec4/mcp) only queries an existing model; its preview-view tool renders only in an MCP Apps host; not used as drawing route. Agent skill likec4-dsl exists (npx skills add https://likec4.dev/); not used. |
-| [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator) | listed | Not runnable for this task: Imports live AWS, Azure and Google Cloud resources. Not a general prompt-to-diagram tool. |
-| [Lucidchart](https://www.lucidchart.com) | listed | drawing MCP (as researched); hosted account needed |
+| [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator) | listed | Not runnable for this task: Enterprise add-on that diagrams imported live AWS/Azure/GCP data; even its Cloud Agent works from live cloud data, not from a free prompt. Use the Lucidchart entry for prompt drawing. |
+| [Lucidchart](https://www.lucidchart.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [Mermaid](https://mermaid.js.org) | tested | Mermaid open source 12.4.1 with @mermaid-js/mermaid-cli 12.2.0 (npm). Not Mermaid AI.. Route: Local CLI `mmdc` (@mermaid-js/mermaid-cli); host agent writes Mermaid text, CLI renders SVG/PNG/PDF. No official MCP for open-source Mermaid found in mermaid.js.org docs (the commercial Mermaid Chart/Mermaid AI product has its own MCP, not tested, account needed). |
-| [Mermaid AI](https://mermaid.ai) | listed | drawing MCP (as researched); hosted account needed |
-| [Miro](https://miro.com) | listed | drawing MCP (as researched); hosted account needed |
+| [Mermaid AI](https://mermaid.ai) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
+| [Miro](https://miro.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 | [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | listed | manual import |
 | [PlantUML](https://plantuml.com) | tested | @plantuml/mcp-js 0.2.4 (npm, MIT), local stdio MCP server; PlantUML engine 1.2026.10 compiled to JavaScript. Route: Official local MCP server `@plantuml/mcp-js` over stdio (`npx -y @plantuml/mcp-js`). Tools: plantuml_version, check_syntax, render_diagram, explain_diagram. Verified by running 0.2.4. |
 | [SimpleDiagrams](https://simplediagrams.com) | listed | manual import |
 | [Structurizr](https://structurizr.com) | tested | Structurizr 2026.09.19 (single program; .war with Playwright). Old CLI/Lite/on-premises/cloud are end of life.. Route: Local `export` command (java -jar structurizr-playwright.war export -format png/svg) from DSL written by the agent. Official MCP only validates DSL and exports PlantUML/Mermaid text, not images; not run. |
 | [tldraw](https://tldraw.com) | listed | drawing MCP (as researched); hosted account needed |
-| [ToDiagram](https://todiagram.com) | listed | drawing MCP (as researched); hosted account needed |
-| [Whimsical](https://whimsical.com) | listed | drawing MCP (as researched); hosted account needed |
+| [ToDiagram](https://todiagram.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
+| [Whimsical](https://whimsical.com) | listed | drawing MCP (as researched); hosted account needed; needs a sign-in or key, see [owner steps](tools/OWNER-KEYS.md) |
 <!-- tools:end -->
 
 ## Run or contribute
@@ -199,7 +208,7 @@ Needs Python 3.9 or later. No packages to install.
     python3 scripts/bench.py check                    # prompt sync, metadata, paths, reviews, links
     python3 -m unittest discover tests                # tests
 
-Keys for hosted tools: copy `.env.example` to `.env.local` (git-ignored, `chmod 600`) and fill in the value, for example `DRAWAGO_API_KEY=`. The runner reads, in order: the environment variable, `.env.local`, then `~/.config/diagram-benchmark/drawago.key`. It never prints or saves a key. `check` fails if `.env.local` is tracked by git. Details: [tools/drawago/NOTES.md](tools/drawago/NOTES.md).
+Keys for hosted tools: copy `.env.example` to `.env.local` (git-ignored, `chmod 600`) and fill in the value, for example `DRAWAGO_API_KEY=`. The runner reads, in order: the environment variable, `.env.local`, then `~/.config/diagram-benchmark/drawago.key`. It never prints or saves a key. `check` fails if `.env.local` is tracked by git. Details: [tools/drawago/NOTES.md](tools/drawago/NOTES.md). What each hosted tool needs (sign-in, key or paid plan), with doc links: [tools/OWNER-KEYS.md](tools/OWNER-KEYS.md).
 
 Every run records tool version, harness and version, model, route and settings (`unknown` is allowed, blank is not; `check` flags blanks).
 

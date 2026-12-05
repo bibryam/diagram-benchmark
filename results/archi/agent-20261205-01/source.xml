@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd"
+       identifier="id-model">
+  <name xml:lang="en">Kubernetes: kubectl apply of a 2-replica Deployment</name>
+  <elements>
+    <element identifier="e-kubectl" xsi:type="SystemSoftware"><name xml:lang="en">kubectl (developer)</name></element>
+    <element identifier="e-cluster" xsi:type="Grouping"><name xml:lang="en">Kubernetes cluster</name></element>
+    <element identifier="e-cp" xsi:type="Node"><name xml:lang="en">Control plane</name></element>
+    <element identifier="e-api" xsi:type="SystemSoftware"><name xml:lang="en">API server</name></element>
+    <element identifier="e-etcd" xsi:type="SystemSoftware"><name xml:lang="en">etcd</name></element>
+    <element identifier="e-cm" xsi:type="SystemSoftware"><name xml:lang="en">Controller manager</name></element>
+    <element identifier="e-dc" xsi:type="SystemSoftware"><name xml:lang="en">Deployment controller</name></element>
+    <element identifier="e-rsc" xsi:type="SystemSoftware"><name xml:lang="en">ReplicaSet controller</name></element>
+    <element identifier="e-sched" xsi:type="SystemSoftware"><name xml:lang="en">Scheduler</name></element>
+    <element identifier="e-objs" xsi:type="Grouping"><name xml:lang="en">API objects (stored in etcd)</name></element>
+    <element identifier="e-o-dep" xsi:type="Artifact"><name xml:lang="en">Deployment web (replicas: 2)</name></element>
+    <element identifier="e-o-rs" xsi:type="Artifact"><name xml:lang="en">ReplicaSet web</name></element>
+    <element identifier="e-o-pod1" xsi:type="Artifact"><name xml:lang="en">Pod web-1 (node: worker-1)</name></element>
+    <element identifier="e-o-pod2" xsi:type="Artifact"><name xml:lang="en">Pod web-2 (node: worker-2)</name></element>
+    <element identifier="e-w1" xsi:type="Node"><name xml:lang="en">Worker node 1</name></element>
+    <element identifier="e-kl1" xsi:type="SystemSoftware"><name xml:lang="en">kubelet</name></element>
+    <element identifier="e-cr1" xsi:type="SystemSoftware"><name xml:lang="en">Container runtime</name></element>
+    <element identifier="e-pod1" xsi:type="Node"><name xml:lang="en">Pod web-1</name></element>
+    <element identifier="e-app1" xsi:type="SystemSoftware"><name xml:lang="en">app container (web)</name></element>
+    <element identifier="e-w2" xsi:type="Node"><name xml:lang="en">Worker node 2</name></element>
+    <element identifier="e-kl2" xsi:type="SystemSoftware"><name xml:lang="en">kubelet</name></element>
+    <element identifier="e-cr2" xsi:type="SystemSoftware"><name xml:lang="en">Container runtime</name></element>
+    <element identifier="e-pod2" xsi:type="Node"><name xml:lang="en">Pod web-2</name></element>
+    <element identifier="e-app2" xsi:type="SystemSoftware"><name xml:lang="en">app container (web)</name></element>
+  </elements>
+  <relationships>
+    <relationship identifier="r-submit" source="e-kubectl" target="e-api" xsi:type="Flow"><name xml:lang="en">submits Deployment</name></relationship>
+    <relationship identifier="r-etcd" source="e-api" target="e-etcd" xsi:type="Flow"><name xml:lang="en">reads/writes state</name></relationship>
+    <relationship identifier="r-dc-api" source="e-dc" target="e-api" xsi:type="Flow"><name xml:lang="en">watches Deployments</name></relationship>
+    <relationship identifier="r-rsc-api" source="e-rsc" target="e-api" xsi:type="Flow"><name xml:lang="en">watches ReplicaSets</name></relationship>
+    <relationship identifier="r-dc-rs" source="e-dc" target="e-o-rs" xsi:type="Association" isDirected="true"><name xml:lang="en">creates</name></relationship>
+    <relationship identifier="r-rsc-p1" source="e-rsc" target="e-o-pod1" xsi:type="Association" isDirected="true"><name xml:lang="en">creates</name></relationship>
+    <relationship identifier="r-rsc-p2" source="e-rsc" target="e-o-pod2" xsi:type="Association" isDirected="true"><name xml:lang="en">creates</name></relationship>
+    <relationship identifier="r-sched" source="e-sched" target="e-api" xsi:type="Flow"><name xml:lang="en">watches unassigned Pods, binds node</name></relationship>
+    <relationship identifier="r-kl1-api" source="e-kl1" target="e-api" xsi:type="Flow"><name xml:lang="en">watches its Pods</name></relationship>
+    <relationship identifier="r-kl2-api" source="e-kl2" target="e-api" xsi:type="Flow"><name xml:lang="en">watches its Pods</name></relationship>
+    <relationship identifier="r-kl1-cr" source="e-kl1" target="e-cr1" xsi:type="Flow"><name xml:lang="en">starts containers</name></relationship>
+    <relationship identifier="r-kl2-cr" source="e-kl2" target="e-cr2" xsi:type="Flow"><name xml:lang="en">starts containers</name></relationship>
+    <relationship identifier="r-cr1-app" source="e-cr1" target="e-app1" xsi:type="Flow"><name xml:lang="en">runs</name></relationship>
+    <relationship identifier="r-cr2-app" source="e-cr2" target="e-app2" xsi:type="Flow"><name xml:lang="en">runs</name></relationship>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="v-main" xsi:type="Diagram">
+        <name xml:lang="en">kubectl apply: Deployment with 2 replicas</name>
+        <node identifier="n-title" xsi:type="Label" x="20" y="60" w="180" h="120">
+          <label xml:lang="en">kubectl apply -f deployment.yaml
+Deployment "web", replicas: 2
+Result: one Pod on each worker</label>
+        </node>
+        <node identifier="n-kubectl" elementRef="e-kubectl" xsi:type="Element" x="30" y="260" w="150" h="70"/>
+        <node identifier="n-cluster" elementRef="e-cluster" xsi:type="Element" x="220" y="20" w="1160" h="890">
+          <node identifier="n-cp" elementRef="e-cp" xsi:type="Element" x="250" y="60" w="1100" h="430">
+            <node identifier="n-etcd" elementRef="e-etcd" xsi:type="Element" x="290" y="100" w="180" h="70"/>
+            <node identifier="n-api" elementRef="e-api" xsi:type="Element" x="290" y="260" w="180" h="70"/>
+            <node identifier="n-cm" elementRef="e-cm" xsi:type="Element" x="560" y="100" w="400" h="230">
+              <node identifier="n-dc" elementRef="e-dc" xsi:type="Element" x="590" y="150" w="200" h="60"/>
+              <node identifier="n-rsc" elementRef="e-rsc" xsi:type="Element" x="590" y="240" w="200" h="60"/>
+            </node>
+            <node identifier="n-sched" elementRef="e-sched" xsi:type="Element" x="560" y="380" w="200" h="70"/>
+            <node identifier="n-objs" elementRef="e-objs" xsi:type="Element" x="990" y="80" w="330" h="390">
+              <node identifier="n-o-dep" elementRef="e-o-dep" xsi:type="Element" x="1010" y="120" w="200" h="55"/>
+              <node identifier="n-o-rs" elementRef="e-o-rs" xsi:type="Element" x="1010" y="210" w="200" h="55"/>
+              <node identifier="n-o-pod1" elementRef="e-o-pod1" xsi:type="Element" x="1010" y="300" w="200" h="55"/>
+              <node identifier="n-o-pod2" elementRef="e-o-pod2" xsi:type="Element" x="1010" y="390" w="200" h="55"/>
+            </node>
+          </node>
+          <node identifier="n-w1" elementRef="e-w1" xsi:type="Element" x="250" y="540" w="520" h="350">
+            <node identifier="n-kl1" elementRef="e-kl1" xsi:type="Element" x="280" y="590" w="160" h="60"/>
+            <node identifier="n-cr1" elementRef="e-cr1" xsi:type="Element" x="280" y="780" w="160" h="60"/>
+            <node identifier="n-pod1" elementRef="e-pod1" xsi:type="Element" x="540" y="700" w="200" h="170">
+              <node identifier="n-app1" elementRef="e-app1" xsi:type="Element" x="560" y="780" w="160" h="60"/>
+            </node>
+          </node>
+          <node identifier="n-w2" elementRef="e-w2" xsi:type="Element" x="830" y="540" w="520" h="350">
+            <node identifier="n-kl2" elementRef="e-kl2" xsi:type="Element" x="860" y="590" w="160" h="60"/>
+            <node identifier="n-cr2" elementRef="e-cr2" xsi:type="Element" x="860" y="780" w="160" h="60"/>
+            <node identifier="n-pod2" elementRef="e-pod2" xsi:type="Element" x="1120" y="700" w="200" h="170">
+              <node identifier="n-app2" elementRef="e-app2" xsi:type="Element" x="1140" y="780" w="160" h="60"/>
+            </node>
+          </node>
+        </node>
+        <connection identifier="c-submit" relationshipRef="r-submit" xsi:type="Relationship" source="n-kubectl" target="n-api"/>
+        <connection identifier="c-etcd" relationshipRef="r-etcd" xsi:type="Relationship" source="n-api" target="n-etcd"/>
+        <connection identifier="c-dc-api" relationshipRef="r-dc-api" xsi:type="Relationship" source="n-dc" target="n-api"/>
+        <connection identifier="c-rsc-api" relationshipRef="r-rsc-api" xsi:type="Relationship" source="n-rsc" target="n-api"/>
+        <connection identifier="c-dc-rs" relationshipRef="r-dc-rs" xsi:type="Relationship" source="n-dc" target="n-o-rs"/>
+        <connection identifier="c-rsc-p1" relationshipRef="r-rsc-p1" xsi:type="Relationship" source="n-rsc" target="n-o-pod1"/>
+        <connection identifier="c-rsc-p2" relationshipRef="r-rsc-p2" xsi:type="Relationship" source="n-rsc" target="n-o-pod2"/>
+        <connection identifier="c-sched" relationshipRef="r-sched" xsi:type="Relationship" source="n-sched" target="n-api"/>
+        <connection identifier="c-kl1-api" relationshipRef="r-kl1-api" xsi:type="Relationship" source="n-kl1" target="n-api"/>
+        <connection identifier="c-kl2-api" relationshipRef="r-kl2-api" xsi:type="Relationship" source="n-kl2" target="n-api">
+          <bendpoint x="940" y="515"/>
+          <bendpoint x="440" y="515"/>
+        </connection>
+        <connection identifier="c-kl1-cr" relationshipRef="r-kl1-cr" xsi:type="Relationship" source="n-kl1" target="n-cr1"/>
+        <connection identifier="c-kl2-cr" relationshipRef="r-kl2-cr" xsi:type="Relationship" source="n-kl2" target="n-cr2"/>
+        <connection identifier="c-cr1-app" relationshipRef="r-cr1-app" xsi:type="Relationship" source="n-cr1" target="n-app1"/>
+        <connection identifier="c-cr2-app" relationshipRef="r-cr2-app" xsi:type="Relationship" source="n-cr2" target="n-app2"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

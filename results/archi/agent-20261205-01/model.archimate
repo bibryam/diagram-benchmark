@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Kubernetes: kubectl apply of a 2-replica Deployment" id="id-model" version="5.0.0">
+  <folder name="Strategy" id="id-e02beaa863664187a0efb64d759acd1c" type="strategy"/>
+  <folder name="Business" id="id-b5d475e31e0241c4bc6ce1875d48caac" type="business"/>
+  <folder name="Application" id="id-166e02fe2a234f08bbe04449bbfc24a3" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-9414170528194731977eaa69ee544891" type="technology">
+    <element xsi:type="archimate:SystemSoftware" name="kubectl (developer)" id="e-kubectl"/>
+    <element xsi:type="archimate:Node" name="Control plane" id="e-cp"/>
+    <element xsi:type="archimate:SystemSoftware" name="API server" id="e-api"/>
+    <element xsi:type="archimate:SystemSoftware" name="etcd" id="e-etcd"/>
+    <element xsi:type="archimate:SystemSoftware" name="Controller manager" id="e-cm"/>
+    <element xsi:type="archimate:SystemSoftware" name="Deployment controller" id="e-dc"/>
+    <element xsi:type="archimate:SystemSoftware" name="ReplicaSet controller" id="e-rsc"/>
+    <element xsi:type="archimate:SystemSoftware" name="Scheduler" id="e-sched"/>
+    <element xsi:type="archimate:Artifact" name="Deployment web (replicas: 2)" id="e-o-dep"/>
+    <element xsi:type="archimate:Artifact" name="ReplicaSet web" id="e-o-rs"/>
+    <element xsi:type="archimate:Artifact" name="Pod web-1 (node: worker-1)" id="e-o-pod1"/>
+    <element xsi:type="archimate:Artifact" name="Pod web-2 (node: worker-2)" id="e-o-pod2"/>
+    <element xsi:type="archimate:Node" name="Worker node 1" id="e-w1"/>
+    <element xsi:type="archimate:SystemSoftware" name="kubelet" id="e-kl1"/>
+    <element xsi:type="archimate:SystemSoftware" name="Container runtime" id="e-cr1"/>
+    <element xsi:type="archimate:Node" name="Pod web-1" id="e-pod1"/>
+    <element xsi:type="archimate:SystemSoftware" name="app container (web)" id="e-app1"/>
+    <element xsi:type="archimate:Node" name="Worker node 2" id="e-w2"/>
+    <element xsi:type="archimate:SystemSoftware" name="kubelet" id="e-kl2"/>
+    <element xsi:type="archimate:SystemSoftware" name="Container runtime" id="e-cr2"/>
+    <element xsi:type="archimate:Node" name="Pod web-2" id="e-pod2"/>
+    <element xsi:type="archimate:SystemSoftware" name="app container (web)" id="e-app2"/>
+  </folder>
+  <folder name="Motivation" id="id-5113d184fe764eb99a1fb37c13a2e12d" type="motivation"/>
+  <folder name="Implementation &amp; Migration" id="id-8222fec9ee514ed6859092007221211b" type="implementation_migration"/>
+  <folder name="Other" id="id-a039c40a384b45aeb0f6c89a855261eb" type="other">
+    <element xsi:type="archimate:Grouping" name="Kubernetes cluster" id="e-cluster"/>
+    <element xsi:type="archimate:Grouping" name="API objects (stored in etcd)" id="e-objs"/>
+  </folder>
+  <folder name="Relations" id="id-c9dbe37d96c74c70bf1207216ada6613" type="relations">
+    <element xsi:type="archimate:FlowRelationship" name="submits Deployment" id="r-submit" source="e-kubectl" target="e-api"/>
+    <element xsi:type="archimate:FlowRelationship" name="reads/writes state" id="r-etcd" source="e-api" target="e-etcd"/>
+    <element xsi:type="archimate:FlowRelationship" name="watches Deployments" id="r-dc-api" source="e-dc" target="e-api"/>
+    <element xsi:type="archimate:FlowRelationship" name="watches ReplicaSets" id="r-rsc-api" source="e-rsc" target="e-api"/>
+    <element xsi:type="archimate:AssociationRelationship" name="creates" id="r-dc-rs" source="e-dc" target="e-o-rs" directed="true"/>
+    <element xsi:type="archimate:AssociationRelationship" name="creates" id="r-rsc-p1" source="e-rsc" target="e-o-pod1" directed="true"/>
+    <element xsi:type="archimate:AssociationRelationship" name="creates" id="r-rsc-p2" source="e-rsc" target="e-o-pod2" directed="true"/>
+    <element xsi:type="archimate:FlowRelationship" name="watches unassigned Pods, binds node" id="r-sched" source="e-sched" target="e-api"/>
+    <element xsi:type="archimate:FlowRelationship" name="watches its Pods" id="r-kl1-api" source="e-kl1" target="e-api"/>
+    <element xsi:type="archimate:FlowRelationship" name="watches its Pods" id="r-kl2-api" source="e-kl2" target="e-api"/>
+    <element xsi:type="archimate:FlowRelationship" name="starts containers" id="r-kl1-cr" source="e-kl1" target="e-cr1"/>
+    <element xsi:type="archimate:FlowRelationship" name="starts containers" id="r-kl2-cr" source="e-kl2" target="e-cr2"/>
+    <element xsi:type="archimate:FlowRelationship" name="runs" id="r-cr1-app" source="e-cr1" target="e-app1"/>
+    <element xsi:type="archimate:FlowRelationship" name="runs" id="r-cr2-app" source="e-cr2" target="e-app2"/>
+  </folder>
+  <folder name="Views" id="id-e325b3ece12240d3b051c40ec76d6763" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="kubectl apply: Deployment with 2 replicas" id="v-main">
+      <child xsi:type="archimate:Note" id="n-title" textAlignment="1">
+        <bounds x="20" y="60" width="180" height="120"/>
+        <content>kubectl apply -f deployment.yaml
+Deployment &quot;web&quot;, replicas: 2
+Result: one Pod on each worker</content>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="n-kubectl" archimateElement="e-kubectl">
+        <bounds x="30" y="260" width="150" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-submit" source="n-kubectl" target="n-api" archimateRelationship="r-submit"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="n-cluster" textAlignment="1" archimateElement="e-cluster">
+        <bounds x="220" y="20" width="1160" height="890"/>
+        <child xsi:type="archimate:DiagramObject" id="n-cp" archimateElement="e-cp">
+          <bounds x="30" y="40" width="1100" height="430"/>
+          <child xsi:type="archimate:DiagramObject" id="n-etcd" targetConnections="c-etcd" archimateElement="e-etcd">
+            <bounds x="40" y="40" width="180" height="70"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-api" targetConnections="c-submit c-dc-api c-rsc-api c-sched c-kl1-api c-kl2-api" archimateElement="e-api">
+            <bounds x="40" y="200" width="180" height="70"/>
+            <sourceConnection xsi:type="archimate:Connection" id="c-etcd" source="n-api" target="n-etcd" archimateRelationship="r-etcd"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-cm" archimateElement="e-cm">
+            <bounds x="310" y="40" width="400" height="230"/>
+            <child xsi:type="archimate:DiagramObject" id="n-dc" archimateElement="e-dc">
+              <bounds x="30" y="50" width="200" height="60"/>
+              <sourceConnection xsi:type="archimate:Connection" id="c-dc-api" source="n-dc" target="n-api" archimateRelationship="r-dc-api"/>
+              <sourceConnection xsi:type="archimate:Connection" id="c-dc-rs" source="n-dc" target="n-o-rs" archimateRelationship="r-dc-rs"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="n-rsc" archimateElement="e-rsc">
+              <bounds x="30" y="140" width="200" height="60"/>
+              <sourceConnection xsi:type="archimate:Connection" id="c-rsc-api" source="n-rsc" target="n-api" archimateRelationship="r-rsc-api"/>
+              <sourceConnection xsi:type="archimate:Connection" id="c-rsc-p1" source="n-rsc" target="n-o-pod1" archimateRelationship="r-rsc-p1"/>
+              <sourceConnection xsi:type="archimate:Connection" id="c-rsc-p2" source="n-rsc" target="n-o-pod2" archimateRelationship="r-rsc-p2"/>
+            </child>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-sched" archimateElement="e-sched">
+            <bounds x="310" y="320" width="200" height="70"/>
+            <sourceConnection xsi:type="archimate:Connection" id="c-sched" source="n-sched" target="n-api" archimateRelationship="r-sched"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-objs" textAlignment="1" archimateElement="e-objs">
+            <bounds x="740" y="20" width="330" height="390"/>
+            <child xsi:type="archimate:DiagramObject" id="n-o-dep" archimateElement="e-o-dep">
+              <bounds x="20" y="40" width="200" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="n-o-rs" targetConnections="c-dc-rs" archimateElement="e-o-rs">
+              <bounds x="20" y="130" width="200" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="n-o-pod1" targetConnections="c-rsc-p1" archimateElement="e-o-pod1">
+              <bounds x="20" y="220" width="200" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="n-o-pod2" targetConnections="c-rsc-p2" archimateElement="e-o-pod2">
+              <bounds x="20" y="310" width="200" height="55"/>
+            </child>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="n-w1" archimateElement="e-w1">
+          <bounds x="30" y="520" width="520" height="350"/>
+          <child xsi:type="archimate:DiagramObject" id="n-kl1" archimateElement="e-kl1">
+            <bounds x="30" y="50" width="160" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="c-kl1-api" source="n-kl1" target="n-api" archimateRelationship="r-kl1-api"/>
+            <sourceConnection xsi:type="archimate:Connection" id="c-kl1-cr" source="n-kl1" target="n-cr1" archimateRelationship="r-kl1-cr"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-cr1" targetConnections="c-kl1-cr" archimateElement="e-cr1">
+            <bounds x="30" y="240" width="160" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="c-cr1-app" source="n-cr1" target="n-app1" archimateRelationship="r-cr1-app"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-pod1" archimateElement="e-pod1">
+            <bounds x="290" y="160" width="200" height="170"/>
+            <child xsi:type="archimate:DiagramObject" id="n-app1" targetConnections="c-cr1-app" archimateElement="e-app1">
+              <bounds x="20" y="80" width="160" height="60"/>
+            </child>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="n-w2" archimateElement="e-w2">
+          <bounds x="610" y="520" width="520" height="350"/>
+          <child xsi:type="archimate:DiagramObject" id="n-kl2" archimateElement="e-kl2">
+            <bounds x="30" y="50" width="160" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="c-kl2-api" source="n-kl2" target="n-api" archimateRelationship="r-kl2-api">
+              <bendpoint startY="-105" endX="560" endY="220"/>
+              <bendpoint startX="-500" startY="-105" endX="60" endY="220"/>
+            </sourceConnection>
+            <sourceConnection xsi:type="archimate:Connection" id="c-kl2-cr" source="n-kl2" target="n-cr2" archimateRelationship="r-kl2-cr"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-cr2" targetConnections="c-kl2-cr" archimateElement="e-cr2">
+            <bounds x="30" y="240" width="160" height="60"/>
+            <sourceConnection xsi:type="archimate:Connection" id="c-cr2-app" source="n-cr2" target="n-app2" archimateRelationship="r-cr2-app"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="n-pod2" archimateElement="e-pod2">
+            <bounds x="290" y="160" width="200" height="170"/>
+            <child xsi:type="archimate:DiagramObject" id="n-app2" targetConnections="c-cr2-app" archimateElement="e-app2">
+              <bounds x="20" y="80" width="160" height="60"/>
+            </child>
+          </child>
+        </child>
+      </child>
+    </element>
+  </folder>
+</archimate:model>

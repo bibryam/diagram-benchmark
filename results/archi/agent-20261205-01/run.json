@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "archi",
+  "edition": "Archi 5.12.0 CLI (official macOS Apple Silicon build), local",
+  "date": "2026-12-05T10:11:07+00:00",
+  "configuration": "agent",
+  "workflow": "agent via CLI",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (copied from the d2 run record, not re-read)",
+  "tool_version": "Archi 5.12.0 (official macOS Apple Silicon build, local)",
+  "integration_route": "Archi CLI (no official MCP). Host agent writes Open Exchange XML; --xmlexchange.import, --saveModel, then the view PNG from --html.createReport.",
+  "settings": "Archi CLI defaults; HTML report view image (PNG); no jArchi or other plugins",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "export": [
+      "export.png"
+    ],
+    "preview": "export.png",
+    "source": "source.xml",
+    "native": "model.archimate"
+  },
+  "reproduction": "See tools/archi/NOTES.md. python3 scripts/bench.py run archi --source <your Exchange XML file>",
+  "provenance": "Imported, saved and rendered by Archi; Exchange XML written by the host agent.",
+  "reuse_terms": "unknown (Archi is MIT licensed; no output licence statement found)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is: one Exchange XML source, one Archi import and render, not edited after viewing. PNG 2760x1820 (Archi's HTML report renders the view at 2x). Host observations, not scores: all required components and the eight interactions are present, in ArchiMate notation (all technology elements share one green fill). Labels sit on their lines: 'submits Deployment' covers the arrowhead and the cluster border, 'watches ReplicaSets' touches the API server arrowhead, and the scheduler label is crossed by the worker-2 kubelet line. Names wrap badly in the title note ('deployment.' / 'yaml') and in the Pod object boxes ('worker-' / '1'). The 'creates' lines run from each controller straight to its objects, not through the API server. Time and cost not measured. The host session had read the benchmark brief before drawing, so it was not a blank-context session."
+}

@@ -460,17 +460,17 @@ def all_tools_md(runs):
         feats = featured(runs, t["slug"])
         mine = [r for r in runs if r["tool"] == t["slug"]]
         if feats:
-            status = "Tested: " + "; ".join(sorted({config_label(r) for r in feats}))
+            status = "✅ Tested: " + "; ".join(sorted({config_label(r) for r in feats}))
         elif tool_status(t, runs) == "blocked":
-            status = "Not tested: blocked"
+            status = "❌ Blocked"
         elif t.get("reason_not_runnable"):
-            status = "Not tested: cannot draw from a prompt"
+            status = "❌ Cannot draw from a prompt"
         elif any(r["status"]["generation"] == "success" for r in mine):
-            status = "Drawn, not exported"
+            status = "⏳ To do: drawn, not exported"
         elif t.get("owner_action"):
-            status = "Not tested: needs a sign-in or key"
+            status = "⏳ To do: needs a sign-in or key"
         else:
-            status = "Not tested yet"
+            status = "⏳ To do"
         details = []
         if mine:
             details.append("[results](results/%s/README.md)" % t["slug"])
@@ -493,7 +493,7 @@ def readme_md(runs):
         "## Results", "",
         gallery_md(runs),
         "## All tools", "",
-        "Every tool from the [source article](%s), alphabetical. The full run log is in [results/README.md](results/README.md)." % ARTICLE, "",
+        "Every tool from the [source article](%s), alphabetical. ✅ tested · ⏳ to do · ❌ cannot be tested. The full run log is in [results/README.md](results/README.md)." % ARTICLE, "",
         all_tools_md(runs),
         "## The prompt", "",
         "Paste it into a fresh session, once, with no follow-ups. Generated from [PROMPT.md](PROMPT.md); "

@@ -104,43 +104,43 @@ agent · [run details](results/tldraw/README.md) · [setup](tools/tldraw/SETUP.m
 
 ## All tools
 
-Every tool from the [source article](https://generativeprogrammer.com/p/architecture-diagramming-tools-and), alphabetical. The full run log is in [results/README.md](results/README.md).
+Every tool from the [source article](https://generativeprogrammer.com/p/architecture-diagramming-tools-and), alphabetical. ✅ tested · ⏳ to do · ❌ cannot be tested. The full run log is in [results/README.md](results/README.md).
 
 | Tool | Status | Details |
 |---|---|---|
-| [Archi](https://www.archimatetool.com) | Tested: agent | [results](results/archi/README.md) · [setup](tools/archi/SETUP.md) |
-| [Archify](https://archify.si) | Tested: agent + skill | [results](results/archify/README.md) · [setup](tools/archify/SETUP.md) |
-| [Cacoo](https://nulab.com/cacoo/) | Not tested: needs a sign-in or key | [notes](tools/cacoo/NOTES.md) |
-| [cdk-dia](https://github.com/pistazie/cdk-dia) | Not tested: cannot draw from a prompt | - |
-| [Cloudcraft](https://www.cloudcraft.co) | Not tested: cannot draw from a prompt | - |
-| [Cloudviz](https://cloudviz.io) | Not tested: cannot draw from a prompt | - |
-| [Creately](https://creately.com) | Not tested: needs a sign-in or key | [notes](tools/creately/NOTES.md) |
-| [D2](https://d2lang.com) | Tested: agent | [results](results/d2/README.md) · [setup](tools/d2/SETUP.md) |
-| [Diagrams (mingrammer)](https://diagrams.mingrammer.com) | Tested: agent | [results](results/diagrams/README.md) · [setup](tools/diagrams/SETUP.md) |
-| [draw.io](https://www.drawio.com) | Tested: agent | [results](results/drawio/README.md) · [setup](tools/drawio/SETUP.md) |
-| [Drawago](https://drawago.com) | Tested: agent | [results](results/drawago/README.md) · [setup](tools/drawago/SETUP.md) |
-| [Eraser](https://www.eraser.io) | Not tested: needs a sign-in or key | [notes](tools/eraser/NOTES.md) |
-| [EventCatalog](https://www.eventcatalog.dev) | Tested: agent | [results](results/eventcatalog/README.md) · [setup](tools/eventcatalog/SETUP.md) |
-| [Excalidraw](https://excalidraw.com) | Tested: agent, Claude Code | [results](results/excalidraw/README.md) · [setup](tools/excalidraw/SETUP.md) |
-| [FigJam](https://www.figma.com/figjam/) | Not tested: needs a sign-in or key | [notes](tools/figjam/NOTES.md) |
-| [Gliffy](https://www.gliffy.com) | Not tested: needs a sign-in or key | [notes](tools/gliffy/NOTES.md) |
-| [Graphviz](https://graphviz.org) | Tested: agent | [results](results/graphviz/README.md) · [setup](tools/graphviz/SETUP.md) |
-| [IcePanel](https://icepanel.io) | Not tested: needs a sign-in or key | [notes](tools/icepanel/NOTES.md) |
-| [Ilograph](https://www.ilograph.com) | Tested: agent | [results](results/ilograph/README.md) · [setup](tools/ilograph/SETUP.md) |
-| [InfraMap](https://github.com/cycloidio/inframap) | Not tested: cannot draw from a prompt | - |
-| [LikeC4](https://likec4.dev) | Tested: agent | [results](results/likec4/README.md) · [setup](tools/likec4/SETUP.md) |
-| [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator) | Not tested: cannot draw from a prompt | - |
-| [Lucidchart](https://www.lucidchart.com) | Not tested: needs a sign-in or key | [notes](tools/lucidchart/NOTES.md) |
-| [Mermaid](https://mermaid.js.org) | Tested: agent | [results](results/mermaid/README.md) · [setup](tools/mermaid/SETUP.md) |
-| [Mermaid AI](https://mermaid.ai) | Not tested: needs a sign-in or key | [notes](tools/mermaid-ai/NOTES.md) |
-| [Miro](https://miro.com) | Not tested: needs a sign-in or key | [notes](tools/miro/NOTES.md) |
-| [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | Not tested: blocked | [notes](tools/omnigraffle/NOTES.md) |
-| [PlantUML](https://plantuml.com) | Tested: agent | [results](results/plantuml/README.md) · [setup](tools/plantuml/SETUP.md) |
-| [SimpleDiagrams](https://simplediagrams.com) | Tested: agent + skill | [results](results/simplediagrams/README.md) · [setup](tools/simplediagrams/SETUP.md) |
-| [Structurizr](https://structurizr.com) | Tested: agent | [results](results/structurizr/README.md) · [setup](tools/structurizr/SETUP.md) |
-| [tldraw](https://tldraw.com) | Tested: agent | [results](results/tldraw/README.md) · [setup](tools/tldraw/SETUP.md) |
-| [ToDiagram](https://todiagram.com) | Not tested: needs a sign-in or key | [notes](tools/todiagram/NOTES.md) |
-| [Whimsical](https://whimsical.com) | Not tested: needs a sign-in or key | [notes](tools/whimsical/NOTES.md) |
+| [Archi](https://www.archimatetool.com) | ✅ Tested: agent | [results](results/archi/README.md) · [setup](tools/archi/SETUP.md) |
+| [Archify](https://archify.si) | ✅ Tested: agent + skill | [results](results/archify/README.md) · [setup](tools/archify/SETUP.md) |
+| [Cacoo](https://nulab.com/cacoo/) | ⏳ To do: needs a sign-in or key | [notes](tools/cacoo/NOTES.md) |
+| [cdk-dia](https://github.com/pistazie/cdk-dia) | ❌ Cannot draw from a prompt | - |
+| [Cloudcraft](https://www.cloudcraft.co) | ❌ Cannot draw from a prompt | - |
+| [Cloudviz](https://cloudviz.io) | ❌ Cannot draw from a prompt | - |
+| [Creately](https://creately.com) | ⏳ To do: needs a sign-in or key | [notes](tools/creately/NOTES.md) |
+| [D2](https://d2lang.com) | ✅ Tested: agent | [results](results/d2/README.md) · [setup](tools/d2/SETUP.md) |
+| [Diagrams (mingrammer)](https://diagrams.mingrammer.com) | ✅ Tested: agent | [results](results/diagrams/README.md) · [setup](tools/diagrams/SETUP.md) |
+| [draw.io](https://www.drawio.com) | ✅ Tested: agent | [results](results/drawio/README.md) · [setup](tools/drawio/SETUP.md) |
+| [Drawago](https://drawago.com) | ✅ Tested: agent | [results](results/drawago/README.md) · [setup](tools/drawago/SETUP.md) |
+| [Eraser](https://www.eraser.io) | ⏳ To do: needs a sign-in or key | [notes](tools/eraser/NOTES.md) |
+| [EventCatalog](https://www.eventcatalog.dev) | ✅ Tested: agent | [results](results/eventcatalog/README.md) · [setup](tools/eventcatalog/SETUP.md) |
+| [Excalidraw](https://excalidraw.com) | ✅ Tested: agent, Claude Code | [results](results/excalidraw/README.md) · [setup](tools/excalidraw/SETUP.md) |
+| [FigJam](https://www.figma.com/figjam/) | ⏳ To do: needs a sign-in or key | [notes](tools/figjam/NOTES.md) |
+| [Gliffy](https://www.gliffy.com) | ⏳ To do: needs a sign-in or key | [notes](tools/gliffy/NOTES.md) |
+| [Graphviz](https://graphviz.org) | ✅ Tested: agent | [results](results/graphviz/README.md) · [setup](tools/graphviz/SETUP.md) |
+| [IcePanel](https://icepanel.io) | ⏳ To do: needs a sign-in or key | [notes](tools/icepanel/NOTES.md) |
+| [Ilograph](https://www.ilograph.com) | ✅ Tested: agent | [results](results/ilograph/README.md) · [setup](tools/ilograph/SETUP.md) |
+| [InfraMap](https://github.com/cycloidio/inframap) | ❌ Cannot draw from a prompt | - |
+| [LikeC4](https://likec4.dev) | ✅ Tested: agent | [results](results/likec4/README.md) · [setup](tools/likec4/SETUP.md) |
+| [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator) | ❌ Cannot draw from a prompt | - |
+| [Lucidchart](https://www.lucidchart.com) | ⏳ To do: needs a sign-in or key | [notes](tools/lucidchart/NOTES.md) |
+| [Mermaid](https://mermaid.js.org) | ✅ Tested: agent | [results](results/mermaid/README.md) · [setup](tools/mermaid/SETUP.md) |
+| [Mermaid AI](https://mermaid.ai) | ⏳ To do: needs a sign-in or key | [notes](tools/mermaid-ai/NOTES.md) |
+| [Miro](https://miro.com) | ⏳ To do: needs a sign-in or key | [notes](tools/miro/NOTES.md) |
+| [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | ❌ Blocked | [notes](tools/omnigraffle/NOTES.md) |
+| [PlantUML](https://plantuml.com) | ✅ Tested: agent | [results](results/plantuml/README.md) · [setup](tools/plantuml/SETUP.md) |
+| [SimpleDiagrams](https://simplediagrams.com) | ✅ Tested: agent + skill | [results](results/simplediagrams/README.md) · [setup](tools/simplediagrams/SETUP.md) |
+| [Structurizr](https://structurizr.com) | ✅ Tested: agent | [results](results/structurizr/README.md) · [setup](tools/structurizr/SETUP.md) |
+| [tldraw](https://tldraw.com) | ✅ Tested: agent | [results](results/tldraw/README.md) · [setup](tools/tldraw/SETUP.md) |
+| [ToDiagram](https://todiagram.com) | ⏳ To do: needs a sign-in or key | [notes](tools/todiagram/NOTES.md) |
+| [Whimsical](https://whimsical.com) | ⏳ To do: needs a sign-in or key | [notes](tools/whimsical/NOTES.md) |
 
 ## The prompt
 

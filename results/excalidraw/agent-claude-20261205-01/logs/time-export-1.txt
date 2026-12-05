@@ -1,0 +1,1 @@
+claude -p "$(cat resume-prompt.txt)" --resume  --mcp-config mcp.json           3.82s user 2.14s system 15% cpu 39.496 total

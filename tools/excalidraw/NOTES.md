@@ -19,3 +19,6 @@ Generation worked. File export through the MCP failed by design (no such tool). 
 `source.elements.json` is the exact input sent to create_view. It uses the label shortcut, so it is NOT a loadable .excalidraw file. No real .excalidraw file was produced.
 
 Not measured: time, cost (free server), model id, Kiro version. Not tested: local stdio server, any real MCP Apps host, the share-link upload.
+
+## Run agent-claude-20261205-01 (Claude Code, 2026-12-05)
+Claude Code 2.1.337 with claude-fable-5-2 drew through the same remote MCP (one create_view, first drawing kept). It then exported through a stand-in page: Excalidraw's own library (@excalidraw/excalidraw 0.18.0 from esm.sh) in Playwright WebKit, calling exportToSvg and exportToBlob. This is not the MCP widget. The first two export tries failed (Chromium not installed, then Chrome for Testing crashed). The appended system prompt and both export prompts were written by the Kiro worker and are saved in the run folder. Cost $3.32 at list price (cumulative total_cost_usd of the resumed session), 374 s wall time. Details: `results/excalidraw/agent-claude-20261205-01/run.json`.

@@ -1,0 +1,4 @@
+{"mcpServers":{
+ "excalidraw":{"type":"http","url":"https://mcp.excalidraw.com/mcp"},
+ "playwright":{"command":"npx","args":["-y","@playwright/mcp@0.0.86","--browser","webkit","--headless","--output-dir","/tmp/db-excalidraw-claude/runwork/pw"]}
+}}

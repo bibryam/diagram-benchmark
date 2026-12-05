@@ -1,0 +1,1 @@
+claude -p "$(cat ../PROMPT.md)" --mcp-config mcp.json --strict-mcp-config      6.04s user 2.90s system 3% cpu 4:11.72 total

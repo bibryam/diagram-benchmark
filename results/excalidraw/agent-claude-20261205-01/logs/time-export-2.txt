@@ -1,0 +1,1 @@
+claude -p "$(cat resume-prompt-2.txt)" --resume  --mcp-config mcp-webkit.json  5.93s user 2.98s system 10% cpu 1:23.19 total

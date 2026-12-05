@@ -76,6 +76,15 @@ All attempts: [agent-20261205-01](results/drawio/agent-20261205-01/run.json) (ok
 
 All attempts: [agent-20261205-01](results/drawago/agent-20261205-01/run.json) (ok)
 
+### Excalidraw
+
+| &nbsp; |
+|---|
+| <a href="results/excalidraw/agent-claude-20261205-01/"><img src="results/excalidraw/agent-claude-20261205-01/export.png" width="700" alt="Excalidraw, agent run"></a> |
+| **agent**<br>Run: [agent-claude-20261205-01](results/excalidraw/agent-claude-20261205-01/) (details, source, logs)<br>Workflow: Claude Code drew with the official Excalidraw MCP (read_me, then one create_view call; first drawing kept). Export: Claude Code rendered the same elements with Excalidraw's library (@excalidraw/excalidraw 0.18.0 from esm.sh, exportToSvg/exportToBlob) on a stand-in page in Playwright WebKit, not the MCP widget.<br>Tool version: unknown for this run (server version not read in the run logs); renderer @excalidraw/excalidraw 0.18.0; Playwright MCP @playwright/mcp 0.0.86<br>Harness: Claude Code, driven non-interactively by a Kiro worker with claude -p<br>Harness version: 2.1.337 (claude_code_version in init; `claude --version` prints 2.1.337 (Claude Code))<br>Model: claude-fable-5-2 (from the Claude Code init line and result modelUsage)<br>Route: Remote MCP https://mcp.excalidraw.com/mcp (type http, no auth) via --mcp-config mcp.json, plus Playwright MCP (chromium, later webkit) for the export<br>Settings: claude -p with PROMPT.md as the user prompt plus an appended system prompt (sysappend.txt, written by the Kiro worker: names the tools and asks for PNG/SVG export). permissionMode default. Owner's user-level Claude Code plugins were active and their SessionStart hooks added context (plugin names withheld for privacy). No benchmark skill.<br>Note: Export rendered by Excalidraw's library on a stand-in page, not the MCP widget. The MCP itself has no file export. Export took three invocations: 1) draw run, browser chrome-for-testing not installed; 2) resume, Chrome for Testing crashed (sandbox init failed, GPU process unusable); 3) resume with Playwright WebKit, success. No element changes, no upload, export_to_excalidraw not used. |
+
+All attempts: [agent-20261205-01](results/excalidraw/agent-20261205-01/run.json) (generation success, export failed), [agent-claude-20261205-01](results/excalidraw/agent-claude-20261205-01/run.json) (ok)
+
 ### Graphviz
 
 | &nbsp; |
@@ -154,7 +163,7 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | [Drawago](https://drawago.com) | tested | Drawago hosted, free plan (docs: free, plans for large teams may appear later); API key route. Route: Official remote MCP at https://mcp.drawago.com/mcp (Streamable HTTP). API key in header X-Api-Key (verified by use). 48 tools; no prompt-to-diagram tool, the host agent draws with draw_skeleton. |
 | [Eraser](https://www.eraser.io) | listed | drawing MCP (as researched); hosted account needed |
 | [EventCatalog](https://www.eventcatalog.dev) | listed | Not runnable for this task: Its MCP only reads catalog context. It cannot perform this drawing task. |
-| [Excalidraw](https://excalidraw.com) | verified | Excalidraw open source MCP App (excalidraw/excalidraw-mcp v0.3.2, MIT), remote https://mcp.excalidraw.com. Plus excluded.. Route: Remote MCP (Streamable HTTP, no auth) at https://mcp.excalidraw.com/mcp, or local build (node dist/index.js --stdio). Model tools: read_me, create_view. App-only tools: export_to_excalidraw, save_checkpoint, read_checkpoint. Verified by tools/list on 2026-12-05 and the repo source. |
+| [Excalidraw](https://excalidraw.com) | tested | Excalidraw open source MCP App (excalidraw/excalidraw-mcp v0.3.2, MIT), remote https://mcp.excalidraw.com. Plus excluded.. Route: Remote MCP (Streamable HTTP, no auth) at https://mcp.excalidraw.com/mcp, or local build (node dist/index.js --stdio). Model tools: read_me, create_view. App-only tools: export_to_excalidraw, save_checkpoint, read_checkpoint. Verified by tools/list on 2026-12-05 and the repo source. |
 | [FigJam](https://www.figma.com/figjam/) | listed | drawing MCP (as researched); hosted account needed |
 | [Gliffy](https://www.gliffy.com) | listed | manual import; hosted account needed |
 | [Graphviz](https://graphviz.org) | tested | Graphviz 16.1.2 dot CLI (Homebrew bottle), local. Route: `dot` CLI; no official MCP. Host agent writes DOT, `dot` renders SVG and PNG (verified by running, workflow agent via CLI). |

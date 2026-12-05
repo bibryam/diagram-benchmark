@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "run_id": "agent-claude-20261205-01",
+  "tool": "excalidraw",
+  "edition": "Excalidraw open source MCP App, remote https://mcp.excalidraw.com/mcp (same server as run agent-20261205-01). Plus not used.",
+  "date": "2026-12-05T09:40:29+00:00",
+  "configuration": "agent",
+  "workflow": "Claude Code drew with the official Excalidraw MCP (read_me, then one create_view call; first drawing kept). Export: Claude Code rendered the same elements with Excalidraw's library (@excalidraw/excalidraw 0.18.0 from esm.sh, exportToSvg/exportToBlob) on a stand-in page in Playwright WebKit, not the MCP widget.",
+  "model": "claude-fable-5-2 (from the Claude Code init line and result modelUsage)",
+  "harness": "Claude Code, driven non-interactively by a Kiro worker with claude -p",
+  "harness_version": "2.1.337 (claude_code_version in init; `claude --version` prints 2.1.337 (Claude Code))",
+  "tool_version": "unknown for this run (server version not read in the run logs); renderer @excalidraw/excalidraw 0.18.0; Playwright MCP @playwright/mcp 0.0.86",
+  "integration_route": "Remote MCP https://mcp.excalidraw.com/mcp (type http, no auth) via --mcp-config mcp.json, plus Playwright MCP (chromium, later webkit) for the export",
+  "settings": "claude -p with PROMPT.md as the user prompt plus an appended system prompt (sysappend.txt, written by the Kiro worker: names the tools and asks for PNG/SVG export). permissionMode default. Owner's user-level Claude Code plugins were active and their SessionStart hooks added context (plugin names withheld for privacy). No benchmark skill.",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": "Export rendered by Excalidraw's library on a stand-in page, not the MCP widget. The MCP itself has no file export. Export took three invocations: 1) draw run, browser chrome-for-testing not installed; 2) resume, Chrome for Testing crashed (sandbox init failed, GPU process unusable); 3) resume with Playwright WebKit, success. No element changes, no upload, export_to_excalidraw not used."
+  },
+  "elapsed_seconds": 374.4,
+  "cost": {
+    "usd": 3.3197214,
+    "basis": "Claude Code total_cost_usd, list price (costBasis list). In this resumed session the value is cumulative, not per invocation: each result's modelUsage token counts equal the earlier counts plus that invocation's usage. Final cumulative value is the run total. Summing the three values ($7.90) would double count.",
+    "per_invocation_usd": {
+      "draw": 2.1109178,
+      "export_1_failed": 0.3560382,
+      "export_2_success": 0.8527654
+    },
+    "reported_total_cost_usd": {
+      "draw": 2.1109178,
+      "export_1_failed": 2.466956,
+      "export_2_success": 3.3197214
+    }
+  },
+  "timing": {
+    "basis": "Wall time from zsh `time` in logs/time-*.txt, summed over the three invocations. Claude-reported duration_ms sums to 366.5 s.",
+    "draw_seconds": 251.72,
+    "export_1_seconds": 39.496,
+    "export_2_seconds": 83.19,
+    "claude_reported": {
+      "basis": "From the result line of each Claude Code transcript (transcripts removed for privacy).",
+      "draw": {
+        "num_turns": 14,
+        "duration_ms": 248035,
+        "total_cost_usd": 2.1109178
+      },
+      "export_1_failed": {
+        "num_turns": 5,
+        "duration_ms": 37445,
+        "total_cost_usd": 2.466956
+      },
+      "export_2_success": {
+        "num_turns": 11,
+        "duration_ms": 80996,
+        "total_cost_usd": 3.3197214
+      },
+      "model": "claude-fable-5-2",
+      "claude_code_version": "2.1.337"
+    }
+  },
+  "artifacts": {
+    "source": "diagram.excalidraw",
+    "export": [
+      "export.png",
+      "export.svg"
+    ],
+    "preview": "export.png",
+    "mcp_input": "source.elements.json",
+    "system_prompt": "sysappend.txt",
+    "export_prompts": [
+      "export-prompt-1.txt",
+      "export-prompt-2.txt"
+    ],
+    "export_script": "export.js",
+    "mcp_config": [
+      "mcp.json",
+      "mcp-webkit.json"
+    ],
+    "logs": [
+      "logs/time-draw.txt",
+      "logs/time-export-1.txt",
+      "logs/time-export-2.txt"
+    ]
+  },
+  "reproduction": "In a copy of this repo, from a work folder next to PROMPT.md: claude -p \"$(cat ../PROMPT.md)\" --mcp-config mcp.json --strict-mcp-config (as logged in logs/time-draw.txt), plus the appended system prompt from sysappend.txt and stream-json output. Those last two flags are inferred, not logged: the job text in logs/time-*.txt is cut short. Then two resumes of the same session with export-prompt-1.txt (mcp.json) and export-prompt-2.txt (mcp-webkit.json). Browsers were installed between runs by the Kiro worker (install logs not kept, for privacy).",
+  "provenance": "Drawing: Claude Code (claude-fable-5-2) wrote the elements and sent them in one create_view call (checkpoint 6f64548b74324305bf). source.elements.json is that input (equal as JSON to the create_view argument). Export: the same Claude Code session, resumed twice with export-only prompts written by the Kiro worker (export-prompt-1.txt, export-prompt-2.txt). export.js holds the elements pasted into the page; checked equal to source.elements.json. diagram.excalidraw is the output of convertToExcalidrawElements (63 elements after dropping cameraUpdate, plus 13 expanded label texts = 76). The appended system prompt (sysappend.txt) was also written by the Kiro worker. Copied from /tmp/db-excalidraw-claude/runwork; a secret scan found no keys. The Claude Code transcripts and browser install logs were removed for privacy; model, Claude Code version, cost, turns and durations read from them are kept in run.json (cost, timing). Drawing, export and prompt files are unchanged.",
+  "reuse_terms": "unknown (Excalidraw and excalidraw-mcp are MIT; no output licence statement)",
+  "imported": false,
+  "notes": "Host observations, not scores: all required parts and the numbered interactions are present. The kubelet watch arrows cross the Worker node 1 and Worker node 2 titles. Box labels take the stroke colour, so orange and light-blue labels (kubectl, container runtime, application container, API server) are low contrast. The SVG embeds Excalifont as a data URL. Context was not blank: the owner's Claude Code plugins added SessionStart context, and the resumed sessions carried the draw session and a note from a memory plugin. Claude Code read no benchmark file besides its prompts (its Read calls: out/source.elements.json, out/diagram.png; Bash: ls, cat mcp.json, cat sysappend.txt). sysappend.txt is not visible in logs/time-draw.txt, but the model selected the Excalidraw and Playwright tools on its first step and saved out/source.elements.json before it ran cat sysappend.txt; only sysappend.txt asked for that file."
+}

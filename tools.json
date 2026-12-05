@@ -180,8 +180,8 @@
     "edition": "Excalidraw open source MCP App (excalidraw/excalidraw-mcp v0.3.2, MIT), remote https://mcp.excalidraw.com. Plus excluded.",
     "integration_route": "Remote MCP (Streamable HTTP, no auth) at https://mcp.excalidraw.com/mcp, or local build (node dist/index.js --stdio). Model tools: read_me, create_view. App-only tools: export_to_excalidraw, save_checkpoint, read_checkpoint. Verified by tools/list on 2026-12-05 and the repo source.",
     "documentation_url": "https://github.com/excalidraw/excalidraw-mcp",
-    "can_create_and_export": "create: yes (create_view stores elements; widget draws them). export: no file export through the MCP. Only a widget button uploads to excalidraw.com for a share link. Rendering needs an MCP Apps host.",
-    "prerequisites": "No account, no key. Needs an MCP Apps capable host to see or export the drawing (Claude, ChatGPT, VS Code, Goose per README). Kiro is not one.",
+    "can_create_and_export": "create: yes (create_view stores elements; widget draws them). export: no file export through the MCP. Only a widget button uploads to excalidraw.com for a share link. Rendering needs an MCP Apps host. Workaround used in run agent-claude-20261205-01: the agent rendered the same elements with Excalidraw's library (@excalidraw/excalidraw 0.18.0, exportToSvg/exportToBlob) on a stand-in page in a Playwright browser, giving .excalidraw, PNG and SVG files. That export is not from the MCP widget.",
+    "prerequisites": "No account, no key. Needs an MCP Apps capable host to see or export the drawing (Claude, ChatGPT, VS Code, Goose per README). Kiro is not one. The stand-in export also needs a browser the agent can drive (Playwright MCP) and network access to esm.sh.",
     "group": "mcp",
     "local": true
   },

@@ -15,6 +15,8 @@ class Bench(unittest.TestCase):
         shutil.copytree(REPO / "prompts", self.tmp / "prompts")
         (self.tmp / "tools/d2").mkdir(parents=True)
         shutil.copy(REPO / "tools/d2/adapter.py", self.tmp / "tools/d2/adapter.py")
+        (self.tmp / "tools/drawago").mkdir()
+        shutil.copy(REPO / "tools/drawago/NOTES.md", self.tmp / "tools/drawago/NOTES.md")
         (self.tmp / "fixture.png").write_bytes(PNG)
 
     def tearDown(self):

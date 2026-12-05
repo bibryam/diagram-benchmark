@@ -31,6 +31,15 @@ Each picture links to that run's folder (results/<tool>/<run-id>/), where the fu
 <!-- gallery:start -->
 Not shown (no export from the tool): [excalidraw agent-20261205-01](results/excalidraw/agent-20261205-01/). The MCP has no tool that returns a PNG, SVG or .excalidraw file. create_view only stores a checkpoint and the picture is drawn by a widget inside an MCP Apps host. export_to_excalidraw is widget-only and uploads to excalidraw.com for a share link (not used: public upload). The preview was produced outside the MCP by running the server repo's own widget code (src/mcp-app.tsx) in a mock host in headless Chrome.
 
+### Archify
+
+| &nbsp; |
+|---|
+| <a href="results/archify/agent-20261205-01/"><img src="results/archify/agent-20261205-01/preview.png" width="700" alt="Archify, agent+skill run"></a> |
+| **agent+skill** (skill: archify a6bc02e150bc12c9394433d16fb063d03a046769)<br>Run: [agent-20261205-01](results/archify/agent-20261205-01/) (details, source, logs)<br>Workflow: Host agent read SKILL.md, authoring-defaults.md, web-app example and architecture schema, wrote one native architecture JSON (candidate.json), then ran `node bin/archify.mjs finalize architecture candidate.json export.html --quality showcase --json`; static SVG made with bin/export-svg.mjs<br>Tool version: archify 3.3.4, commit a6bc02e150bc12c9394433d16fb063d03a046769 (main, 2026-12-05); Node v26.12.0; Google Chrome 158.0.8127.108 (macOS, headless, used by finalize browser-check and export-svg)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: unknown (not re-read in this session)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Agent skill (archify/SKILL.md) plus local Node CLI archify/bin/archify.mjs. No MCP. Loaded by reading the skill files from a git clone, not installed into the harness.<br>Settings: layout mode auto; quality showcase; light theme SVG; ARCHIFY_CHROME_NO_SANDBOX=1 for the retry; no explainer, story or code-analysis modes<br>Note: First finalize run: validate, deliver, check passed; browser-check failed with Chrome GPU process crash (sandbox). The same candidate.json was rerun with ARCHIFY_CHROME_NO_SANDBOX=1 and all four gates passed. Export HTML is the tool's native output. export.svg came from bin/export-svg.mjs (the tool's own static export, which drives headless Chrome). preview.png is a label-as-screenshot: headless Chrome screenshot of export.svg, not a tool export. |
+
+All attempts: [agent-20261205-01](results/archify/agent-20261205-01/run.json) (ok)
+
 ### D2
 
 | &nbsp; |
@@ -39,6 +48,15 @@ Not shown (no export from the tool): [excalidraw agent-20261205-01](results/exca
 | **agent**<br>Run: [agent-20261205-01](results/d2/agent-20261205-01/) (details, source, logs)<br>Workflow: Host agent wrote D2 source from the prompt, then the d2 MCP tools check and render produced the files<br>Tool version: d2 v0.10.1 (local)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (read from the installed app on 2026-12-05, after the run)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Official MCP server built into the D2 CLI (d2 mcp) over stdio, called by tools/d2/adapter.py<br>Settings: elk layout; PNG longest side 2400 px; no skill; no optional settings changed |
 
 All attempts: [agent-20261205-01](results/d2/agent-20261205-01/run.json) (ok)
+
+### Diagrams (mingrammer)
+
+| &nbsp; |
+|---|
+| <a href="results/diagrams/agent-20261205-01/"><img src="results/diagrams/agent-20261205-01/export.png" width="700" alt="Diagrams (mingrammer), agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/diagrams/agent-20261205-01/) (details, source, logs)<br>Workflow: agent via CLI<br>Tool version: diagrams 0.25.1 (PyPI, venv); renders via dot - graphviz version 16.1.2 (20261121.0218)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (copied from the d2 run record, not re-read)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Python library (no official MCP). Host agent writes Python; the library builds a Graphviz graph and Graphviz dot renders the PNG.<br>Settings: direction LR; outformat png and dot; built-in k8s and onprem icons; no custom icons. The .dot file was not kept because it holds absolute local icon paths. |
+
+All attempts: [agent-20261205-01](results/diagrams/agent-20261205-01/run.json) (ok)
 
 ### draw.io
 
@@ -58,6 +76,24 @@ All attempts: [agent-20261205-01](results/drawio/agent-20261205-01/run.json) (ok
 
 All attempts: [agent-20261205-01](results/drawago/agent-20261205-01/run.json) (ok)
 
+### Graphviz
+
+| &nbsp; |
+|---|
+| <a href="results/graphviz/agent-20261205-01/"><img src="results/graphviz/agent-20261205-01/export.png" width="700" alt="Graphviz, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/graphviz/agent-20261205-01/) (details, source, logs)<br>Workflow: agent via CLI<br>Tool version: dot - graphviz version 16.1.2 (20261121.0218) (Homebrew graphviz 16.1.2, local)<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (copied from the d2 run record, not re-read)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: `dot` CLI (no official MCP). Host agent writes DOT; dot renders SVG and PNG.<br>Settings: dot layout engine; default DPI; no plugins |
+
+All attempts: [agent-20261205-01](results/graphviz/agent-20261205-01/run.json) (ok)
+
+### LikeC4
+
+| &nbsp; |
+|---|
+| <a href="results/likec4/agent-20261205-01/"><img src="results/likec4/agent-20261205-01/preview.png" width="700" alt="LikeC4, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/likec4/agent-20261205-01/) (details, source, logs)<br>Workflow: agent via CLI: host agent wrote LikeC4 DSL (source.c4) from the prompt, likec4 validate checked it, likec4 export png rendered it<br>Tool version: likec4 1.61.1; Node v26.12.0; Playwright Chromium started by the CLI<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: KiroCrew 0.15.0-rc.3 (copied from the earlier D2 run record, not re-read in this session)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Local CLI: npm install likec4, then `likec4 export png`. The MCP server (likec4 mcp) was not used: per likec4.dev/tooling/mcp it is a read/query server over an existing model, plus preview-view which only renders in an MCP Apps host.<br>Settings: light theme (default); default layout engine (wasm Graphviz); view `index` includes * and cluster.**; no skill; no app config; default PNG size<br>Note: First validate failed on a syntax error of mine (a stray `{ head open }` after a relationship, line 57). Removed it before any export, then validate and export succeeded on the first try. No drawing existed before that fix. |
+
+All attempts: [agent-20261205-01](results/likec4/agent-20261205-01/run.json) (ok)
+
 ### Mermaid
 
 | &nbsp; |
@@ -75,6 +111,15 @@ All attempts: [agent-20261205-01](results/mermaid/agent-20261205-01/run.json) (o
 | **agent**<br>Run: [agent-20261205-01](results/plantuml/agent-20261205-01/) (details, source, logs)<br>Workflow: Host agent wrote PlantUML source from the prompt (primitives/document operated by the host). tools/plantuml/adapter.py then called the MCP tools plantuml_version, check_syntax and render_diagram once each.<br>Tool version: @plantuml/mcp-js 0.2.4 (server reports 0.2.0); PlantUML version 1.2026.10 / a00edda [2026-11-11]; Node v26.12.0<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: unknown (not read)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Official local MCP server @plantuml/mcp-js over stdio (node server.js), called by tools/plantuml/adapter.py<br>Settings: defaults; no theme or include; SVG only (the server has no PNG export); no skill<br>Note: Export is SVG only, by design of this server. preview.png was rasterized from the tool's export.svg with headless Chrome; it is not a PlantUML output. |
 
 All attempts: [agent-20261205-01](results/plantuml/agent-20261205-01/run.json) (ok)
+
+### Structurizr
+
+| &nbsp; |
+|---|
+| <a href="results/structurizr/agent-20261205-01/"><img src="results/structurizr/agent-20261205-01/export.png" width="700" alt="Structurizr, agent run"></a> |
+| **agent**<br>Run: [agent-20261205-01](results/structurizr/agent-20261205-01/) (details, source, logs)<br>Workflow: Host agent wrote Structurizr DSL from the prompt; `export -format png` and `-format svg` of the same DSL produced the images with the tool's own browser-based renderer (Playwright-driven headless browser rendering a static site). No other renderer was used.<br>Tool version: structurizr-2026.09.19-playwright.war; version command prints structurizr-*: 6.2.3<br>Harness: Kiro (KiroCrew worker session)<br>Harness version: unknown (not read in this run)<br>Model: unknown (Kiro Auto picks the model; the exact id was not shown to the run)<br>Route: Local CLI-style command: java -jar structurizr-playwright.war export (Temurin JRE 21.0.13.1 downloaded into tools/structurizr/bin, gitignored). Official MCP (mcp.structurizr.com / structurizr/mcp) NOT used: it only validates DSL and exports PlantUML/Mermaid text, no image.<br>Settings: autoLayout tb; light mode; default animation off; custom styles for fill colour and rounded boxes; no theme; no skill<br>Note: PNG and SVG exported on the first try from the first DSL. Drawing has modelling flaws, see notes. |
+
+All attempts: [agent-20261205-01](results/structurizr/agent-20261205-01/run.json) (ok)
 <!-- gallery:end -->
 
 ## How we compare
@@ -97,14 +142,14 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | Tool | Status | Edition and route |
 |---|---|---|
 | [Archi](https://www.archimatetool.com) | listed | manual import |
-| [Archify](https://archify.si) | listed | CLI, API or skill |
+| [Archify](https://archify.si) | tested | Archify skill v3.3.4 (commit a6bc02e150bc12c9394433d16fb063d03a046769), Apache-2.0. Route: Agent skill (archify/SKILL.md) plus local Node CLI (archify/bin/archify.mjs; no npm install needed to render). Agent writes diagram JSON; `finalize` validates and renders one interactive HTML file; `export-svg.mjs` makes a static SVG. No PNG exporter found; no MCP. Verified by running v3.3.4. |
 | [Cacoo](https://nulab.com/cacoo/) | listed | manual import; hosted account needed |
 | [cdk-dia](https://github.com/pistazie/cdk-dia) | listed | Not runnable for this task: Draws existing AWS CDK applications. It cannot take a Kubernetes prompt. |
 | [Cloudcraft](https://www.cloudcraft.co) | listed | Not runnable for this task: Maps deployed cloud resources. Its MCP gives read access to context, not drawing. |
 | [Cloudviz](https://cloudviz.io) | listed | Not runnable for this task: Draws from existing AWS accounts. It cannot take a Kubernetes prompt. |
 | [Creately](https://creately.com) | listed | manual import; hosted account needed |
 | [D2](https://d2lang.com) | tested | D2 CLI v0.10.1 (open source), built-in MCP server `d2 mcp`. Route: Official MCP server built into the D2 CLI (`d2 mcp`): tools guide, check, render (PNG/SVG/text), storyboard, lint_motion. Verified by running v0.10.1. |
-| [Diagrams (mingrammer)](https://diagrams.mingrammer.com) | listed | CLI, API or skill |
+| [Diagrams (mingrammer)](https://diagrams.mingrammer.com) | tested | Diagrams 0.25.1 (PyPI) with Graphviz 16.1.2, local. Route: Python library; no official MCP. Host agent writes Python; the library builds a Graphviz graph and Graphviz dot renders it (verified by running, workflow agent via CLI). |
 | [draw.io](https://www.drawio.com) | tested | Official MCP Tool Server @drawio/mcp 1.14.0 (npm, local stdio) plus draw.io Desktop 32.8.0 CLI for export; hosted MCP App Server at https://mcp.draw.io/mcp exists but was not run. Route: Local @drawio/mcp over stdio: create_drawio_file saves a .drawio file (verified by running). The tool server cannot export PNG/SVG; export used the draw.io Desktop CLI (draw.io -x -f png/svg). Hosted mcp.draw.io/mcp renders inline in chat and exports only from the viewer toolbar (README, not run). |
 | [Drawago](https://drawago.com) | tested | Drawago hosted, free plan (docs: free, plans for large teams may appear later); API key route. Route: Official remote MCP at https://mcp.drawago.com/mcp (Streamable HTTP). API key in header X-Api-Key (verified by use). 48 tools; no prompt-to-diagram tool, the host agent draws with draw_skeleton. |
 | [Eraser](https://www.eraser.io) | listed | drawing MCP (as researched); hosted account needed |
@@ -112,11 +157,11 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | [Excalidraw](https://excalidraw.com) | verified | Excalidraw open source MCP App (excalidraw/excalidraw-mcp v0.3.2, MIT), remote https://mcp.excalidraw.com. Plus excluded.. Route: Remote MCP (Streamable HTTP, no auth) at https://mcp.excalidraw.com/mcp, or local build (node dist/index.js --stdio). Model tools: read_me, create_view. App-only tools: export_to_excalidraw, save_checkpoint, read_checkpoint. Verified by tools/list on 2026-12-05 and the repo source. |
 | [FigJam](https://www.figma.com/figjam/) | listed | drawing MCP (as researched); hosted account needed |
 | [Gliffy](https://www.gliffy.com) | listed | manual import; hosted account needed |
-| [Graphviz](https://graphviz.org) | listed | CLI, API or skill |
+| [Graphviz](https://graphviz.org) | tested | Graphviz 16.1.2 dot CLI (Homebrew bottle), local. Route: `dot` CLI; no official MCP. Host agent writes DOT, `dot` renders SVG and PNG (verified by running, workflow agent via CLI). |
 | [IcePanel](https://icepanel.io) | listed | drawing MCP (as researched); hosted account needed |
 | [Ilograph](https://www.ilograph.com) | listed | CLI, API or skill; hosted account needed |
 | [InfraMap](https://github.com/cycloidio/inframap) | listed | Not runnable for this task: Draws Terraform. It cannot take a Kubernetes prompt. |
-| [LikeC4](https://likec4.dev) | listed | CLI, API or skill |
+| [LikeC4](https://likec4.dev) | tested | LikeC4 CLI 1.61.1 (npm likec4), open source. Route: Local CLI: host agent writes LikeC4 DSL (.c4), `likec4 export png` renders it (headless Chromium via Playwright). Official MCP (`likec4 mcp`, also @likec4/mcp) only queries an existing model; its preview-view tool renders only in an MCP Apps host; not used as drawing route. Agent skill likec4-dsl exists (npx skills add https://likec4.dev/); not used. |
 | [Lucid Cloud Accelerator](https://lucid.co/enterprise/cloud-accelerator) | listed | Not runnable for this task: Imports live AWS, Azure and Google Cloud resources. Not a general prompt-to-diagram tool. |
 | [Lucidchart](https://www.lucidchart.com) | listed | drawing MCP (as researched); hosted account needed |
 | [Mermaid](https://mermaid.js.org) | tested | Mermaid open source 12.4.1 with @mermaid-js/mermaid-cli 12.2.0 (npm). Not Mermaid AI.. Route: Local CLI `mmdc` (@mermaid-js/mermaid-cli); host agent writes Mermaid text, CLI renders SVG/PNG/PDF. No official MCP for open-source Mermaid found in mermaid.js.org docs (the commercial Mermaid Chart/Mermaid AI product has its own MCP, not tested, account needed). |
@@ -125,7 +170,7 @@ The catalog has 33 tools, matching the [source article](https://generativeprogra
 | [OmniGraffle](https://www.omnigroup.com/omnigraffle/) | listed | manual import |
 | [PlantUML](https://plantuml.com) | tested | @plantuml/mcp-js 0.2.4 (npm, MIT), local stdio MCP server; PlantUML engine 1.2026.10 compiled to JavaScript. Route: Official local MCP server `@plantuml/mcp-js` over stdio (`npx -y @plantuml/mcp-js`). Tools: plantuml_version, check_syntax, render_diagram, explain_diagram. Verified by running 0.2.4. |
 | [SimpleDiagrams](https://simplediagrams.com) | listed | manual import |
-| [Structurizr](https://structurizr.com) | listed | CLI, API or skill |
+| [Structurizr](https://structurizr.com) | tested | Structurizr 2026.09.19 (single program; .war with Playwright). Old CLI/Lite/on-premises/cloud are end of life.. Route: Local `export` command (java -jar structurizr-playwright.war export -format png/svg) from DSL written by the agent. Official MCP only validates DSL and exports PlantUML/Mermaid text, not images; not run. |
 | [tldraw](https://tldraw.com) | listed | drawing MCP (as researched); hosted account needed |
 | [ToDiagram](https://todiagram.com) | listed | drawing MCP (as researched); hosted account needed |
 | [Whimsical](https://whimsical.com) | listed | drawing MCP (as researched); hosted account needed |

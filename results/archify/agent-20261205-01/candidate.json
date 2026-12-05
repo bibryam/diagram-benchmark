@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "What happens on kubectl apply -f deployment.yaml (2 replicas)",
+    "output": "export.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "kubectl", "type": "external", "label": "kubectl", "sublabel": "runs outside the cluster" },
+    { "id": "api", "type": "backend", "label": "API server", "sublabel": "front door for all state" },
+    { "id": "etcd", "type": "database", "label": "etcd", "sublabel": "cluster state store" },
+    { "id": "depctl", "type": "backend", "label": "Deployment controller", "sublabel": "creates ReplicaSet" },
+    { "id": "rsctl", "type": "backend", "label": "ReplicaSet controller", "sublabel": "creates 2 Pod objects" },
+    { "id": "sched", "type": "backend", "label": "Scheduler", "sublabel": "picks a node per Pod" },
+    { "id": "kubelet1", "type": "backend", "label": "kubelet", "sublabel": "worker 1 agent" },
+    { "id": "rt1", "type": "cloud", "label": "Container runtime", "sublabel": "worker 1" },
+    { "id": "pod1", "type": "frontend", "label": "Pod 1", "sublabel": "container: app" },
+    { "id": "kubelet2", "type": "backend", "label": "kubelet", "sublabel": "worker 2 agent" },
+    { "id": "rt2", "type": "cloud", "label": "Container runtime", "sublabel": "worker 2" },
+    { "id": "pod2", "type": "frontend", "label": "Pod 2", "sublabel": "container: app" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Kubernetes cluster", "wraps": ["api", "etcd", "depctl", "rsctl", "sched", "kubelet1", "rt1", "pod1", "kubelet2", "rt2", "pod2"] },
+    { "kind": "security-group", "label": "Control plane", "wraps": ["api", "etcd", "depctl", "rsctl", "sched"] },
+    { "kind": "security-group", "label": "Controller manager", "wraps": ["depctl", "rsctl"] },
+    { "kind": "security-group", "label": "Worker node 1", "wraps": ["kubelet1", "rt1", "pod1"] },
+    { "kind": "security-group", "label": "Worker node 2", "wraps": ["kubelet2", "rt2", "pod2"] }
+  ],
+  "connections": [
+    { "id": "c1", "from": "kubectl", "to": "api", "label": "submit Deployment", "variant": "emphasis" },
+    { "id": "c2", "from": "api", "to": "etcd", "label": "read/write state" },
+    { "id": "c3", "from": "depctl", "to": "api", "label": "watch Deployments, create ReplicaSet" },
+    { "id": "c4", "from": "rsctl", "to": "api", "label": "watch ReplicaSets, create 2 Pods" },
+    { "id": "c5", "from": "sched", "to": "api", "label": "watch unassigned Pods, record node" },
+    { "id": "c6", "from": "kubelet1", "to": "api", "label": "watch Pods for node 1" },
+    { "id": "c7", "from": "kubelet2", "to": "api", "label": "watch Pods for node 2" },
+    { "id": "c8", "from": "kubelet1", "to": "rt1", "label": "start containers" },
+    { "id": "c9", "from": "kubelet2", "to": "rt2", "label": "start containers" },
+    { "id": "c10", "from": "rt1", "to": "pod1", "label": "runs", "variant": "dashed" },
+    { "id": "c11", "from": "rt2", "to": "pod2", "label": "runs", "variant": "dashed" }
+  ]
+}

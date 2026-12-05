@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "archify",
+  "edition": "Archify skill v3.3.4 (archify/package.json and skill-release.json), Apache-2.0, repo tt-a1i/archify",
+  "date": "2026-12-05T09:32:00+00:00",
+  "configuration": "agent+skill",
+  "workflow": "Host agent read SKILL.md, authoring-defaults.md, web-app example and architecture schema, wrote one native architecture JSON (candidate.json), then ran `node bin/archify.mjs finalize architecture candidate.json export.html --quality showcase --json`; static SVG made with bin/export-svg.mjs",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "unknown (not re-read in this session)",
+  "tool_version": "archify 3.3.4, commit a6bc02e150bc12c9394433d16fb063d03a046769 (main, 2026-12-05); Node v26.12.0; Google Chrome 158.0.8127.108 (macOS, headless, used by finalize browser-check and export-svg)",
+  "integration_route": "Agent skill (archify/SKILL.md) plus local Node CLI archify/bin/archify.mjs. No MCP. Loaded by reading the skill files from a git clone, not installed into the harness.",
+  "settings": "layout mode auto; quality showcase; light theme SVG; ARCHIFY_CHROME_NO_SANDBOX=1 for the retry; no explainer, story or code-analysis modes",
+  "skill": {
+    "name": "archify",
+    "source": "https://github.com/tt-a1i/archify",
+    "path": "archify/SKILL.md",
+    "revision": "a6bc02e150bc12c9394433d16fb063d03a046769",
+    "version": "3.3.4"
+  },
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": "First finalize run: validate, deliver, check passed; browser-check failed with Chrome GPU process crash (sandbox). The same candidate.json was rerun with ARCHIFY_CHROME_NO_SANDBOX=1 and all four gates passed. Export HTML is the tool's native output. export.svg came from bin/export-svg.mjs (the tool's own static export, which drives headless Chrome). preview.png is a label-as-screenshot: headless Chrome screenshot of export.svg, not a tool export."
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "candidate.json",
+    "export": [
+      "export.html",
+      "export.svg"
+    ],
+    "preview": "preview.png",
+    "receipts": [
+      "finalize-receipt.json",
+      "export.finalize-summary.json",
+      "export.browser-check.json",
+      "export.delivery.json"
+    ]
+  },
+  "reproduction": "See tools/archify/NOTES.md. node <archify>/archify/bin/archify.mjs finalize architecture candidate.json export.html --quality showcase --json; node <archify>/archify/bin/export-svg.mjs export.html export.svg light",
+  "provenance": "Archify renderer produced export.html and export.svg from candidate.json written by the host agent. preview.png is a Chrome screenshot of export.svg.",
+  "reuse_terms": "unknown (skill is Apache-2.0; no output licence statement checked; the HTML embeds JetBrains Mono under OFL)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is, one candidate, no edits after viewing. Host observations, not scores: all components and 11 interactions present; the Worker node 1 box overlaps the Control plane box edge; kubectl's line runs down into the API server across the cluster box; the diagram title (meta.title) is not drawn in export.svg or preview; labels are small at 1526 px width (about 8 px text); the Container runtime to Pod 'runs' edge is an extra dashed arrow. The Pod sublabel 'container: app' shows the container; 'creates ReplicaSet' and 'creates 2 Pod objects' sit in controller sublabels and edge labels. HTML is interactive (animation, viewer, dark/light). Time and cost not measured. The host session had read the benchmark brief before drawing, so it was not a blank-context session."
+}

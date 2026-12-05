@@ -1,0 +1,79 @@
+specification {
+  element actor
+  element cluster
+  element group
+  element node
+  element component
+  element object
+  element container
+  relationship watches
+}
+
+model {
+  kubectl = actor 'kubectl' {
+    description 'Developer CLI, outside the cluster'
+  }
+
+  cluster = cluster 'Kubernetes cluster' {
+    cp = group 'Control plane' {
+      api = component 'API server'
+      etcd = component 'etcd' {
+        description 'Cluster state store'
+      }
+      cm = group 'Controller manager' {
+        depctl = component 'Deployment controller'
+        rsctl = component 'ReplicaSet controller'
+      }
+      sched = component 'Scheduler'
+    }
+
+    objs = group 'API objects' {
+      dep = object 'Deployment' {
+        description 'replicas: 2'
+      }
+      rs = object 'ReplicaSet'
+      pod1 = object 'Pod 1'
+      pod2 = object 'Pod 2'
+    }
+
+    w1 = node 'Worker node 1' {
+      kubelet1 = component 'kubelet'
+      runtime1 = component 'Container runtime'
+      runpod1 = group 'Pod' {
+        app1 = container 'App container'
+      }
+    }
+    w2 = node 'Worker node 2' {
+      kubelet2 = component 'kubelet'
+      runtime2 = component 'Container runtime'
+      runpod2 = group 'Pod' {
+        app2 = container 'App container'
+      }
+    }
+  }
+
+  kubectl -> cluster.cp.api 'submits Deployment'
+  cluster.cp.api -> cluster.cp.etcd 'reads/writes state'
+
+  cluster.cp.cm.depctl -> cluster.cp.api 'watches Deployments'
+  cluster.cp.cm.depctl -> cluster.objs.rs 'creates'
+  cluster.cp.cm.rsctl -> cluster.cp.api 'watches ReplicaSets'
+  cluster.cp.cm.rsctl -> cluster.objs.pod1 'creates'
+  cluster.cp.cm.rsctl -> cluster.objs.pod2 'creates'
+
+  cluster.cp.sched -> cluster.cp.api 'watches unassigned Pods, records node'
+
+  cluster.w1.kubelet1 -> cluster.cp.api 'watches Pods for node 1'
+  cluster.w2.kubelet2 -> cluster.cp.api 'watches Pods for node 2'
+  cluster.w1.kubelet1 -> cluster.w1.runtime1 'asks to start containers'
+  cluster.w2.kubelet2 -> cluster.w2.runtime2 'asks to start containers'
+  cluster.w1.runtime1 -> cluster.w1.runpod1.app1 'starts'
+  cluster.w2.runtime2 -> cluster.w2.runpod2.app2 'starts'
+}
+
+views {
+  view index {
+    title 'kubectl apply -f deployment.yaml (Deployment, 2 replicas)'
+    include *, cluster.**
+  }
+}

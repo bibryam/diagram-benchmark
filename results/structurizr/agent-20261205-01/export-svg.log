@@ -1,0 +1,5 @@
+09:35:35.500 [main] INFO com.structurizr.command.StaticSiteExporter -- Writing static site to <tmp>
+09:35:35.661 [main] INFO com.structurizr.command.StaticSiteExporter -- Writing <tmp>
+09:35:37.213 [main] INFO com.structurizr.command.PlaywrightExporterImpl -- Visiting file://<tmp>/structurizr5932188434822291581/index.html
+09:35:38.584 [main] INFO com.structurizr.command.PlaywrightExporterImpl -- Writing <repo>/results/structurizr/agent-20261205-01/exp/k8s-apply.svg
+09:35:38.585 [main] INFO com.structurizr.command.PlaywrightExporterImpl -- Writing <repo>/results/structurizr/agent-20261205-01/exp/k8s-apply-key.svg

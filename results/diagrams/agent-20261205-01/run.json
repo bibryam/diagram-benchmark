@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "diagrams",
+  "edition": "Diagrams 0.25.1 (PyPI) with Graphviz 16.1.2 dot, local",
+  "date": "2026-12-05T09:38:39+00:00",
+  "configuration": "agent",
+  "workflow": "agent via CLI",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (copied from the d2 run record, not re-read)",
+  "tool_version": "diagrams 0.25.1 (PyPI, venv); renders via dot - graphviz version 16.1.2 (20261121.0218)",
+  "integration_route": "Python library (no official MCP). Host agent writes Python; the library builds a Graphviz graph and Graphviz dot renders the PNG.",
+  "settings": "direction LR; outformat png and dot; built-in k8s and onprem icons; no custom icons. The .dot file was not kept because it holds absolute local icon paths.",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "export": [
+      "export.png"
+    ],
+    "preview": "export.png",
+    "source": "source.py"
+  },
+  "reproduction": "See tools/diagrams/NOTES.md. python3 scripts/bench.py run diagrams --source <your .py file>",
+  "provenance": "Rendered by the Diagrams library, which uses Graphviz dot as its layout and render engine; Python source written by the host agent.",
+  "reuse_terms": "unknown (Diagrams is MIT; bundled icons come from vendor icon sets with their own terms)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is: one Python source, one library run, not edited after viewing. Diagrams uses Graphviz dot underneath for layout and rendering; this PNG is Diagrams' own output (its icons, cluster styles and ortho edges). Host observations, not scores: the image is tall (1768x2273); orthogonal edges with labels placed away from their lines make it hard to tell which label belongs to which line; the kubectl line runs through the 'Kubernetes cluster' and 'controller manager' labels; the 'submit Deployment' label floats far from its line; container runtime uses the containerd icon and app container the Docker icon (host choice); all required components and the eight interactions are present. Time and cost not measured. Not a blank-context session (the host had read the brief)."
+}

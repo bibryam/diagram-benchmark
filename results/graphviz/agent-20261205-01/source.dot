@@ -1,0 +1,73 @@
+digraph k8s_apply {
+  label="kubectl apply -f deployment.yaml  (Deployment, replicas: 2)";
+  labelloc=t; fontsize=20; fontname="Helvetica-Bold";
+  rankdir=LR; compound=true; newrank=true; nodesep=0.5; ranksep=1.0;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#ffffff"];
+  edge [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  dev [label="Developer\nkubectl", shape=box, fillcolor="#fff3cd"];
+
+  subgraph cluster_k8s {
+    label="Kubernetes cluster"; style="rounded"; color="#326ce5"; fontcolor="#326ce5"; fontsize=14;
+
+    subgraph cluster_cp {
+      label="Control plane"; style="rounded,filled"; fillcolor="#e8f0fe"; color="#326ce5";
+      api  [label="API server", fillcolor="#326ce5", fontcolor="white"];
+      etcd [label="etcd\n(cluster state)", shape=cylinder, fillcolor="#ffffff"];
+      subgraph cluster_cm {
+        label="controller manager"; style="rounded,filled"; fillcolor="#ffffff"; color="#7a7a7a";
+        depc [label="Deployment\ncontroller"];
+        rsc  [label="ReplicaSet\ncontroller"];
+      }
+      sched [label="scheduler"];
+    }
+
+    subgraph cluster_objs {
+      label="API objects (stored via API server)"; style="dashed"; color="#999999";
+      oDep [label="Deployment\nreplicas: 2", shape=note, fillcolor="#f5f5f5"];
+      oRS  [label="ReplicaSet", shape=note, fillcolor="#f5f5f5"];
+      oP1  [label="Pod object 1\nnode: worker-1", shape=note, fillcolor="#f5f5f5"];
+      oP2  [label="Pod object 2\nnode: worker-2", shape=note, fillcolor="#f5f5f5"];
+    }
+
+    subgraph cluster_w1 {
+      label="worker-1"; style="rounded,filled"; fillcolor="#eaf7ea"; color="#2e7d32";
+      k1 [label="kubelet"];
+      r1 [label="container runtime"];
+      subgraph cluster_p1 {
+        label="Pod 1"; style="rounded,filled"; fillcolor="#ffffff"; color="#2e7d32";
+        c1 [label="app container", shape=component];
+      }
+    }
+
+    subgraph cluster_w2 {
+      label="worker-2"; style="rounded,filled"; fillcolor="#eaf7ea"; color="#2e7d32";
+      k2 [label="kubelet"];
+      r2 [label="container runtime"];
+      subgraph cluster_p2 {
+        label="Pod 2"; style="rounded,filled"; fillcolor="#ffffff"; color="#2e7d32";
+        c2 [label="app container", shape=component];
+      }
+    }
+  }
+
+  dev -> api [label="submit Deployment", penwidth=2, color="#b8860b"];
+  api -> etcd [label="read / write state", dir=both];
+
+  depc -> api [label="watch Deployments,\ncreate ReplicaSet", dir=both];
+  rsc  -> api [label="watch ReplicaSets,\ncreate 2 Pods", dir=both];
+  sched -> api [label="watch unassigned Pods,\nbind Pod to node", dir=both];
+
+  depc -> oDep [style=dotted, arrowhead=none, label="watches"];
+  depc -> oRS  [style=dashed, label="creates"];
+  rsc  -> oRS  [style=dotted, arrowhead=none, label="watches"];
+  rsc  -> oP1  [style=dashed, label="creates"];
+  rsc  -> oP2  [style=dashed, label="creates"];
+
+  k1 -> api [label="watch Pods for worker-1", dir=back];
+  k2 -> api [label="watch Pods for worker-2", dir=back];
+  k1 -> r1 [label="start containers"];
+  k2 -> r2 [label="start containers"];
+  r1 -> c1 [label="runs"];
+  r2 -> c2 [label="runs"];
+}

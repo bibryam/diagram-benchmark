@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "graphviz",
+  "edition": "Graphviz 16.1.2 dot CLI (Homebrew bottle), local",
+  "date": "2026-12-05T09:38:02+00:00",
+  "configuration": "agent",
+  "workflow": "agent via CLI",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (copied from the d2 run record, not re-read)",
+  "tool_version": "dot - graphviz version 16.1.2 (20261121.0218) (Homebrew graphviz 16.1.2, local)",
+  "integration_route": "`dot` CLI (no official MCP). Host agent writes DOT; dot renders SVG and PNG.",
+  "settings": "dot layout engine; default DPI; no plugins",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": ""
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "export": [
+      "export.svg",
+      "export.png"
+    ],
+    "preview": "export.png",
+    "source": "source.dot"
+  },
+  "reproduction": "See tools/graphviz/NOTES.md. python3 scripts/bench.py run graphviz --source <your .dot file>",
+  "provenance": "Rendered by Graphviz dot; DOT source written by the host agent.",
+  "reuse_terms": "unknown (Graphviz is EPL-1.0; no output licence statement found)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is: one DOT source, one dot render, not edited after viewing. Host observations, not scores: kubectl sits above and outside the cluster; worker-2 is drawn above the control plane and worker-1 at the bottom, so the order looks odd; the 'watches'/'creates' labels to the API object notes sit far from their dashed and dotted lines; the worker-1 'watch Pods' line is long and curved across the objects box; all required components and the eight interactions are present. Time and cost not measured. The host session had read the benchmark brief before drawing, so it was not a blank-context session."
+}

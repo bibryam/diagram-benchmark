@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "structurizr",
+  "edition": "Structurizr 2026.09.19 playwright .war (free 'export' command, structurizr-* 6.2.3). Not the old Structurizr CLI (end of life), not Lite, not on-premises, not cloud.",
+  "date": "2026-12-05T09:35:00+00:00",
+  "configuration": "agent",
+  "workflow": "Host agent wrote Structurizr DSL from the prompt; `export -format png` and `-format svg` of the same DSL produced the images with the tool's own browser-based renderer (Playwright-driven headless browser rendering a static site). No other renderer was used.",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "unknown (not read in this run)",
+  "tool_version": "structurizr-2026.09.19-playwright.war; version command prints structurizr-*: 6.2.3",
+  "integration_route": "Local CLI-style command: java -jar structurizr-playwright.war export (Temurin JRE 21.0.13.1 downloaded into tools/structurizr/bin, gitignored). Official MCP (mcp.structurizr.com / structurizr/mcp) NOT used: it only validates DSL and exports PlantUML/Mermaid text, no image.",
+  "settings": "autoLayout tb; light mode; default animation off; custom styles for fill colour and rounded boxes; no theme; no skill",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": "PNG and SVG exported on the first try from the first DSL. Drawing has modelling flaws, see notes."
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.dsl",
+    "export": ["export.png", "export.svg", "export-key.png", "export-key.svg"],
+    "preview": "export.png",
+    "logs": ["export-png.log", "export-svg.log"]
+  },
+  "reproduction": "See tools/structurizr/NOTES.md.",
+  "provenance": "PNG and SVG rendered by Structurizr's own export command; DSL written by the host agent.",
+  "reuse_terms": "unknown (no output licence statement checked)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is, no edits or rerolls. Host observations, not scores: (1) Wrong extra arrows: kubelet of one worker points at the container runtime of the other worker, and each runtime points at the other Pod's app container. Cause: the deployment-group argument (comma list \"CP,W1\") did not isolate instances as intended; not investigated further. (2) The Deployment view is a deployment diagram, so API objects (ReplicaSet, Pod objects) appear only in arrow labels, not as boxes. (3) PNG is 5792x2293, wide; text is small at README width. (4) Footer shows a date/time stamp and a 'from Kubernetes cluster' line in every box. (5) kubectl is a Software System box inside a 'Developer laptop' node; the Developer person is not shown. All required components are present. Tool-side time and cost not measured. The host session had read the benchmark brief before drawing. The unused 'export-key' files are the legend image."
+}

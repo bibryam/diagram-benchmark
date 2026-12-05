@@ -35,7 +35,7 @@ Sources: https://drawago.com/llms.txt, https://drawago.com/en/agents/, https://d
 ## Not complete, said plainly
 
 - **The per-call log is empty.** A bug in my run script dropped the entries. `mcp-calls.json` says so and lists the calls made. They were not repeated just to rebuild the log. The key header was never saved anywhere.
-- Checked that the key value appears only in `.env.local`: not in any repo file, git history, or `/tmp` working files.
+- Checked that the key value appears only in `.env.local`: not in any repo file, git history, or temporary working files.
 - No human review or scores exist.
 - Hosted Drawago has no shown version or build, so the run says "hosted (no version or build shown)".
 - No `adapter.py` for `bench.py run`. The run was recorded by hand. Fine for a hosted tool with no one-step route.

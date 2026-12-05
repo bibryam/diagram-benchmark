@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "56d9c06f-40b1-4b48-9257-7cc20f6e8a38",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "results/archify/agent-20261205-01/candidate.json",
+  "output": "results/archify/agent-20261205-01/export.html",
+  "specification": {
+    "sha256": "5f8d9ced71f3f9df36f053997c7e2da0dd28432ceef12324de0b4e550e9daabb",
+    "bytes": 3056
+  },
+  "artifact": {
+    "sha256": "6e8b1ec24fd4507633e75af05a71de8a7aec6b4e4d661ab3e98ee4fbd43c0654",
+    "bytes": 955103
+  }
+}

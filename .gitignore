@@ -14,3 +14,13 @@ drawago.key
 !.env.example
 .env.local
 tools/*/node_modules/
+
+# downloads and environments
+tools/*/.venv/
+node_modules/
+tools/*/bin/
+tools/drawio/work/
+*.war
+*.jar
+*.jre
+jdk-*/

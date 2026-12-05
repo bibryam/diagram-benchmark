@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "run_id": "agent-20261205-01",
+  "tool": "likec4",
+  "edition": "LikeC4 CLI 1.61.1 (npm likec4), open source. Not LikeC4 Cloud.",
+  "date": "2026-12-05T09:31:00+00:00",
+  "configuration": "agent",
+  "workflow": "agent via CLI: host agent wrote LikeC4 DSL (source.c4) from the prompt, likec4 validate checked it, likec4 export png rendered it",
+  "model": "unknown (Kiro Auto picks the model; the exact id was not shown to the run)",
+  "harness": "Kiro (KiroCrew worker session)",
+  "harness_version": "KiroCrew 0.15.0-rc.3 (copied from the earlier D2 run record, not re-read in this session)",
+  "tool_version": "likec4 1.61.1; Node v26.12.0; Playwright Chromium started by the CLI",
+  "integration_route": "Local CLI: npm install likec4, then `likec4 export png`. The MCP server (likec4 mcp) was not used: per likec4.dev/tooling/mcp it is a read/query server over an existing model, plus preview-view which only renders in an MCP Apps host.",
+  "settings": "light theme (default); default layout engine (wasm Graphviz); view `index` includes * and cluster.**; no skill; no app config; default PNG size",
+  "skill": null,
+  "prompt": {
+    "version": "kubernetes-v1",
+    "sha256": "729feb2e18fe26d86f80437d6c27c76da8bfc7725c7ab75c35edee10e4923e45"
+  },
+  "status": {
+    "generation": "success",
+    "export": "success",
+    "detail": "First validate failed on a syntax error of mine (a stray `{ head open }` after a relationship, line 57). Removed it before any export, then validate and export succeeded on the first try. No drawing existed before that fix."
+  },
+  "elapsed_seconds": null,
+  "cost": null,
+  "artifacts": {
+    "source": "source.c4",
+    "export": [
+      "export.png"
+    ],
+    "preview": "preview.png"
+  },
+  "reproduction": "See tools/likec4/README.md. cd tools/likec4 && npm install; then node_modules/.bin/likec4 export png -o <outdir> <dir containing source.c4>",
+  "provenance": "Rendered by likec4 export png from source.c4 written by the host agent. preview.png is export.png downscaled to 2400 px wide with sips; same image.",
+  "reuse_terms": "unknown (no output licence statement checked; LikeC4 is MIT)",
+  "imported": false,
+  "notes": "First completed drawing, kept as is. Host observations, not scores: all required components, the eight interactions and the Deployment/ReplicaSet/Pod objects are present, with each worker's Pod and App container nested inside it. The export is 9084x2450 px, extremely wide, so text is tiny at README width. The API objects are a separate box with the controllers' 'creates' edges running far across the canvas. The kubelet-to-API-server edges cross the whole diagram and pass over other labels. kubectl is outside the cluster box, as required. There is no per-Pod ownership between Pod 1/Pod 2 objects and the Pods on the workers (they are separate elements), so the link between API objects and running Pods is not drawn. The CLI exports PNG, JPEG, JSON, DrawIO and Markdown; no SVG. Time and cost not measured. The host session had read the benchmark files before drawing, so it was not a blank-context session."
+}

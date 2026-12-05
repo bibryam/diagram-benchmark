@@ -1,0 +1,13 @@
+09:34:02.953 [main] INFO com.structurizr.command.StaticSiteExporter -- Writing static site to <tmp>
+09:34:03.120 [main] INFO com.structurizr.command.StaticSiteExporter -- Writing <tmp>
+Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/mac-arm64/chrome-mac-arm64.zip
+Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to <playwright cache>/chromium-1234
+Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/mac-arm64/chrome-headless-shell-mac-arm64.zip
+Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to <playwright cache>/chromium_headless_shell-1234
+Downloading Firefox 153.0 (playwright firefox v1538) from https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1538/firefox-mac-arm64.zip
+Firefox 153.0 (playwright firefox v1538) downloaded to <playwright cache>/firefox-1538
+Downloading WebKit 26.5 (playwright webkit v2336) from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2336/webkit-mac-26-arm64.zip
+WebKit 26.5 (playwright webkit v2336) downloaded to <playwright cache>/webkit-2336
+09:35:30.353 [main] INFO com.structurizr.command.PlaywrightExporterImpl -- Visiting file://<tmp>/structurizr12189272881050437816/index.html
+09:35:32.373 [main] INFO com.structurizr.command.PlaywrightExporterImpl -- Writing <repo>/results/structurizr/agent-20261205-01/exp/k8s-apply.png
+09:35:32.378 [main] INFO com.structurizr.command.PlaywrightExporterImpl -- Writing <repo>/results/structurizr/agent-20261205-01/exp/k8s-apply-key.png

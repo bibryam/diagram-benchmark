@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "results/archify/agent-20261205-01/candidate.json",
+    "sha256": "5f8d9ced71f3f9df36f053997c7e2da0dd28432ceef12324de0b4e550e9daabb",
+    "bytes": 3056
+  },
+  "artifact": {
+    "path": "results/archify/agent-20261205-01/export.html",
+    "sha256": "6e8b1ec24fd4507633e75af05a71de8a7aec6b4e4d661ab3e98ee4fbd43c0654",
+    "bytes": 955103
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "results/archify/agent-20261205-01/export.finalize.json",
+    "summaryReceipt": "results/archify/agent-20261205-01/export.finalize-summary.json",
+    "browserCheckReceipt": "results/archify/agent-20261205-01/export.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-05T09:32:38.402Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5363,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
